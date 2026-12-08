@@ -2,8 +2,9 @@
 # mission group and chunk that summarizes all configured DSWE variants (DSWE1,
 # DSWE1a, DSWE3). All per-image processing (masks, hillshade, hillshadow, DSWE)
 # is done once per image for all variants. Locations are sorted spatially before
-# chunking, so chunks share fewer image tiles. Downloaded files are split into
-# per-variant files with split_combined_dswe() in c_collate_Landsat_data/src/.
+# chunking, so chunks share fewer image tiles. Downloaded files are split by
+# DSWE variant during collation with collate_sites_from_drive() in
+# c_collate_Landsat_data/src/collate_csvs_from_drive.R.
 
 #import modules
 import ee
@@ -522,8 +523,8 @@ def remove_geo(image):
 # reduceRegions call. Variant-specific outputs are prefixed with the variant
 # name and two underscores (e.g. 'DSWE1a__med_Blue'); outputs that are the same
 # for every variant (pCount_dswe*, prop_clouds, prop_hillShadow, mean_hillShade)
-# are not prefixed. Once split by variant (see split_combined_dswe() in
-# c_collate_Landsat_data/src/), the output has the same format as the
+# are not prefixed. Once split by variant (see collate_sites_from_drive() in
+# c_collate_Landsat_data/src/collate_csvs_from_drive.R), the output has the same format as the
 # per-variant exports of previous versions of this script, and for the same
 # site order and hillshadow settings, the same values.
 

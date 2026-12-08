@@ -19,8 +19,8 @@ tab:roy-coeff-dem-corr8
 tab:gardner-table
 tab:gard-coeff-corr7
 tab:gard-coeff-corr8
-tab:dense-example-location
-tab:dense-example-filter
+tab:dense-example-location-plot
+tab:dense-example-filter-table
 introduction
 repository-links-for-the-aquamatch-data-suite
 note
@@ -51,6 +51,7 @@ site-grouping
 site-grouping-examples
 sitesr-updates-in-aquamatch
 software-settings
+eecu
 r-environment-and-package-information
 reticulate-conda-environment
 google-earth-engine-setup

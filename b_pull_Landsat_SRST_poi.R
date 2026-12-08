@@ -183,7 +183,9 @@ if (config::get(config = general_config)$run_GEE) {
     
     # since we can't easily track if tasks have failed, and we send a lot of tasks
     # in this process, let's check for any failed tasks and add them to 
-    # b_pull_Landsat_SRST_poi/out/GEE_failed_tasks_vRUN_DATE.txt
+    # b_pull_Landsat_SRST_poi/out/GEE_task_errors_vRUN_DATE.csv. Note: GEE only
+    # keeps ~10 days of task history, so this only catches failures among tasks
+    # that ended in the ~10 days before this target runs.
     tar_target(
       name = b_check_for_failed_tasks,
       command = {

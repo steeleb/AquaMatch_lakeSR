@@ -35,20 +35,19 @@ in \@ref(post-hoc-filters).
 ## Raw lakeSR & siteSR stack collation {#raw-lakesr}
 
 The data exported from the GEE tasks described in Section \@ref(LS-SRST-pull)
-were collated into large compressed .parquet files (.feather files before
-v2026-10-29) per DSWE type (DSWE1 and DSWE1a), per Landsat mission group
+were collated into large compressed files per DSWE type (DSWE1 and DSWE1a), per Landsat mission group
 (Landsat 4-7 and Landsat 8-9), and per path prefix (the first two digits of the
 WRS-2 path). The path prefix subset is
 designed to reduce data corruption due to file size in the upload/download
 process to Google Drive, where the collated files are stored for posterity and
 to add functionality to this workflow. The GEE exports summarize all DSWE types
 in each file, and the rows for each DSWE type are written to that DSWE type's
-collated file during collation. For siteSR, the collated files published for
-v2026-10-29 are .feather files; later versions are .parquet files. The Google
+collated file during collation. lakeSR collated files are .parquet files and
+siteSR collated files are .feather files. The Google
 Drive identifiers can be found at the folder path `c_collate_Landsat_data/out/`
 (lakeSR) and `c_siteSR_stack/out/` (siteSR) and can be accessed without special
 permissions by downstream users. Many of these files are quite large (on
-the order of many gigabytes ("GBs")) and are very difficult to handle outside of
+the order of many gigabytes (GBs)) and are very difficult to handle outside of
 a programming or database environment. We provide these files for advanced users
 who wish to make changes to the QA or intermission handoff procedures. The
 collation and QA steps read and write the data in chunks, so memory use does not
@@ -85,7 +84,9 @@ remote sensing data as much as possible.
     bands can be elevated in high-sediment waters [e.g., @doxaran2002] and SWIR
     can be elevated in high chlorophyll environments [e.g, @hu2009], and we did
     not wish to bias our dataset and remove data of this nature, we embraced
-    this conditional approach.
+    this conditional approach. This filter is applied to the median band values
+    after they are rounded to their published precision (see Section
+    \@ref(data-rounding)), so published values always meet it.
 
 While there are numerous other diagnostic tests we could apply to filter the RS
 data, these are the QA filters that we deem to be the most universal for
@@ -123,8 +124,9 @@ either unidentified ice or unidentified cloud contamination.
 
 ### Data Rounding {#data-rounding}
 
-Data coming out of Google Earth Engine carry nearly unending significant digits
-due to the data aggregation that occurs in that step. Prior to exporting any
+Data coming out of Google Earth Engine carry more significant digits than the
+sensors' radiometric resolution supports, due to the scaling factors and the
+aggregation that occurs in that step. Prior to exporting any
 final lakeSR or siteSR files, we round optical data (the `med_`, `mean_`, and
 `sd_` columns) to 3 decimal places for Landsat 4, 5, and 7, 4 decimal places
 for Landsat 8, and 5 decimal places for Landsat 9, based on the radiometric resolution of the sensors

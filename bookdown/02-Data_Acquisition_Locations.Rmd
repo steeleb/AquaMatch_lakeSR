@@ -66,8 +66,8 @@ product [@usgeologicalsurvey] for all waterbodies in the United States and
 territories. The NHD Best Resolution data are distributed by HUC4 as GeoPackages
 through The National Map and provide complete coverage of the conterminous US
 (CONUS), Alaska, Hawaii, the Caribbean, and the Pacific territories from a
-single, consistent source. All HU4 GeoPackages available on The National Map are
-included in lakeSR. The list of HU4 GeoPackages, along with each file's
+single, consistent source. All HUC4 GeoPackages available on The National Map are
+included in lakeSR. The list of HUC4 GeoPackages, along with each file's
 last-modified date and ETag (a unique identifier of the file version), is
 recorded in a manifest file (`lakeSR_NHD_manifest_[centers_version].csv`) so
 that the exact source data used for each version of the lakeSR locations are
@@ -91,7 +91,7 @@ reduce processing time when extracting data from GEE assuming that intermittent
 waterbodies smaller than 4 hectares would not normally be "visible" in remote
 sensing images (see Section \@ref(rs-vis)). This filtering resulted in
 `r format(nrow(a_poi_with_flags), big.mark = ",")` waterbodies included in our
-dataset, including `r format(nrow(nonCONUS), big.mark = ",")` oCONUS
+dataset, including `r format(nrow(nonCONUS), big.mark = ",")` non-CONUS
 waterbodies. This is a
 `r format(round((nrow(a_poi_with_flags)-56792)*100/56792, 0), big.mark = ",")`
 percent increase over the 56,792 lakes included in the original AquaSat product.
@@ -170,7 +170,7 @@ outside of the scope of lakeSR at this time.
 
 ### Technical Implementation of lakeSR
 
-The processing begins by listing all NHD Best Resolution HU4 GeoPackages
+The processing begins by listing all NHD Best Resolution HUC4 GeoPackages
 available on The National Map's public data repository, which defines the HUC4s
 included in lakeSR and is saved as the manifest file described in Section
 \@ref(waterbodies). To efficiently calculate the POI across hundreds of HUC4s,
@@ -229,14 +229,14 @@ rather is intended as a diagnostic tool to identify sites that may be more
 likely to have some sort of shoreline contamination. Because the lakeSR pipeline
 uses a dynamic water filter for each point and each Landsat scene (see Section
 \@ref(dswe-implementation)), shoreline and mixed pixels should be masked from
-the lakeSR data.
+the lakeSR data, but care should still be taken when interpreting these data.
 
 To determine the possibility of shoreline contamination, we add the site buffer
 used for GEE extraction (defined in the lakeSR GEE configuration file) to the
 pixel size of the sensor used for reflectance detection (see Section
 \@ref(sensor-resolution) for details). For optical bands (Red, Green, Blue, Near
 Infrared (NIR), Short Wave Infrared (SWIR)) we use the site buffer plus 30
-meters. For thermal bands, we create 3 flag columns for each sensor's (Landsat
+meters. For thermal bands, we create independent flag columns for each sensor's (Landsat
 4/5: TM, Landsat 7: ETM+, Landsat 8/9: TIRS) native thermal resolution (120, 60,
 100 meters). These flags are binary and are included in the lakeSR site file as
 the flag columns `flag_optical_shoreline`, `flag_thermal_TM_shoreline`,
@@ -484,7 +484,7 @@ a_sites_with_NHD_info %>%
 
 For each siteSR location, we attempt to assign HUC8's by intersecting the
 location with the Watershed Boundary Dataset (WBD) HUC8 polygons, which are
-downloaded once using the {hydrogeofetch} [@blodgett2023] package in R (formerly
+downloaded once using the {hydrogeofetch} [@blodgett2026] package in R (formerly
 {nhdplusTools}) rather than queried for each site. While there is a column
 (`HUCEightDigitCode`) provided with WQP sites query that attributes a HUC8 to
 sites, some of them are missing data (n =
@@ -567,7 +567,7 @@ Landsat extraction. To determine the possibility of shoreline contamination, we
 add the site buffer used for GEE extraction (200 m for siteSR) to the pixel size
 of the sensor used for reflectance detection. For optical sensor bands (Red,
 Green, Blue, NIR, SWIR) we use the site buffer plus 30 meters
-(`flag_optical_shoreline`). For thermal sensor bands, we create 3 flag columns
+(`flag_optical_shoreline`). For thermal sensor bands, we create independent flag columns
 for each sensor’s native thermal resolution (Landsat 4/5: TM 120m
 `flag_thermal_TM_shoreline`, Landsat 7: ETM+ 60 m `flag_thermal_ETM_shoreline`,
 Landsat 8/9: TIRS 100m `flag_thermal_TIRS_shoreline`). These flags are binary
@@ -640,7 +640,8 @@ data is noted in the `wb_nhd_source` and `fl_nhd_source` columns to allow users
 to know whether the value in the `wb_nhd_id` or `fl_nhd_id` columns is a NHD
 Best Resolution permanent identifier (NHDBestRes) or a NHDPlusV2 COMID
 (NHDPlusV2). These columns are not included in the current version, since all
-identifiers are NHD Best Resolution permanent identifiers.
+identifiers are NHD Best Resolution permanent identifiers. Site data are not 
+interoperable between the early version and the latest release.
 
 ### Assessing for remote sensing visibility
 
@@ -779,7 +780,22 @@ reduction was `r basis_red("flowline")`% for sites attributed to a flowline,
 `r basis_red("location_and_type")`% for sites grouped by location and type.
 Sites without an NHD attribution
 (`r format(cwx_sum$by_basis %>% filter(cluster_basis == "unclustered") %>% pull(sites), big.mark = ",")`)
-are never grouped. The examples below were selected by rule from the crosswalk.
+are never grouped.
+
+Much of this redundancy comes from sites that are, in effect, the same location:
+the same location is often reported by more than one organization, each under
+its own site name, or reported more than once with latitudes and longitudes that
+differ only slightly. Of the
+`r format(nrow(cwx_sum$distances), big.mark = ",")` grouped sites that are not
+an extraction site,
+`r round(100 * mean(cwx_sum$distances$dist_to_extraction_site_m == 0), 1)`%
+share the exact coordinates of their extraction site and
+`r round(100 * mean(cwx_sum$distances$dist_to_extraction_site_m <= 10), 1)`%
+are within 10 m of it. This is why, in most of the maps below, grouped sites
+fall exactly on top of their extraction site rather than appearing as separate
+points.
+
+The examples below were selected by rule from the crosswalk.
 In the maps, dashed circles are the 200 m GEE buffers of the sites sent to GEE,
 numbers are the count of sites a group represents, and gray lines connect
 grouped sites to their extraction site. Sites that share the location of their
@@ -907,9 +923,14 @@ cwx_sum$by_type %>%
 
 ### siteSR updates in AquaMatch
 
-In our updated workflow, we acquire and provide the historical Landsat stacks
-for all sites available from the WQP and NWIS, regardless of whether they are
-associated with a specific in situ observation present in our harmonization
-pipeline. In the previous iteration, we only provided a matchup dataset for in
-situ data. Assigning NHD flowlines and waterbodies to all siteSR sites is also a
+In our updated workflow, we acquire and provide full historical Landsat stacks
+(data for all available image dates) for every site from the WQP and NWIS that
+is deemed visible by remote sensing (Section
+\@ref(assessing-for-remote-sensing-visibility)), regardless of whether the site
+is associated with a specific *in situ* observation present in our harmonization
+pipeline. Sites that are not deemed visible by remote sensing are included in
+the siteSR site information file (flagged with `flag_RS_visible`), but no
+Landsat data are acquired for them. In the previous iteration, we only provided
+a matchup dataset, containing Landsat data only where they could be paired with
+*in situ* observations. Assigning NHD flowlines and waterbodies to all siteSR sites is also a
 feature introduced in AquaMatch.

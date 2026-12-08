@@ -14,6 +14,30 @@ related to GEE data acquisition is written in Python. If you are running the
 'default' configuration for lakeSR or siteSR the following directions are not
 applicable.
 
+## Earth Engine compute quotas {#eecu}
+
+Since April 2026, each noncommercial Google Cloud project has a monthly
+allowance of Earth Engine compute units (EECU-hours) set by its [noncommercial
+quota
+tier](https://developers.google.com/earth-engine/guides/noncommercial_tiers).
+Once a project has used its monthly allowance, its tasks continue to run, but
+in a restricted mode (fewer workers and fewer concurrent tasks) until the
+allowance resets on the first of the following month. As a result, the run time
+of the GEE data acquisition depends mostly on the quota tier of the Earth Engine
+project, not on the user's computer.
+
+The v2026-10-29 lakeSR GEE run used a project in the Partner tier (the highest
+noncommercial tier, granted by application) and still took about a month to
+complete because of these limits; the 2025-02-12 run, completed before the quota
+tiers were introduced, took 7-10 days. The acquisition code is written to limit
+EECU use (a single export for all DSWE variants and spatially compact chunks of
+locations, see Chapter \@ref(LS-SRST-pull)), but a full run will likely
+take at least a month, and longer for projects in the Contributor (1,000
+EECU-hours per month) or Community (150 EECU-hours per month) tiers. Earth
+Engine's noncommercial terms do not allow splitting a run across multiple
+projects to get around the quota, so the full acquisition should be run within
+a single Earth Engine project.
+
 ## R Environment and Package Information
 
 We recommend using the most recent release of R, R Studio, {targets} and all R
@@ -37,7 +61,7 @@ siteSR workflow, versions used, and the associated citation.
 | ggthemes             |  5.2.0   | @arnold2024                |
 | googledrive          |  2.2.0   | @mcgowan2023               |
 | kableExtra           |  1.4.1   | @zhu2024                   |
-| hydrogeofetch        |  2.0.3   | @blodgett2023              |
+| hydrogeofetch        |  2.0.3   | @blodgett2026              |
 | polylabelr           |  1.0.0   | @larsson2024               |
 | RANN                 |  2.6.2   | @jefferis2024              |
 | reticulate           |  1.46.0  | @ushey2025                 |
@@ -51,7 +75,7 @@ siteSR workflow, versions used, and the associated citation.
 | USA.state.boundaries |  1.0.1   | @embry                     |
 | viridis              |  0.6.5   | @garnier2024               |
 | xml2                 |  1.6.0   | @wickham2025               |
-| yaml                 |  2.3.12  | @garbett2024               |
+| yaml                 |  2.3.12  | @stephens2025              |
 
 ## {reticulate} Conda Environment
 

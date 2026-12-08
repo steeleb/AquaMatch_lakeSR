@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -287,17 +289,40 @@ div.csl-indent {
 <div id="software-settings" class="section level1 hasAnchor" number="4">
 <h1><span class="header-section-number">4</span> Satellite Data Acquisition Software and Settings<a href="software-settings.html#software-settings" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>Currently, all satellite data in AquaMatch are obtained using the Python API for
-Google Earth Engine <span class="citation">(Gorelick et al. 2017; Gorelick 2023)</span>. While the orchestration
+Google Earth Engine <span class="citation">(<a href="#ref-gorelick2017">Gorelick et al., 2017</a>; <a href="#ref-gorelick2023">Gorelick, 2026</a>)</span>. While the orchestration
 of data acquisition is performed by the {targets} workflow, all code directly
 related to GEE data acquisition is written in Python. If you are running the
 ‘default’ configuration for lakeSR or siteSR the following directions are not
 applicable.</p>
-<div id="r-environment-and-package-information" class="section level2 hasAnchor" number="4.1">
-<h2><span class="header-section-number">4.1</span> R Environment and Package Information<a href="software-settings.html#r-environment-and-package-information" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="eecu" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Earth Engine compute quotas<a href="software-settings.html#eecu" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Since April 2026, each noncommercial Google Cloud project has a monthly
+allowance of Earth Engine compute units (EECU-hours) set by its <a href="https://developers.google.com/earth-engine/guides/noncommercial_tiers">noncommercial
+quota
+tier</a>.
+Once a project has used its monthly allowance, its tasks continue to run, but
+in a restricted mode (fewer workers and fewer concurrent tasks) until the
+allowance resets on the first of the following month. As a result, the run time
+of the GEE data acquisition depends mostly on the quota tier of the Earth Engine
+project, not on the user’s computer.</p>
+<p>The v2026-10-29 lakeSR GEE run used a project in the Partner tier (the highest
+noncommercial tier, granted by application) and still took about a month to
+complete because of these limits; the 2025-02-12 run, completed before the quota
+tiers were introduced, took 7-10 days. The acquisition code is written to limit
+EECU use (a single export for all DSWE variants and spatially compact chunks of
+locations, see Chapter <a href="LS-SRST-pull.html#LS-SRST-pull">6</a>), but a full run will likely
+take at least a month, and longer for projects in the Contributor (1,000
+EECU-hours per month) or Community (150 EECU-hours per month) tiers. Earth
+Engine’s noncommercial terms do not allow splitting a run across multiple
+projects to get around the quota, so the full acquisition should be run within
+a single Earth Engine project.</p>
+</div>
+<div id="r-environment-and-package-information" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> R Environment and Package Information<a href="software-settings.html#r-environment-and-package-information" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We recommend using the most recent release of R, R Studio, {targets} and all R
 packages used within the workflow. The most recent run of lakeSR and siteSR was
-completed using R version 4.6.1 <span class="citation">(R Core Team 2025)</span> in R Studio 2026.10.1
-<span class="citation">(Posit team 2023)</span>. The table below lists the packages used across the lakeSR and
+completed using R version 4.6.1 <span class="citation">(<a href="#ref-rcoreteam2025">R Core Team, 2026</a>)</span> in R Studio 2026.10.1
+<span class="citation">(<a href="#ref-positteam2023">Posit team, 2026</a>)</span>. The table below lists the packages used across the lakeSR and
 siteSR workflow, versions used, and the associated citation.</p>
 <table>
 <thead>
@@ -311,150 +336,150 @@ siteSR workflow, versions used, and the associated citation.</p>
 <tr class="odd">
 <td>arrow</td>
 <td align="center">26.0.1</td>
-<td><span class="citation">Richardson et al. (2025)</span></td>
+<td><span class="citation">Richardson et al. (<a href="#ref-richardson2025">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>bookdown</td>
 <td align="center">0.47</td>
-<td><span class="citation">Xie (2016)</span>; <span class="citation">Xie (2025)</span></td>
+<td><span class="citation">Xie (<a href="#ref-xie2016">2016</a>)</span>; <span class="citation">Xie (<a href="#ref-xie2025">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>config</td>
 <td align="center">0.3.2</td>
-<td><span class="citation">Allaire (2023)</span></td>
+<td><span class="citation">Allaire (<a href="#ref-allaire2023">2023</a>)</span></td>
 </tr>
 <tr class="even">
 <td>cowplot</td>
 <td align="center">1.2.0</td>
-<td><span class="citation">Wilke (2024)</span></td>
+<td><span class="citation">Wilke (<a href="#ref-wilke2024">2025</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>crew</td>
 <td align="center">1.3.1</td>
-<td><span class="citation">Landau (2025)</span></td>
+<td><span class="citation">Landau (<a href="#ref-landau2025">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>curl</td>
 <td align="center">8.1.0</td>
-<td><span class="citation">Ooms (2025)</span></td>
+<td><span class="citation">Ooms (<a href="#ref-ooms2025">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>data.table</td>
 <td align="center">1.18.6.1</td>
-<td><span class="citation">Barrett et al. (2025)</span></td>
+<td><span class="citation">Barrett et al. (<a href="#ref-barrett2025">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>dataRetrieval</td>
 <td align="center">2.7.25</td>
-<td><span class="citation">DeCicco et al. (2025)</span></td>
+<td><span class="citation">DeCicco et al. (<a href="#ref-decicco2025">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>deming</td>
 <td align="center">1.4-1</td>
-<td><span class="citation">Therneau (2024)</span></td>
+<td><span class="citation">Therneau (<a href="#ref-therneau2024">2024</a>)</span></td>
 </tr>
 <tr class="even">
 <td>ggrepel</td>
 <td align="center">0.9.8</td>
-<td><span class="citation">Slowikowski (2024)</span></td>
+<td><span class="citation">Slowikowski (<a href="#ref-slowikowski2024">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>ggthemes</td>
 <td align="center">5.2.0</td>
-<td><span class="citation">Arnold (2024)</span></td>
+<td><span class="citation">Arnold (<a href="#ref-arnold2024">2025</a>)</span></td>
 </tr>
 <tr class="even">
 <td>googledrive</td>
 <td align="center">2.2.0</td>
-<td><span class="citation">McGowan and Bryan (2023)</span></td>
+<td><span class="citation">McGowan &amp; Bryan (<a href="#ref-mcgowan2023">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>kableExtra</td>
 <td align="center">1.4.1</td>
-<td><span class="citation">Zhu (2024)</span></td>
+<td><span class="citation">Zhu (<a href="#ref-zhu2024">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>hydrogeofetch</td>
 <td align="center">2.0.3</td>
-<td><span class="citation">Blodgett and Johnson (2023)</span></td>
+<td><span class="citation">Blodgett (<a href="#ref-blodgett2026">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>polylabelr</td>
 <td align="center">1.0.0</td>
-<td><span class="citation">Larsson (2024)</span></td>
+<td><span class="citation">Larsson (<a href="#ref-larsson2024">2024</a>)</span></td>
 </tr>
 <tr class="even">
 <td>RANN</td>
 <td align="center">2.6.2</td>
-<td><span class="citation">Jefferis et al. (2024)</span></td>
+<td><span class="citation">Jefferis et al. (<a href="#ref-jefferis2024">2024</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>reticulate</td>
 <td align="center">1.46.0</td>
-<td><span class="citation">Ushey et al. (2025)</span></td>
+<td><span class="citation">Ushey et al. (<a href="#ref-ushey2025">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>sf</td>
 <td align="center">1.1-1</td>
-<td><span class="citation">Pebesma (2018)</span>; <span class="citation">Pebesma and Bivand (2023)</span></td>
+<td><span class="citation">Pebesma (<a href="#ref-pebesma2018">2018</a>)</span>; <span class="citation">Pebesma &amp; Bivand (<a href="#ref-pebesma2023">2023</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>stringi</td>
 <td align="center">1.8.9</td>
-<td><span class="citation">Gagolewski (2022)</span></td>
+<td><span class="citation">Gagolewski (<a href="#ref-gagolewski2022">2022</a>)</span></td>
 </tr>
 <tr class="even">
 <td>tarchetypes</td>
 <td align="center">0.14.1</td>
-<td><span class="citation">Landau (2021a)</span></td>
+<td><span class="citation">Landau (<a href="#ref-landau2021a">2021a</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>targets</td>
 <td align="center">1.12.0</td>
-<td><span class="citation">Landau (2021b)</span></td>
+<td><span class="citation">Landau (<a href="#ref-landau2021">2021b</a>)</span></td>
 </tr>
 <tr class="even">
 <td>tidyverse</td>
 <td align="center">2.0.0</td>
-<td><span class="citation">Wickham et al. (2019)</span></td>
+<td><span class="citation">Wickham et al. (<a href="#ref-wickham2019">2019</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>tigris</td>
 <td align="center">2.2.1</td>
-<td><span class="citation">Walker (2025)</span></td>
+<td><span class="citation">Walker (<a href="#ref-walker2025">2025</a>)</span></td>
 </tr>
 <tr class="even">
 <td>tmap</td>
 <td align="center">4.4.1</td>
-<td><span class="citation">Tennekes (2018)</span></td>
+<td><span class="citation">Tennekes (<a href="#ref-tennekes2018">2018</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>USA.state.boundaries</td>
 <td align="center">1.0.1</td>
-<td><span class="citation">Embry (2022)</span></td>
+<td><span class="citation">Embry (<a href="#ref-embry">2023</a>)</span></td>
 </tr>
 <tr class="even">
 <td>viridis</td>
 <td align="center">0.6.5</td>
-<td><span class="citation">Garnier et al. (2024)</span></td>
+<td><span class="citation">Garnier et al. (<a href="#ref-garnier2024">2024</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>xml2</td>
 <td align="center">1.6.0</td>
-<td><span class="citation">Wickham et al. (2025)</span></td>
+<td><span class="citation">Wickham et al. (<a href="#ref-wickham2025">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>yaml</td>
 <td align="center">2.3.12</td>
-<td><span class="citation"><span class="nocase">Garbett et al.</span> (2024)</span></td>
+<td><span class="citation">Stephens &amp; Simonov (<a href="#ref-stephens2025">2025</a>)</span></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div id="reticulate-conda-environment" class="section level2 hasAnchor" number="4.2">
-<h2><span class="header-section-number">4.2</span> {reticulate} Conda Environment<a href="software-settings.html#reticulate-conda-environment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>RStudio <span class="citation">(Posit team 2023)</span> is an integrated development environment that, alongside the {reticulate} package
-<span class="citation">(Ushey et al. 2025)</span>, facilitates integration of R and Python code within the same
+<div id="reticulate-conda-environment" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> {reticulate} Conda Environment<a href="software-settings.html#reticulate-conda-environment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>RStudio <span class="citation">(<a href="#ref-positteam2023">Posit team, 2026</a>)</span> is an integrated development environment that, alongside the {reticulate} package
+<span class="citation">(<a href="#ref-ushey2025">Ushey et al., 2026</a>)</span>, facilitates integration of R and Python code within the same
 environment. In AquaMatch, we use <a href="https://github.com/AquaSat/AquaMatch_lakeSR/blob/main/python/pySetup.R">a single R
 script</a>
 to set up a {reticulate} Conda environment, with pinned versions of Python and
@@ -484,12 +509,12 @@ the conda-forge channel.</p>
 <tr class="even">
 <td>earthengine-api</td>
 <td align="center">1.7.48</td>
-<td><span class="citation">Gorelick (2023)</span></td>
+<td><span class="citation">Gorelick (<a href="#ref-gorelick2023">2026</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>pandas</td>
 <td align="center">3.0.6</td>
-<td><span class="citation">The pandas development team (2023)</span></td>
+<td><span class="citation">The pandas development team (<a href="#ref-thepandasdevelopmentteam2023">2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td>PyYAML</td>
@@ -499,7 +524,7 @@ the conda-forge channel.</p>
 <tr class="odd">
 <td>numpy</td>
 <td align="center">2.5.3</td>
-<td><span class="citation"><span class="nocase">Harris et al.</span> (2020)</span></td>
+<td><span class="citation"><span class="nocase">Harris et al.</span> (<a href="#ref-harris2020">2020</a>)</span></td>
 </tr>
 </tbody>
 </table>
@@ -515,30 +540,30 @@ environment set up; an R session crash or “OMP: Error #15” when using Python
 indicates that the Conda environment and R are loading separate copies of the
 OpenMP runtime.</p>
 </div>
-<div id="google-earth-engine-setup" class="section level2 hasAnchor" number="4.3">
-<h2><span class="header-section-number">4.3</span> Google Earth Engine Setup<a href="software-settings.html#google-earth-engine-setup" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="google-earth-engine-setup" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Google Earth Engine Setup<a href="software-settings.html#google-earth-engine-setup" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>If running the ‘admin_update’ configuration for either lakeSR or siteSR, you
 will need to have a GEE account, the gcloud Command Line Interface (CLI) installed and configured, create
 an Earth Engine Project, have successful authenticated your account, and you
 will need to alter the configuration file. All of these tasks are described in
 the section below.</p>
-<div id="create-account" class="section level3 hasAnchor" number="4.3.1">
-<h3><span class="header-section-number">4.3.1</span> Create a GEE account<a href="software-settings.html#create-account" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="create-account" class="section level3 hasAnchor" number="4.4.1">
+<h3><span class="header-section-number">4.4.1</span> Create a GEE account<a href="software-settings.html#create-account" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Creation of a GEE account is free. Click ‘Get Started’ at the far right side of
 the <a href="https://earthengine.google.com">earthengine.google.com</a> webpage to create
 an account:</p>
 <p><a href="https://earthengine.google.com"><img src="images/EE_header.png" alt="Screenshot of the landing page for earthengine.google.com, with the tab “Get Started” highlighted in a red box." /></a></p>
 </div>
-<div id="gcloud" class="section level3 hasAnchor" number="4.3.2">
-<h3><span class="header-section-number">4.3.2</span> gcloud CLI<a href="software-settings.html#gcloud" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="gcloud" class="section level3 hasAnchor" number="4.4.2">
+<h3><span class="header-section-number">4.4.2</span> gcloud CLI<a href="software-settings.html#gcloud" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>This workflow requires the installation and initiation of <a href="https://cloud.google.com/sdk/gcloud">gcloud
 CLI</a>, a command-line tool set for accessing
 Google Cloud Resources. All settings for AquaSat v2 are default <code>gcloud</code>
 configurations using a single GEE project. The link above documents how to set
 up gcloud.</p>
 </div>
-<div id="proj-setting" class="section level3 hasAnchor" number="4.3.3">
-<h3><span class="header-section-number">4.3.3</span> GEE project setting<a href="software-settings.html#proj-setting" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="proj-setting" class="section level3 hasAnchor" number="4.4.3">
+<h3><span class="header-section-number">4.4.3</span> GEE project setting<a href="software-settings.html#proj-setting" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>AquaMatch is run in a specific GEE project associated with our authenticated
 Google account. If you wish to re-run this code as written, you will not have
 proper access because the code refers to our specific GEE project. You will need
@@ -554,8 +579,8 @@ accessed by clicking on the icon to the right of the highlighted box in the
 figure above. This workflow will not run without specifying an Earth Engine
 Project that is managed by the Google Account you authenticate this run with.</p>
 </div>
-<div id="auth" class="section level3 hasAnchor" number="4.3.4">
-<h3><span class="header-section-number">4.3.4</span> GEE Authentication<a href="software-settings.html#auth" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="auth" class="section level3 hasAnchor" number="4.4.4">
+<h3><span class="header-section-number">4.4.4</span> GEE Authentication<a href="software-settings.html#auth" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Once <code>gcloud</code> is installed and initialized, the configuration file is properly
 set up, and the Python Conda environment is set up, you can authenticate your GEE
 instance. For this workflow, this is completed in the <code>run_targets.Rmd</code> script
@@ -563,6 +588,117 @@ at the root directory. This script provides explicit directions to complete this
 task before running the pipeline.</p>
 
 </div>
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-allaire2023" class="csl-entry">
+Allaire, J. J. (2023). <em>Config: Manage environment specific configuration values</em>. <a href="https://doi.org/10.32614/CRAN.package.config">https://doi.org/10.32614/CRAN.package.config</a>
+</div>
+<div id="ref-arnold2024" class="csl-entry">
+Arnold, J. B. (2025). <em>Ggthemes: Extra themes, scales and geoms for ’ggplot2’</em>. <a href="https://doi.org/10.32614/CRAN.package.ggthemes">https://doi.org/10.32614/CRAN.package.ggthemes</a>
+</div>
+<div id="ref-barrett2025" class="csl-entry">
+Barrett, T., Dowle, M., Srinivasan, A., Gorecki, J., Chirico, M., Hocking, T., Schwendinger, B., &amp; Krylov, I. (2026). <em>Data.table: Extension of ‘data.frame‘</em>. <a href="https://doi.org/10.32614/CRAN.package.data.table">https://doi.org/10.32614/CRAN.package.data.table</a>
+</div>
+<div id="ref-blodgett2026" class="csl-entry">
+Blodgett, D. (2026). <em>Hydrogeofetch: Hydrologic geospatial fabric extraction tool chain</em> (Version 2.0.0). U.S. Geological Survey; U.S. Geological Survey. <a href="https://doi.org/10.5066/P13UWPUR">https://doi.org/10.5066/P13UWPUR</a>
+</div>
+<div id="ref-decicco2025" class="csl-entry">
+DeCicco, L. A., Hirsch, R. M., Lorenz, D., Read, J. S., Walker, J., Platt, L., Watkins, D., Blodgett, D., Johnson, M., Krall, A., Stanish, L., Zemmels, J., Hinman, E., &amp; Mahoney, M. (2026). <em>dataRetrieval: R packages for discovering and retrieving water data available from u.s. Federal hydrologic web services</em> (Version 2.7.25). U.S. Geological Survey; U.S. Geological Survey. <a href="https://doi.org/10.5066/P9X4L3GE">https://doi.org/10.5066/P9X4L3GE</a>
+</div>
+<div id="ref-embry" class="csl-entry">
+Embry, I. (2023). <em>USA.state.boundaries: WGS84 datum map of the USA, including puerto rico and the u.s. Virgin islands</em>. <a href="https://doi.org/10.32614/CRAN.package.USA.state.boundaries">https://doi.org/10.32614/CRAN.package.USA.state.boundaries</a>
+</div>
+<div id="ref-gagolewski2022" class="csl-entry">
+Gagolewski, M. (2022). Stringi: Fast and portable character string processing in r. <em>Journal of Statistical Software</em>, <em>103</em>(2), 1–59. <a href="https://doi.org/10.18637/jss.v103.i02">https://doi.org/10.18637/jss.v103.i02</a>
+</div>
+<div id="ref-garnier2024" class="csl-entry">
+Garnier, S., Ross, N., Rudis, R., Camargo, A. P., Sciani, M., &amp; Scherer, C. (2024). <em>Viridis(lite) - colorblind-friendly color maps for r</em>. <a href="https://doi.org/10.5281/zenodo.4679423">https://doi.org/10.5281/zenodo.4679423</a>
+</div>
+<div id="ref-gorelick2023" class="csl-entry">
+Gorelick, N. (2026). <em>Earthengine-api: Earth engine python API</em> (Version 1.7.48) [Computer software]. Google. <a href="https://github.com/google/earthengine-api">https://github.com/google/earthengine-api</a>
+</div>
+<div id="ref-gorelick2017" class="csl-entry">
+Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google earth engine: Planetary-scale geospatial analysis for everyone. <em>Remote Sensing of Environment</em>. <a href="https://doi.org/10.1016/j.rse.2017.06.031">https://doi.org/10.1016/j.rse.2017.06.031</a>
+</div>
+<div id="ref-harris2020" class="csl-entry">
+<span class="nocase">Harris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk, M. H. van, Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., … Oliphant, T. E.</span> (2020). Array programming with NumPy. <em>Nature</em>, <em>585</em>(7825), 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">https://doi.org/10.1038/s41586-020-2649-2</a>
+</div>
+<div id="ref-jefferis2024" class="csl-entry">
+Jefferis, G., Kemp, S. E., Arya, S., &amp; Mount, D. (2024). <em>RANN: Fast nearest neighbour search (wraps ANN library) using L2 metric</em>. <a href="https://doi.org/10.32614/CRAN.package.RANN">https://doi.org/10.32614/CRAN.package.RANN</a>
+</div>
+<div id="ref-landau2021a" class="csl-entry">
+Landau, W. M. (2021a). <em>Tarchetypes: Archetypes for targets</em>. <a href="https://docs.ropensci.org/tarchetypes/,%20https://github.com/ropensci/tarchetypes">https://docs.ropensci.org/tarchetypes/, https://github.com/ropensci/tarchetypes</a>
+</div>
+<div id="ref-landau2021" class="csl-entry">
+Landau, W. M. (2021b). The targets r package: A dynamic make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. <em>Journal of Open Source Software</em>, <em>6</em>(57), 2959. <a href="https://doi.org/10.21105/joss.02959">https://doi.org/10.21105/joss.02959</a>
+</div>
+<div id="ref-landau2025" class="csl-entry">
+Landau, W. M. (2026). <em>Crew: A distributed worker launcher framework</em>. <a href="https://doi.org/10.32614/CRAN.package.crew">https://doi.org/10.32614/CRAN.package.crew</a>
+</div>
+<div id="ref-larsson2024" class="csl-entry">
+Larsson, J. (2024). <em>Polylabelr: Find the pole of inaccessibility (visual center) of a polygon</em>. <a href="https://cran.r-project.org/package=polylabelr">https://cran.r-project.org/package=polylabelr</a>
+</div>
+<div id="ref-mcgowan2023" class="csl-entry">
+McGowan, L. D., &amp; Bryan, J. (2026). <em>Googledrive: An interface to google drive</em>. <a href="https://doi.org/10.32614/CRAN.package.googledrive">https://doi.org/10.32614/CRAN.package.googledrive</a>
+</div>
+<div id="ref-ooms2025" class="csl-entry">
+Ooms, J. (2026). <em>Curl: A modern and flexible web client for r</em>. <a href="https://doi.org/10.32614/CRAN.package.curl">https://doi.org/10.32614/CRAN.package.curl</a>
+</div>
+<div id="ref-pebesma2018" class="csl-entry">
+Pebesma, E. (2018). Simple features for r: Standardized support for spatial vector data. <em>The R Journal</em>, <em>10</em>(1), 439. <a href="https://doi.org/10.32614/RJ-2018-009">https://doi.org/10.32614/RJ-2018-009</a>
+</div>
+<div id="ref-pebesma2023" class="csl-entry">
+Pebesma, E., &amp; Bivand, R. (2023). <em>Spatial data science: With applications in r</em> (1st ed.). Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9780429459016">https://doi.org/10.1201/9780429459016</a>
+</div>
+<div id="ref-positteam2023" class="csl-entry">
+Posit team. (2026). <em>RStudio: Integrated development environment for r</em>. Posit Software, PBC. <a href="http://www.posit.co/">http://www.posit.co/</a>
+</div>
+<div id="ref-rcoreteam2025" class="csl-entry">
+R Core Team. (2026). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing. <a href="https://doi.org/10.32614/R.manuals">https://doi.org/10.32614/R.manuals</a>
+</div>
+<div id="ref-richardson2025" class="csl-entry">
+Richardson, N., Cook, I., Crane, N., Dunnington, D., François, R., Keane, J., Moldovan-Grünfeld, D., Ooms, J., Wujciak-Jens, J., &amp; Apache Arrow. (2026). <em>Arrow: Integration to ’apache’ ’arrow’</em>. <a href="https://doi.org/10.32614/CRAN.package.arrow">https://doi.org/10.32614/CRAN.package.arrow</a>
+</div>
+<div id="ref-slowikowski2024" class="csl-entry">
+Slowikowski, K. (2026). <em>Ggrepel: Automatically position non-overlapping text labels with ’ggplot2’</em>. <a href="https://doi.org/10.32614/CRAN.package.ggrepel">https://doi.org/10.32614/CRAN.package.ggrepel</a>
+</div>
+<div id="ref-stephens2025" class="csl-entry">
+Stephens, J., &amp; Simonov, K. (2025). <em>Yaml: Methods to convert r data to YAML and back</em>. <a href="https://doi.org/10.32614/CRAN.package.yaml">https://doi.org/10.32614/CRAN.package.yaml</a>
+</div>
+<div id="ref-tennekes2018" class="csl-entry">
+Tennekes, M. (2018). Tmap: Thematic maps in r. <em>Journal of Statistical Software</em>, <em>84</em>(6), 1–39. <a href="https://doi.org/10.18637/jss.v084.i06">https://doi.org/10.18637/jss.v084.i06</a>
+</div>
+<div id="ref-thepandasdevelopmentteam2023" class="csl-entry">
+The pandas development team. (2026). <em>Pandas-dev/pandas: pandas</em> (Version 3.0.6) [Computer software]. Zenodo. <a href="https://10.5281/zenodo.3509134">10.5281/zenodo.3509134</a>
+</div>
+<div id="ref-therneau2024" class="csl-entry">
+Therneau, T. (2024). <em>Deming: Deming, theil-sen, passing-bablock and total least squares regression</em>. <a href="https://doi.org/10.32614/CRAN.package.deming">https://doi.org/10.32614/CRAN.package.deming</a>
+</div>
+<div id="ref-ushey2025" class="csl-entry">
+Ushey, K., Allaire, J. J., &amp; Tang, Y. (2026). <em>Reticulate: Interface to ’python’</em>. <a href="https://CRAN.R-project.org/package=reticulate">https://CRAN.R-project.org/package=reticulate</a>
+</div>
+<div id="ref-walker2025" class="csl-entry">
+Walker, K. (2025). <em>Tigris: Load census TIGER/line shapefiles</em>. <a href="https://10.32614/CRAN.package.tigris">10.32614/CRAN.package.tigris</a>
+</div>
+<div id="ref-wickham2019" class="csl-entry">
+Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019). Welcome to the tidyverse. <em>Journal of Open Source Software</em>, <em>4</em>(43), 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>
+</div>
+<div id="ref-wickham2025" class="csl-entry">
+Wickham, H., Hester, J., &amp; Ooms, J. (2026). <em>xml2: Parse XML</em>. <a href="https://doi.org/10.32614/CRAN.package.xml2">https://doi.org/10.32614/CRAN.package.xml2</a>
+</div>
+<div id="ref-wilke2024" class="csl-entry">
+Wilke, C. O. (2025). <em>Cowplot: Streamlined plot theme and plot annotations for ’ggplot2’</em>. <a href="https://doi.org/10.32614/CRAN.package.cowplot">https://doi.org/10.32614/CRAN.package.cowplot</a>
+</div>
+<div id="ref-xie2016" class="csl-entry">
+Xie, Y. (2016). <em>Bookdown: Authoring books and technical documents with r markdown</em>. <a href="https://bookdown.org/yihui/bookdown">https://bookdown.org/yihui/bookdown</a>
+</div>
+<div id="ref-xie2025" class="csl-entry">
+Xie, Y. (2026). <em>Bookdown: Authoring books and technical documents with r markdown</em>. <a href="https://github.com/rstudio/bookdown">https://github.com/rstudio/bookdown</a>
+</div>
+<div id="ref-zhu2024" class="csl-entry">
+Zhu, H. (2026). <em>kableExtra: Construct complex table with ’kable’ and pipe syntax</em>. <a href="https://doi.org/10.32614/CRAN.package.kableExtra">https://doi.org/10.32614/CRAN.package.kableExtra</a>
 </div>
 </div>
             </section>

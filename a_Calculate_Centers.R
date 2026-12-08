@@ -9,8 +9,8 @@ tar_source("a_Calculate_Centers/src/")
 # as the Chebyshev center, for all lakes/reservoirs greater than 1 ha in surface 
 # area in the USGS National Hydrography Dataset (NHD) Best Resolution product, 
 # using the `poi()` function in the {polylabelr} package. NHD Best Resolution 
-# HU4 GeoPackages are downloaded directly from The National Map. The list of 
-# HU4 files, along with each file's last-modified date and ETag, is recorded in
+# HUC4 GeoPackages are downloaded directly from The National Map. The list of 
+# HUC4 files, along with each file's last-modified date and ETag, is recorded in
 # a manifest so that the exact source data for each centers version is 
 # documented and changes to the source files are detected.
 
@@ -35,7 +35,7 @@ if (config::get(config = general_config)$calculate_centers) {
       cue = tar_cue("always")
     ),
     
-    # list all NHD Best Resolution HU4 GeoPackages available on The National 
+    # list all NHD Best Resolution HUC4 GeoPackages available on The National 
     # Map. This target is intentionally not re-run on every pipeline run so that
     # the source files are fixed for a centers version. To use updated NHD files,
     # run `tar_invalidate(a_HUC4_manifest)` and create a new centers version.
@@ -91,7 +91,7 @@ if (config::get(config = general_config)$calculate_centers) {
         a_HUC4_poi %>%
           select(-poi_method) %>%
           # waterbodies that cross HUC4 boundaries are included in more than one 
-          # HU4 file; keep a single record, preferring the HUC4 that matches the
+          # HUC4 file; keep a single record, preferring the HUC4 that matches the
           # waterbody's reachcode, then the lowest HUC4
           mutate(reachcode_match = coalesce(str_sub(reachcode, 1, 4) == huc4, FALSE)) %>% 
           arrange(permanent_identifier, desc(reachcode_match), huc4) %>% 

@@ -174,7 +174,7 @@ This workflow creates a number of files:
   the R studio environment using `tar_load(a_poi_with_flags)`.
 
 - NHD manifest file (`lakeSR_NHD_manifest_2026-10-20.csv`) listing each NHD Best
-  Resolution HU4 GeoPackage used to create the locations file, along with the
+  Resolution HUC4 GeoPackage used to create the locations file, along with the
   last-modified date and ETag of each file at the time of download. See Section
   \@ref(waterbodies) for more information about this file.
 
@@ -448,7 +448,7 @@ This workflow creates a number of files:
   using `tar_load(a_sites_with_NHD_info)`.
 
 - NHD manifest file (`siteSR_NHD_manifest_2026-10-26.csv`) listing each NHD Best
-  Resolution HU4 GeoPackage used to create the locations file, along with the
+  Resolution HUC4 GeoPackage used to create the locations file, along with the
   last-modified date and ETag of each file at the time of download. See Section
   \@ref(siteSR-locs) for more information about this file.
 
@@ -522,10 +522,6 @@ The on/off settings (`compile_locations`, `run_pekel`, `run_GEE`, `run_QA`, and
 `share_to_Drive`), the version settings (`collated_site_version`,
 `pekel_gee_version`, and `qa_version`), and the combinations that are not
 allowed are described in the README and in `config.yml`.
-
-All repositories stored on the AquaMatch GitHub will contain files that link to
-versions of the data that the AquaMatch team has harmonized so that a local run
-is not necessitated unless changes are made in upstream steps of the workflow.
 
 **gee_config.yml ("Google Earth Engine Configuration")**:
 

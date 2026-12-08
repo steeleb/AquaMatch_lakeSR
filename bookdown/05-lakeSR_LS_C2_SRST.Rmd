@@ -158,7 +158,10 @@ this example, location 1 would be extracted for both path-row 1 and 2, location
     “RUN_DATE” is the `run_date` noted in the GEE configuration file
     (`b_pull_Landsat_SRST_poi/config_files/config_poi.yml`). While this rarely
     occurs, without checking the task history in GEE a user would not know if
-    there were path-row acquisitions that failed.
+    there were path-row acquisitions that failed. Note that GEE only retains
+    roughly the previous 10 days of task history, so this check only captures
+    failures among tasks that ended in the 10 days before it runs (see Section
+    \@ref(payload-handling)).
 
 ## Overview of Acquisition Steps
 
@@ -186,14 +189,14 @@ and is automated within the lakeSR and siteSR workflows:
 6.  check to see that all tasks are complete in GEE before moving to next step
 
 7.  check to see if any tasks failed in GEE extraction which is not visible from
-    the RStudio IDE
+    the RStudio IDE (limited to GEE's roughly 10-day task history)
 
 ### Creating a Custom Configuration File {#custom-config}
 
 lakeSR and siteSR can be modified to be run by a user by setting up a new config
 file and altering the {targets} workflow to point to that config file. To
 configure a new run of this workflow, fill out the yaml file at the file path
-`b_pull_Landsat_SRST_poi/config_files/config.yml` for lakeSR and
+`b_pull_Landsat_SRST_poi/config_files/config_poi.yml` for lakeSR and
 `gee_config.yml` for siteSR. To run the pipeline with this custom configuration,
 follow the steps in `run_targets.Rmd`, which will assure proper set up and run
 the pipeline.
@@ -279,10 +282,11 @@ used to describe any non-thermal band.
     > atmospheric opacity will be less reliable, especially under high solar
     > zenith angle conditions.
 
--   `apply_fill_mask_457` and `apply_fill_mask_89`: Adds a mask band where any
-    band value is 0 before applying scaling factors to bands. Filled values are
-    infrequent; however, when acquiring data across such a large area and time
-    they are bound to happen.
+-   `apply_fill_mask_457` and `apply_fill_mask_89`: Masks out pixels where any
+    optical band is 0 (fill) before scaling factors are applied (Landsat 4, 5,
+    and 7 and Landsat 8 and 9, respectively). Filled values are infrequent;
+    however, when acquiring data across such a large area and time they are
+    bound to happen.
 
 -   `add_realistic_mask`: Adds a mask band where any optical band (Blue, Green,
     Red, NIR, SWIR1, SWIR2) is less than -0.01 after scaling, indicating
@@ -304,6 +308,12 @@ used to describe any non-thermal band.
 -   `add_sun_glint_mask`: Adds a mask band where any optical band other than
     the Landsat 8/9 Aerosol band is greater than or equal to 0.2, indicating
     likely sun glint artifacts.
+
+-   `add_ir_glint_flag`: Adds a band flagging pixels where all three infrared
+    bands (NIR, SWIR1, and SWIR2) are greater than or equal to 0.1, indicating
+    possible sun glint in the infrared. This is a flag only and is not used to
+    mask pixels; it is tallied in the `pCount_ir_glint` column (see Section
+    \@ref(diagnostic-columns)).
 
 ### Defining water area {#dswe-implementation}
 
@@ -448,7 +458,16 @@ Working down the diagram:
     glint masks. A pixel can fail both, so these counts may overlap.
     `pCount_ir_glint` counts pixels where NIR, SWIR1, and SWIR2 are all greater
     than or equal to 0.1, which indicates possible sun glint in the infrared.
-    It is a flag only and is not used to mask pixels.
+    It is a flag only and is not used to mask pixels. At this same layer, a
+    set of per-band counts records how many pixels fall below or above each
+    threshold for each band: `pCount_<band>_zero` (value less than 0),
+    `pCount_<band>_thresh` (value less than -0.01), and `pCount_<band>_glint`
+    (value greater than or equal to 0.2) for the Blue, Green, Red, NIR, SWIR1,
+    and SWIR2 bands, and `pCount_nir_ir_glint`, `pCount_swir1_ir_glint`, and
+    `pCount_swir2_ir_glint` (value greater than or equal to 0.1). Landsat 8/9
+    files also include `pCount_aero_zero` and `pCount_aero_thresh` for the
+    Aerosol band. These counts show which bands are responsible for the
+    pixels removed by the realistic value and sun glint masks.
 
 -   **Summarized pixels.** Pixels that pass every mask are summarized in the
     `med_`, `mean_`, `sd_`, and `min_SurfaceTemp` columns.
@@ -517,7 +536,15 @@ completed or failed without (a) manually looking at the tasks list or (b)
 programatically checking the task list. This stores a text file at the filepath
 `b_pull_Landsat_SRST_poi/out/GEE_task_errors_vRUN_DATE.csv` containing the names
 of the tasks that have failed. If no tasks have failed, no file will be present.
-Generally speaking, failed tasks would indicate an error within the GEE
+
+This check is limited by GEE's task history, which only retains tasks from
+roughly the previous 10 days. Because a full lakeSR run takes about a month,
+the check runs once all tasks are complete and will only capture failures among
+tasks that ended in the final ~10 days of the run; earlier failures will not be
+recorded and the absence of the error file does not guarantee that every task
+succeeded. To catch failures across the full run, check the task list at
+<https://code.earthengine.google.com/tasks> periodically while the run is in
+progress. Generally speaking, failed tasks would indicate an error within the GEE
 acquisition script, usually due to changes in the
 `b_pull_Landsat_SRST_poi/py/run_GEE_per_pathrow.py` script. We recommend
 checking the task status of the GEE run at

@@ -1,7 +1,7 @@
 #' @title Calculate POI centers for NHD Best Resolution waterbodies by HUC4
 #'
 #' @description
-#' Download the NHD Best Resolution HU4 GeoPackage from The National Map, subset
+#' Download the NHD Best Resolution HUC4 GeoPackage from The National Map, subset
 #' the waterbodies to lakes/reservoirs >= 1ha (excluding small intermittent
 #' lakes/ponds), and calculate the POI for each polygon. POI distance to shore
 #' is calculated in meters using the UTM coordinate system and the POI is

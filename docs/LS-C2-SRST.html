@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -355,7 +357,7 @@ AquaMatch</th>
 <tbody>
 <tr class="odd">
 <td>Landsat 4 TM
-<span class="citation">(Observation and Center 2020)</span></td>
+<span class="citation">(<a href="#ref-eroscenter">Observation &amp; Center, 2020</a>)</span></td>
 <td align="center">1982-07-16</td>
 <td align="center">1993-12-14</td>
 <td align="center">2001-06-15</td>
@@ -366,7 +368,7 @@ Mission</td>
 </tr>
 <tr class="even">
 <td>Landsat 5 TM
-<span class="citation">(Observation and Center 2020)</span></td>
+<span class="citation">(<a href="#ref-eroscenter">Observation &amp; Center, 2020</a>)</span></td>
 <td align="center">1984-03-01</td>
 <td align="center">2011-11-18</td>
 <td align="center">2013-06-05</td>
@@ -378,7 +380,7 @@ Mission</td>
 <tr class="odd">
 <td>Landsat 7
 ETM+
-<span class="citation">(Earth Resources Observation and Science (EROS) Center 1999)</span></td>
+<span class="citation">(<a href="#ref-eros1999">Earth Resources Observation and Science (EROS) Center, 1999</a>)</span></td>
 <td align="center">1999-04-15</td>
 <td align="center">2022-04-06</td>
 <td align="center">2025-06-04</td>
@@ -389,7 +391,7 @@ through
 <tr class="even">
 <td>Landsat 8
 OLI/TIRS
-<span class="citation">(Earth Resources Observation and Science (EROS) Center 2013)</span></td>
+<span class="citation">(<a href="#ref-eros2013">Earth Resources Observation and Science (EROS) Center, 2013</a>)</span></td>
 <td align="center">2013-02-11</td>
 <td align="center">N/A</td>
 <td align="center">N/A</td>
@@ -400,7 +402,7 @@ through
 <tr class="odd">
 <td>Landsat 9
 OLI-2/TIRS-2
-<span class="citation">(Earth Resources Observation and Science (EROS) Center 2013)</span></td>
+<span class="citation">(<a href="#ref-eros2013">Earth Resources Observation and Science (EROS) Center, 2013</a>)</span></td>
 <td align="center">2021-09-27</td>
 <td align="center">N/A</td>
 <td align="center">N/A</td>
@@ -420,8 +422,8 @@ available despite the scanline error since the data are still of acceptable
 quality <a href="https://www.usgs.gov/faqs/what-landsat-7-etm-slc-data">per the USGS</a>.
 Additionally, Landsat 7 began to experience orbital drift beginning in 2017,
 resulting in top-of-atmosphere (and therefore also surface reflectance) values
-that had growing uncertainties over time as the drift increased <span class="citation">(Qiu et al. 2021)</span>. Qui
-<span class="citation">(2021)</span> suggests that data are not robust enough for trend analysis after
+that had growing uncertainties over time as the drift increased <span class="citation">(<a href="#ref-qiu2021">Qiu et al., 2021</a>)</span>. Qui
+<span class="citation">(<a href="#ref-qiu2021">2021</a>)</span> suggests that data are not robust enough for trend analysis after
 the start of the growing season in 2020, but because their analysis was of NDVI,
 we conservatively truncate the data at the end of 2019.</p>
 <div id="band-value-ranges" class="section level3 hasAnchor" number="5.2.1">
@@ -574,9 +576,9 @@ Blue, NIR, SWIR) but has varied over the historic record for thermal data:</p>
 been resampled to 30m.</p>
 <p>Alongside the pixel resolution of the sensors is the radiometric resolution at
 which the data are stored. TM and ETM+ data are stored as 8-bit data products
-<span class="citation">US Geological Survey (2020a)</span>, OLI data are quantized to
-12 bits <span class="citation">(US Geological Survey 2019)</span> and Landsat 9 to 14 bits
-<span class="citation">(US Geological Survey 2022)</span>. This equates to 256 shades per band for Landsat 4-7
+<span class="citation">US Geological Survey (<a href="#ref-usgeologicalsurvey2020a">2020a</a>)</span>, OLI data are quantized to
+12 bits <span class="citation">(<a href="#ref-usgeologicalsurvey2019">US Geological Survey, 2019</a>)</span> and Landsat 9 to 14 bits
+<span class="citation">(<a href="#ref-usgeologicalsurvey2022">US Geological Survey, 2022</a>)</span>. This equates to 256 shades per band for Landsat 4-7
 (2<sup>8</sup>), 4,096 shades for Landsat 8 (2<sup>12</sup>) and 16,384 shades for Landsat 9
 (2<sup>14</sup>), where higher numbers allow for greater precision of measurement in a
 given band. All Collection 2 Level 2 Surface Reflectance and Surface Temperature
@@ -647,14 +649,39 @@ auxiliary data inputs to generate a scientifically viable product.</em></p>
 <div id="atm-corr" class="section level3 hasAnchor" number="5.3.1">
 <h3><span class="header-section-number">5.3.1</span> SR Atmospheric Processing<a href="LS-C2-SRST.html#atm-corr" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The SR product for Landsat 4-7 is calculated using the Land Ecosystem
-Disturbance Adaptive Processing System (LEDAPS) <span class="citation">(Schmidt et al. 2013)</span> and Landsat 8 and
+Disturbance Adaptive Processing System (LEDAPS) <span class="citation">(<a href="#ref-schmidt2013">Schmidt et al., 2013</a>)</span> and Landsat 8 and
 9 SR data are calculated using the Land Surface Reflectance Code (LaSRC)
-algorithm <span class="citation">(Vermote et al. 2016)</span>. The two algorithms are functionally different, but the
+algorithm <span class="citation">(<a href="#ref-vermote2016">Vermote et al., 2016</a>)</span>. The two algorithms are functionally different, but the
 outcome is the same: a consistently-processed surface reflectance product that
 is available worldwide. See the table under section heading <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance">‘Differences in
 Surface Reflectance Processing Algorithms’ on the USGS Landsat C2
 website</a>
 for details.</p>
+<p>We acknowledge that both LEDAPS and LaSRC were developed and tuned for land
+surfaces, not for water. Water is a dark target where the water-leaving signal
+is a small fraction of the signal measured at the sensor, so small errors in
+atmospheric correction (e.g., from aerosol retrieval, adjacency effects, or sun
+and sky glint) can be large relative to the aquatic signal. Atmospheric
+correction algorithms designed specifically for aquatic applications exist
+<span class="citation">(e.g., <a href="#ref-vanhellemont2019">Vanhellemont, 2019</a>)</span>, but they are not available as a standard,
+globally-processed product for the full Landsat 4-9 record in Google Earth
+Engine. lakeSR uses the Collection 2 SR product
+because it is processed consistently, available globally, and accessible
+through cloud-based platforms like Google Earth Engine, and because there is
+precedent for using the Landsat SR product to study inland waters. Early
+large-scale inland water datasets and analyses were built on the Collection 1 SR
+product <span class="citation">(e.g., <a href="#ref-ross2019">Ross et al., 2019</a>; <a href="#ref-gardner2021">Gardner et al., 2021</a>; <a href="#ref-meyer2024">Meyer et al., 2024</a>; <a href="#ref-topp">Topp et al., 2020</a>)</span>, and more recent
+work has used the Collection 2 SR and ST products <span class="citation">(e.g., <a href="#ref-king">King et al., 2025</a>; <a href="#ref-sillen2026">Sillen et al., 2026</a>)</span>.</p>
+<p>We consider the Collection 2 SR product an acceptable tradeoff for inland water
+applications when it is paired with rigorous quality assurance and quality
+control (Section <a href="post-hoc-qa.html#post-hoc-qa">7</a>) and when intermission handoffs are applied
+to standardize band values between missions (Section <a href="define-handoff.html#define-handoff">8</a>).
+<span class="citation">Maciel et al. (<a href="#ref-maciel2023">2023</a>)</span> notes that the Landsat SR product should not be used as an aquatic
+timeseries without careful handling of data between missions; for this reason,
+<strong>applying intermission handoffs is an absolute requirement for any timeseries
+analysis using lakeSR</strong>. Users should also keep the land-tuned atmospheric
+correction in mind when interpreting lakeSR data, particularly for the coastal
+aerosol band, which has the highest uncertainty over water <span class="citation">(<a href="#ref-maciel2023">Maciel et al., 2023</a>)</span>.</p>
 </div>
 </div>
 <div id="st-product" class="section level2 hasAnchor" number="5.4">
@@ -666,7 +693,7 @@ product page and has been summarized here for the purpose of providing
 background information about the Landsat archive relevant to the creation and
 use of lakeSR and siteSR products.</em></p>
 <p>The Landsat Collection 2 Surface Temperature product is calculated using a
-single-channel algorithm <span class="citation">(Cook et al. 2014)</span> to convert the thermal band data to
+single-channel algorithm <span class="citation">(<a href="#ref-cook2014">Cook et al., 2014</a>)</span> to convert the thermal band data to
 temperature estimates in degrees Kelvin. While these data are considered
 interoperable over space and time with few differences in the ST algorithm
 product within Collection 2, there do appear to be slight differences in the ST
@@ -691,10 +718,67 @@ of <code>MonitoringLocationTypeName</code>, the flags assigned from our NHD assi
 process, and the distance columns from that process to assess whether or not the
 temperature data is appropriate for a given site. Additional assessments may be
 necessary to assess whether it is appropriate to use the temperature data for
-discrete analysis of temperature trends/patterns. <span class="citation">King et al. (2025)</span> noted that handoff
+discrete analysis of temperature trends/patterns. <span class="citation">King et al. (<a href="#ref-king">2025</a>)</span> noted that handoff
 coefficients should be used for the surface temperature product as well, see
 Section <a href="define-handoff.html#define-handoff">8</a> for details.</p>
 
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-cook2014" class="csl-entry">
+Cook, M., Schott, J. R., Mandel, J., &amp; Raqueno, N. (2014). Development of an operational calibration methodology for the landsat thermal data archive and initial testing of the atmospheric compensation component of a land surface temperature (LST) product from the archive. <em>Remote Sensing</em>, <em>6</em>(11), 1124411266. <a href="https://doi.org/10.3390/rs61111244">https://doi.org/10.3390/rs61111244</a>
+</div>
+<div id="ref-eros1999" class="csl-entry">
+Earth Resources Observation and Science (EROS) Center. (1999). <em>Landsat 7 enhanced thematic mapper plus level-2, collection 2</em>. U.S. Geological Survey. <a href="https://doi.org/10.5066/P9C7I13B">https://doi.org/10.5066/P9C7I13B</a>
+</div>
+<div id="ref-eros2013" class="csl-entry">
+Earth Resources Observation and Science (EROS) Center. (2013). <em>Landsat 8-9 operational land imager / thermal infrared sensor level-2, collection 2</em>. U.S. Geological Survey. <a href="https://doi.org/10.5066/P9OGBGM6">https://doi.org/10.5066/P9OGBGM6</a>
+</div>
+<div id="ref-gardner2021" class="csl-entry">
+Gardner, J. R., Yang, X., Topp, S. N., Ross, M. R. V., Altenau, E. H., &amp; Pavelsky, T. M. (2021). The color of rivers. <em>Geophysical Research Letters</em>, <em>48</em>(1), e2020GL088946. <a href="https://doi.org/10.1029/2020GL088946">https://doi.org/10.1029/2020GL088946</a>
+</div>
+<div id="ref-king" class="csl-entry">
+King, T. V., Bean, R. A., Walton-Day, K., Mast, M. A., Gohring, E. J., Gidley, R. G., Day, N. K., &amp; Gibney, N. D. (2025). Remote sensing of chlorophyll a and temperature to support algal bloom monitoring in blue mesa reservoir, colorado. <em>JAWRA Journal of the American Water Resources Association</em>, <em>61</em>(4). <a href="https://doi.org/10.1111/1752-1688.70038">https://doi.org/10.1111/1752-1688.70038</a>
+</div>
+<div id="ref-maciel2023" class="csl-entry">
+Maciel, D. A., Pahlevan, N., Barbosa, C. C. F., Novo, E. M. L. de M. de, Paulino, R. S., Martins, V. S., Vermote, E., &amp; Crawford, C. J. (2023). Validity of the landsat surface reflectance archive for aquatic science: Implications for cloud-based analysis. <em>Limnology and Oceanography Letters</em>, <em>8</em>(n/a). <a href="https://doi.org/10.1002/lol2.10344">https://doi.org/10.1002/lol2.10344</a>
+</div>
+<div id="ref-meyer2024" class="csl-entry">
+Meyer, M. F., Topp, S. N., King, T. V., Ladwig, R., Pilla, R. M., Dugan, H. A., Eggleston, J. R., Hampton, S. E., Leech, D. M., Oleksy, I. A., Ross, J. C., Ross, M. R. V., Woolway, R. I., Yang, X., Brousil, M. R., Fickas, K. C., Padowski, J. C., Pollard, A. I., Ren, J., &amp; Zwart, J. A. (2024). National-scale remotely sensed lake trophic state from 1984 through 2020. <em>Scientific Data</em>, <em>11</em>(1), 77. <a href="https://doi.org/10.1038/s41597-024-02921-0">https://doi.org/10.1038/s41597-024-02921-0</a>
+</div>
+<div id="ref-eroscenter" class="csl-entry">
+Observation, E. R., &amp; Center, S. (EROS). (2020). <em>USGS EROS archive - landsat archives - landsat 4-5 TM collection 2 level-2 science products</em>. U.S. Geological Survey. <a href="https://doi.org/doi.org/10.5066/P9IAXOVV">https://doi.org/doi.org/10.5066/P9IAXOVV</a>
+</div>
+<div id="ref-qiu2021" class="csl-entry">
+Qiu, S., Zhu, Z., Shang, R., &amp; Crawford, C. J. (2021). Can landsat 7 preserve its science capability with a drifting orbit? <em>Science of Remote Sensing</em>, <em>4</em>, 100026. <a href="https://doi.org/10.1016/j.srs.2021.100026">https://doi.org/10.1016/j.srs.2021.100026</a>
+</div>
+<div id="ref-ross2019" class="csl-entry">
+Ross, M. R. V., Topp, S. N., Appling, A. P., Yang, X., Kuhn, C., Butman, D., Simard, M., &amp; Pavelsky, T. M. (2019). AquaSat: A data set to enable remote sensing of water quality for inland waters. <em>Water Resources Research</em>, <em>55</em>(11), 10012–10025. <a href="https://doi.org/10.1029/2019WR024883">https://doi.org/10.1029/2019WR024883</a>
+</div>
+<div id="ref-schmidt2013" class="csl-entry">
+Schmidt, G., Jenkerson, C. B., Masek, J., Vermote, E., &amp; Gao, F. (2013). <em>Landsat ecosystem disturbance adaptive processing system (LEDAPS) algorithm description</em> (p. 27). <a href="https://doi.org/10.3133/ofr20131057">https://doi.org/10.3133/ofr20131057</a>
+</div>
+<div id="ref-sillen2026" class="csl-entry">
+Sillen, S. J., Zuccolotto, G., Steele, B., Ross, M. R. V., Elliott, E. M., &amp; Gardner, J. (2026). Satellite-derived chlorophyll-a of the ohio and illinois rivers (CHOIR). <em>Journal of Geophysical Research: Biogeosciences</em>, <em>131</em>(9), e2025JG009662. <a href="https://doi.org/10.1029/2025JG009662">https://doi.org/10.1029/2025JG009662</a>
+</div>
+<div id="ref-topp" class="csl-entry">
+Topp, S., Pavelsky, T., Yang, X., Gardner, J., &amp; Ross, M. R. V. (2020). <em>LimnoSat-US: A remote sensing dataset for u.s. Lakes from 1984-2020</em>. <a href="https://doi.org/10.5281/zenodo.4139695">https://doi.org/10.5281/zenodo.4139695</a>
+</div>
+<div id="ref-usgeologicalsurvey2019" class="csl-entry">
+US Geological Survey. (2019). <em>Landsat 8 (L8) data users handbook</em>. <a href="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/LSDS-1574_L8_Data_Users_Handbook-v5.0.pdf">https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/LSDS-1574_L8_Data_Users_Handbook-v5.0.pdf</a>
+</div>
+<div id="ref-usgeologicalsurvey2020a" class="csl-entry">
+US Geological Survey. (2020a). <em>Landsat 7 (L7) enhanced thematic mapper plus (ETM+) collection 2 (C2) level 1 (L1) data format control book (DFCB)</em>. <a href="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/LSDS-1414_Landsat7ETM-C2-L1-DFCB-v3.pdf">https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/LSDS-1414_Landsat7ETM-C2-L1-DFCB-v3.pdf</a>
+</div>
+<div id="ref-usgeologicalsurvey2022" class="csl-entry">
+US Geological Survey. (2022). <em>Landsat 9 data users handbook</em>. <a href="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/LSDS-2082_L9-Data-Users-Handbook_v1.pdf">https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/LSDS-2082_L9-Data-Users-Handbook_v1.pdf</a>
+</div>
+<div id="ref-vanhellemont2019" class="csl-entry">
+Vanhellemont, Q. (2019). Adaptation of the dark spectrum fitting atmospheric correction for aquatic applications of the landsat and sentinel-2 archives. <em>Remote Sensing of Environment</em>, <em>225</em>, 175–192. <a href="https://doi.org/10.1016/j.rse.2019.03.010">https://doi.org/10.1016/j.rse.2019.03.010</a>
+</div>
+<div id="ref-vermote2016" class="csl-entry">
+Vermote, E., Justice, C., Claverie, M., &amp; Franch, B. (2016). Preliminary analysis of the performance of the landsat 8/OLI land surface reflectance product. <em>Remote Sensing of Environment</em>, <em>185</em>, 46–56. https://doi.org/<a href="https://doi.org/10.1016/j.rse.2016.04.008">https://doi.org/10.1016/j.rse.2016.04.008</a>
 </div>
 </div>
             </section>

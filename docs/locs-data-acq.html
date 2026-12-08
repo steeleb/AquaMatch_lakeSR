@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -317,12 +319,12 @@ remote sensing data.</p>
 <div id="waterbodies" class="section level2 hasAnchor" number="3.1">
 <h2><span class="header-section-number">3.1</span> Waterbodies Included in lakeSR<a href="locs-data-acq.html#waterbodies" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For lakeSR, we use the USGS National Hydrography Dataset (NHD) Best Resolution
-product <span class="citation">(US Geological Survey 2023b)</span> for all waterbodies in the United States and
+product <span class="citation">(<a href="#ref-usgeologicalsurvey">US Geological Survey, 2023b</a>)</span> for all waterbodies in the United States and
 territories. The NHD Best Resolution data are distributed by HUC4 as GeoPackages
 through The National Map and provide complete coverage of the conterminous US
 (CONUS), Alaska, Hawaii, the Caribbean, and the Pacific territories from a
-single, consistent source. All HU4 GeoPackages available on The National Map are
-included in lakeSR. The list of HU4 GeoPackages, along with each file’s
+single, consistent source. All HUC4 GeoPackages available on The National Map are
+included in lakeSR. The list of HUC4 GeoPackages, along with each file’s
 last-modified date and ETag (a unique identifier of the file version), is
 recorded in a manifest file (<code>lakeSR_NHD_manifest_[centers_version].csv</code>) so
 that the exact source data used for each version of the lakeSR locations are
@@ -347,7 +349,7 @@ reduce processing time when extracting data from GEE assuming that intermittent
 waterbodies smaller than 4 hectares would not normally be “visible” in remote
 sensing images (see Section <a href="locs-data-acq.html#rs-vis">3.2.1</a>). This filtering resulted in
 1,102,446 waterbodies included in our
-dataset, including 416,721 oCONUS
+dataset, including 416,721 non-CONUS
 waterbodies. This is a
 1,841
 percent increase over the 56,792 lakes included in the original AquaSat product.</p>
@@ -369,12 +371,12 @@ link lakeSR locations to the NHD Best Resolution waterbody features.</p>
 <h3><span class="header-section-number">3.1.1</span> Updates in AquaMatch<a href="locs-data-acq.html#updates-in-aquamatch" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Some changes in lake polygon and center point have been made in modernizing and
 scaling from LimnoSat-US. The lake center aspect called “deepest point” of
-LimnoSat-US was built upon HydroLakes <span class="citation">(Messager et al. 2016)</span>, a global database of
+LimnoSat-US was built upon HydroLakes <span class="citation">(<a href="#ref-messager2016">Messager et al., 2016</a>)</span>, a global database of
 lakes greater than 10 hectares accounting for 1.4 million waterbodies and a
 total surface area of 2.67 million km² worldwide. While this dataset of lakes
 represents ~55% of the worldwide surface area of lakes greater than 1 hectare,
 it is only a sliver of the estimated 27 million waterbodies in the world
-<span class="citation">(Verpoorter et al. 2014)</span>. AquaMatch uses the <a href="https://www.usgs.gov/national-hydrography">USGS’s National Hydrography
+<span class="citation">(<a href="#ref-verpoorter2014">Verpoorter et al., 2014</a>)</span>. AquaMatch uses the <a href="https://www.usgs.gov/national-hydrography">USGS’s National Hydrography
 products</a> which map the surface
 waters of the United States, and allows for reduction in minimum size of
 waterbody and an increase in coverage of freshwater systems across the United
@@ -384,17 +386,17 @@ States and permanently inhabited territories.</p>
 <h3><span class="header-section-number">3.1.2</span> Pole of Inaccessibility<a href="locs-data-acq.html#poi" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The USGS National Hydrography products contain smaller and higher resolution
 polygons than the HydroLakes shapes, which makes it computationally impossible
-to use the Chebyshev Center <span class="citation">(“deepest point,” Yang 2020)</span> calculation used in
+to use the Chebyshev Center <span class="citation">(“deepest point,” <a href="#ref-yang2020">Yang, 2020</a>)</span> calculation used in
 LimnoSat-US due to the number of vertices in each polygon. To replace this
 important step in the update, we employ the concept of pole of inaccessibility
-<span class="citation">(POI, Stefansson 1920)</span>.</p>
+<span class="citation">(POI, <a href="#ref-stefansson1920">Stefansson, 1920</a>)</span>.</p>
 <p>The concept of POI is used to define the geographic center of a circle with the
 largest circumference within any complex polygon. The foundational principle is
 used widely to describe the arctic pole of inaccessibility, that is the point in
 the northern arctic circle that is the furthest from land, but has also been
-used to describe the geographic center of landmasses <span class="citation">(Garcia-Castellanos and Lombardo 2007)</span>.
+used to describe the geographic center of landmasses <span class="citation">(<a href="#ref-garcia-castellanos2007">Garcia-Castellanos &amp; Lombardo, 2007</a>)</span>.
 For lakeSR, we use POI to determine the point in a waterbody that is furthest
-from the shoreline using the <code>polylabelr::poi()</code> function <span class="citation">(Larsson 2024)</span>, which
+from the shoreline using the <code>polylabelr::poi()</code> function <span class="citation">(<a href="#ref-larsson2024">Larsson, 2024</a>)</span>, which
 calculates a point in space and the radius of the circle used to define the POI.</p>
 <p>Waterbody polygons are passed to <code>poi()</code> with islands represented as holes in
 the polygon, so that the distance-to-shore accounts for island shorelines. For
@@ -419,7 +421,7 @@ outside of the scope of lakeSR at this time.</p>
 </div>
 <div id="technical-implementation-of-lakesr" class="section level3 hasAnchor" number="3.1.3">
 <h3><span class="header-section-number">3.1.3</span> Technical Implementation of lakeSR<a href="locs-data-acq.html#technical-implementation-of-lakesr" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The processing begins by listing all NHD Best Resolution HU4 GeoPackages
+<p>The processing begins by listing all NHD Best Resolution HUC4 GeoPackages
 available on The National Map’s public data repository, which defines the HUC4s
 included in lakeSR and is saved as the manifest file described in Section
 <a href="locs-data-acq.html#waterbodies">3.1</a>. To efficiently calculate the POI across hundreds of HUC4s,
@@ -475,13 +477,13 @@ rather is intended as a diagnostic tool to identify sites that may be more
 likely to have some sort of shoreline contamination. Because the lakeSR pipeline
 uses a dynamic water filter for each point and each Landsat scene (see Section
 <a href="LS-SRST-pull.html#dswe-implementation">6.3.2</a>), shoreline and mixed pixels should be masked from
-the lakeSR data.</p>
+the lakeSR data, but care should still be taken when interpreting these data.</p>
 <p>To determine the possibility of shoreline contamination, we add the site buffer
 used for GEE extraction (defined in the lakeSR GEE configuration file) to the
 pixel size of the sensor used for reflectance detection (see Section
 <a href="LS-C2-SRST.html#sensor-resolution">5.2.2</a> for details). For optical bands (Red, Green, Blue, Near
 Infrared (NIR), Short Wave Infrared (SWIR)) we use the site buffer plus 30
-meters. For thermal bands, we create 3 flag columns for each sensor’s (Landsat
+meters. For thermal bands, we create independent flag columns for each sensor’s (Landsat
 4/5: TM, Landsat 7: ETM+, Landsat 8/9: TIRS) native thermal resolution (120, 60,
 100 meters). These flags are binary and are included in the lakeSR site file as
 the flag columns <code>flag_optical_shoreline</code>, <code>flag_thermal_TM_shoreline</code>,
@@ -519,7 +521,7 @@ siteSR workflow. The primary output file of this process is the siteSR site file
 (<code>siteSR_collated_WQP_NWIS_sites_with_NHD_info_2025-06-04.csv</code>).</p>
 <p><strong>Background</strong></p>
 <p>The acquisition locations within siteSR are defined using the {dataRetrieval}
-package <span class="citation">(DeCicco et al. 2025)</span> functions <code>whatWQPsites()</code> and <code>whatNWISsites()</code> which
+package <span class="citation">(<a href="#ref-decicco2025">DeCicco et al., 2026</a>)</span> functions <code>whatWQPsites()</code> and <code>whatNWISsites()</code> which
 are stored in the siteSR site file. All sites were filtered for those that
 represent surface water according to the populated <code>MonitoringLocationTypeName</code>
 for WQP sites and <code>site_tp_cd</code> (“site type code”) for NWIS sites. These sites
@@ -623,7 +625,7 @@ Figure 3.5: AquaMatch <code>harmonized_site_type</code> categories provided in s
 <p><strong>HUC8 assignment</strong></p>
 <p>For each siteSR location, we attempt to assign HUC8’s by intersecting the
 location with the Watershed Boundary Dataset (WBD) HUC8 polygons, which are
-downloaded once using the {hydrogeofetch} <span class="citation">(Blodgett and Johnson 2023)</span> package in R (formerly
+downloaded once using the {hydrogeofetch} <span class="citation">(<a href="#ref-blodgett2026">Blodgett, 2026</a>)</span> package in R (formerly
 {nhdplusTools}) rather than queried for each site. While there is a column
 (<code>HUCEightDigitCode</code>) provided with WQP sites query that attributes a HUC8 to
 sites, some of them are missing data (n =
@@ -658,7 +660,7 @@ provided by WQP/NWIS site information</p>
 </blockquote>
 <p><strong>NHD Waterbody Feature Assignment</strong></p>
 <p>Using the assigned HUC8 information, we assign waterbodies and flowlines to
-sites using the NHD Best Resolution files from The National Map <span class="citation">(e.g. US Geological Survey 2023b)</span>, iterating by HUC4. The GeoPackage for each HUC4 is
+sites using the NHD Best Resolution files from The National Map <span class="citation">(e.g. <a href="#ref-usgeologicalsurvey">US Geological Survey, 2023b</a>)</span>, iterating by HUC4. The GeoPackage for each HUC4 is
 downloaded once and checked against a manifest recording the version of each
 file available at the time of the run, so that the NHD data used are known and
 reproducible. Distances and buffers are calculated in the local UTM zone of each
@@ -694,7 +696,7 @@ Landsat extraction. To determine the possibility of shoreline contamination, we
 add the site buffer used for GEE extraction (200 m for siteSR) to the pixel size
 of the sensor used for reflectance detection. For optical sensor bands (Red,
 Green, Blue, NIR, SWIR) we use the site buffer plus 30 meters
-(<code>flag_optical_shoreline</code>). For thermal sensor bands, we create 3 flag columns
+(<code>flag_optical_shoreline</code>). For thermal sensor bands, we create independent flag columns
 for each sensor’s native thermal resolution (Landsat 4/5: TM 120m
 <code>flag_thermal_TM_shoreline</code>, Landsat 7: ETM+ 60 m <code>flag_thermal_ETM_shoreline</code>,
 Landsat 8/9: TIRS 100m <code>flag_thermal_TIRS_shoreline</code>). These flags are binary
@@ -756,7 +758,8 @@ data is noted in the <code>wb_nhd_source</code> and <code>fl_nhd_source</code> c
 to know whether the value in the <code>wb_nhd_id</code> or <code>fl_nhd_id</code> columns is a NHD
 Best Resolution permanent identifier (NHDBestRes) or a NHDPlusV2 COMID
 (NHDPlusV2). These columns are not included in the current version, since all
-identifiers are NHD Best Resolution permanent identifiers.</p>
+identifiers are NHD Best Resolution permanent identifiers. Site data are not
+interoperable between the early version and the latest release.</p>
 </div>
 <div id="assessing-for-remote-sensing-visibility" class="section level3 hasAnchor" number="3.2.3">
 <h3><span class="header-section-number">3.2.3</span> Assessing for remote sensing visibility<a href="locs-data-acq.html#assessing-for-remote-sensing-visibility" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -766,7 +769,7 @@ where we only acquire data for lakes, reservoirs and ponds according to the NHD.
 This was a functional choice, as estuary extents are limited in the NHD (and
 when present the technique to determine the POI may not be appropriate).</p>
 <p>We use the European Commission’s JRC Global Surface Water Mapping Layers v1.4
-<span class="citation">(Pekel et al. 2016)</span> to determine whether or not sites are visible by remote sensing (RS
+<span class="citation">(<a href="#ref-pekel2016">Pekel et al., 2016</a>)</span> to determine whether or not sites are visible by remote sensing (RS
 visible) and should therefore be sent through the GEE data acquisition process
 detailed in Section <a href="LS-SRST-pull.html#LS-SRST-pull">6</a>. The JRC surface water dataset is a
 compilation of 38 years of the Landsat record and enumerates the proportion of
@@ -866,7 +869,20 @@ reduction was 46.8% for sites attributed to a flowline,
 41.5% for sites grouped by location and type.
 Sites without an NHD attribution
 (17,196)
-are never grouped. The examples below were selected by rule from the crosswalk.
+are never grouped.</p>
+<p>Much of this redundancy comes from sites that are, in effect, the same location:
+the same location is often reported by more than one organization, each under
+its own site name, or reported more than once with latitudes and longitudes that
+differ only slightly. Of the
+174,963 grouped sites that are not
+an extraction site,
+53.7%
+share the exact coordinates of their extraction site and
+64%
+are within 10 m of it. This is why, in most of the maps below, grouped sites
+fall exactly on top of their extraction site rather than appearing as separate
+points.</p>
+<p>The examples below were selected by rule from the crosswalk.
 In the maps, dashed circles are the 200 m GEE buffers of the sites sent to GEE,
 numbers are the count of sites a group represents, and gray lines connect
 grouped sites to their extraction site. Sites that share the location of their
@@ -1007,14 +1023,52 @@ Figure 3.14: Summary of the siteSR site grouping. (a) Number of extraction sites
 </div>
 <div id="sitesr-updates-in-aquamatch" class="section level3 hasAnchor" number="3.2.5">
 <h3><span class="header-section-number">3.2.5</span> siteSR updates in AquaMatch<a href="locs-data-acq.html#sitesr-updates-in-aquamatch" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>In our updated workflow, we acquire and provide the historical Landsat stacks
-for all sites available from the WQP and NWIS, regardless of whether they are
-associated with a specific in situ observation present in our harmonization
-pipeline. In the previous iteration, we only provided a matchup dataset for in
-situ data. Assigning NHD flowlines and waterbodies to all siteSR sites is also a
+<p>In our updated workflow, we acquire and provide full historical Landsat stacks
+(data for all available image dates) for every site from the WQP and NWIS that
+is deemed visible by remote sensing (Section
+<a href="locs-data-acq.html#assessing-for-remote-sensing-visibility">3.2.3</a>), regardless of whether the site
+is associated with a specific <em>in situ</em> observation present in our harmonization
+pipeline. Sites that are not deemed visible by remote sensing are included in
+the siteSR site information file (flagged with <code>flag_RS_visible</code>), but no
+Landsat data are acquired for them. In the previous iteration, we only provided
+a matchup dataset, containing Landsat data only where they could be paired with
+<em>in situ</em> observations. Assigning NHD flowlines and waterbodies to all siteSR sites is also a
 feature introduced in AquaMatch.</p>
 
 </div>
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-blodgett2026" class="csl-entry">
+Blodgett, D. (2026). <em>Hydrogeofetch: Hydrologic geospatial fabric extraction tool chain</em> (Version 2.0.0). U.S. Geological Survey; U.S. Geological Survey. <a href="https://doi.org/10.5066/P13UWPUR">https://doi.org/10.5066/P13UWPUR</a>
+</div>
+<div id="ref-decicco2025" class="csl-entry">
+DeCicco, L. A., Hirsch, R. M., Lorenz, D., Read, J. S., Walker, J., Platt, L., Watkins, D., Blodgett, D., Johnson, M., Krall, A., Stanish, L., Zemmels, J., Hinman, E., &amp; Mahoney, M. (2026). <em>dataRetrieval: R packages for discovering and retrieving water data available from u.s. Federal hydrologic web services</em> (Version 2.7.25). U.S. Geological Survey; U.S. Geological Survey. <a href="https://doi.org/10.5066/P9X4L3GE">https://doi.org/10.5066/P9X4L3GE</a>
+</div>
+<div id="ref-garcia-castellanos2007" class="csl-entry">
+Garcia-Castellanos, D., &amp; Lombardo, U. and. (2007). Poles of inaccessibility: A calculation algorithm for the remotest places on earth. <em>Scottish Geographical Journal</em>, <em>123</em>(3), 227–233. <a href="https://doi.org/10.1080/14702540801897809">https://doi.org/10.1080/14702540801897809</a>
+</div>
+<div id="ref-larsson2024" class="csl-entry">
+Larsson, J. (2024). <em>Polylabelr: Find the pole of inaccessibility (visual center) of a polygon</em>. <a href="https://cran.r-project.org/package=polylabelr">https://cran.r-project.org/package=polylabelr</a>
+</div>
+<div id="ref-messager2016" class="csl-entry">
+Messager, M. L., Lehner, B., Grill, G., Nedeva, I., &amp; Schmitt, O. (2016). Estimating the volume and age of water stored in global lakes using a geo-statistical approach. <em>Nature Communications</em>, <em>7</em>(1), 13603. <a href="https://doi.org/10.1038/ncomms13603">https://doi.org/10.1038/ncomms13603</a>
+</div>
+<div id="ref-pekel2016" class="csl-entry">
+Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <em>Nature</em>, <em>540</em>(7633), 418–422. <a href="https://doi.org/10.1038/nature20584">https://doi.org/10.1038/nature20584</a>
+</div>
+<div id="ref-stefansson1920" class="csl-entry">
+Stefansson, V. (1920). The region of maximum inaccessibility in the arctic. <em>Geographical Review</em>, <em>10</em>(3), 167–172. <a href="https://doi.org/10.2307/207749">https://doi.org/10.2307/207749</a>
+</div>
+<div id="ref-usgeologicalsurvey" class="csl-entry">
+US Geological Survey. (2023b). <em>USGS national hydrography dataset best resolution (NHD) for hydrological unit (HU) 4 GeoPackages</em>. <a href="https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Hydrography/NHD/HU4/GPKG/">https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Hydrography/NHD/HU4/GPKG/</a>
+</div>
+<div id="ref-verpoorter2014" class="csl-entry">
+Verpoorter, C., Kutser, T., Seekell, D. A., &amp; Tranvik, L. J. (2014). A global inventory of lakes based on high-resolution satellite imagery. <em>Geophysical Research Letters</em>, <em>41</em>(18), 6396–6402. <a href="https://doi.org/10.1002/2014GL060641">https://doi.org/10.1002/2014GL060641</a>
+</div>
+<div id="ref-yang2020" class="csl-entry">
+Yang, X. (2020). <em>Deepest point calculation for any given polygon using google earth engine JavaScript API</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.6341960">https://doi.org/10.5281/zenodo.6341960</a>
 </div>
 </div>
             </section>

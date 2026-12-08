@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -295,20 +297,19 @@ in <a href="post-hoc-qa.html#post-hoc-filters">7.2</a>.</p>
 <div id="raw-lakesr" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> Raw lakeSR &amp; siteSR stack collation<a href="post-hoc-qa.html#raw-lakesr" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The data exported from the GEE tasks described in Section <a href="LS-SRST-pull.html#LS-SRST-pull">6</a>
-were collated into large compressed .parquet files (.feather files before
-v2026-10-29) per DSWE type (DSWE1 and DSWE1a), per Landsat mission group
+were collated into large compressed files per DSWE type (DSWE1 and DSWE1a), per Landsat mission group
 (Landsat 4-7 and Landsat 8-9), and per path prefix (the first two digits of the
 WRS-2 path). The path prefix subset is
 designed to reduce data corruption due to file size in the upload/download
 process to Google Drive, where the collated files are stored for posterity and
 to add functionality to this workflow. The GEE exports summarize all DSWE types
 in each file, and the rows for each DSWE type are written to that DSWE type’s
-collated file during collation. For siteSR, the collated files published for
-v2026-10-29 are .feather files; later versions are .parquet files. The Google
+collated file during collation. lakeSR collated files are .parquet files and
+siteSR collated files are .feather files. The Google
 Drive identifiers can be found at the folder path <code>c_collate_Landsat_data/out/</code>
 (lakeSR) and <code>c_siteSR_stack/out/</code> (siteSR) and can be accessed without special
 permissions by downstream users. Many of these files are quite large (on
-the order of many gigabytes (“GBs”)) and are very difficult to handle outside of
+the order of many gigabytes (GBs)) and are very difficult to handle outside of
 a programming or database environment. We provide these files for advanced users
 who wish to make changes to the QA or intermission handoff procedures. The
 collation and QA steps read and write the data in chunks, so memory use does not
@@ -339,11 +340,13 @@ be &lt; 0.1, this is to remove any extracted samples where sun glint has
 likely affected the data that was not masked in the red, green, or blue
 bands. In aquatic environments, NIR, SWIR1, and SWIR2 surface reflectance
 values should be very low and these bands can be used for detecting sun
-glint affected areas <span class="citation">(e.g. Mondejar and Tongco 2019; Vanhellemont 2019)</span>. Since NIR
-bands can be elevated in high-sediment waters <span class="citation">(e.g., Doxaran et al. 2002)</span> and SWIR
-can be elevated in high chlorophyll environments <span class="citation">(e.g, Hu 2009)</span>, and we did
+glint affected areas <span class="citation">(e.g. <a href="#ref-mondejar2019">Mondejar &amp; Tongco, 2019</a>; <a href="#ref-vanhellemont2019">Vanhellemont, 2019</a>)</span>. Since NIR
+bands can be elevated in high-sediment waters <span class="citation">(e.g., <a href="#ref-doxaran2002">Doxaran et al., 2002</a>)</span> and SWIR
+can be elevated in high chlorophyll environments <span class="citation">(e.g, <a href="#ref-hu2009">Hu, 2009</a>)</span>, and we did
 not wish to bias our dataset and remove data of this nature, we embraced
-this conditional approach.</p></li>
+this conditional approach. This filter is applied to the median band values
+after they are rounded to their published precision (see Section
+<a href="post-hoc-qa.html#data-rounding">7.2.1</a>), so published values always meet it.</p></li>
 </ul>
 <p>While there are numerous other diagnostic tests we could apply to filter the RS
 data, these are the QA filters that we deem to be the most universal for
@@ -365,7 +368,7 @@ our masking procedures.</p></li>
 <li><p>if the median temperature is greater than or equal to 40°C (313.15 °K) the
 row is flagged <code>flag_temp_max</code> as 2 (otherwise 0 for valid data for this
 flag or 1 for no data after GEE filters). This maximum was defined based on
-the maximum value included in <span class="citation">Willard et al. (2021)</span>, a dataset composed of <em>in situ</em>
+the maximum value included in <span class="citation">Willard et al. (<a href="#ref-willard2021">2021</a>)</span>, a dataset composed of <em>in situ</em>
 measurements and remote sensing estimates.</p></li>
 </ul>
 <p>When thermal data are outside of these ranges (and the flag column is 2) we
@@ -378,8 +381,9 @@ site is far from shore and the <code>flag_temp_min</code> is 2, it is possible t
 either unidentified ice or unidentified cloud contamination.</p>
 <div id="data-rounding" class="section level3 hasAnchor" number="7.2.1">
 <h3><span class="header-section-number">7.2.1</span> Data Rounding<a href="post-hoc-qa.html#data-rounding" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Data coming out of Google Earth Engine carry nearly unending significant digits
-due to the data aggregation that occurs in that step. Prior to exporting any
+<p>Data coming out of Google Earth Engine carry more significant digits than the
+sensors’ radiometric resolution supports, due to the scaling factors and the
+aggregation that occurs in that step. Prior to exporting any
 final lakeSR or siteSR files, we round optical data (the <code>med_</code>, <code>mean_</code>, and
 <code>sd_</code> columns) to 3 decimal places for Landsat 4, 5, and 7, 4 decimal places
 for Landsat 8, and 5 decimal places for Landsat 9, based on the radiometric resolution of the sensors
@@ -467,6 +471,24 @@ records.</div>
 </div>
 
 </div>
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-doxaran2002" class="csl-entry">
+Doxaran, D., Froidefond, J.-M., &amp; Castaing, P. (2002). A reflectance band ratio used to estimate suspended matter concentrations in sediment-dominated coastal waters. <em>International Journal of Remote Sensing</em>, <em>23</em>(23), 5079–5085. <a href="https://doi.org/10.1080/0143116021000009912">https://doi.org/10.1080/0143116021000009912</a>
+</div>
+<div id="ref-hu2009" class="csl-entry">
+Hu, C. (2009). A novel ocean color index to detect floating algae in the global oceans. <em>Remote Sensing of Environment</em>, <em>113</em>(10), 2118–2129. <a href="https://doi.org/10.1016/j.rse.2009.05.012">https://doi.org/10.1016/j.rse.2009.05.012</a>
+</div>
+<div id="ref-mondejar2019" class="csl-entry">
+Mondejar, J. P., &amp; Tongco, A. F. (2019). Near infrared band of landsat 8 as water index: A case study around cordova and lapu-lapu city, cebu, philippines. <em>Sustainable Environment Research</em>, <em>29</em>(1), 16. <a href="https://doi.org/10.1186/s42834-019-0016-5">https://doi.org/10.1186/s42834-019-0016-5</a>
+</div>
+<div id="ref-vanhellemont2019" class="csl-entry">
+Vanhellemont, Q. (2019). Adaptation of the dark spectrum fitting atmospheric correction for aquatic applications of the landsat and sentinel-2 archives. <em>Remote Sensing of Environment</em>, <em>225</em>, 175–192. <a href="https://doi.org/10.1016/j.rse.2019.03.010">https://doi.org/10.1016/j.rse.2019.03.010</a>
+</div>
+<div id="ref-willard2021" class="csl-entry">
+Willard, J. D., Read, J. S., Appling, A. P., Oliver, S. K., Jia, X., &amp; Kumar, V. (2021). Predicting water temperature dynamics of unmonitored lakes with meta-transfer learning. <em>Water Resources Research</em>, <em>57</em>(7), e2021WR029579. https://doi.org/<a href="https://doi.org/10.1029/2021WR029579">https://doi.org/10.1029/2021WR029579</a>
 </div>
 </div>
             </section>

@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -307,9 +309,9 @@ future.</p>
 the WQP, NWIS, and any sites present in the AquaMatch_harmonize pipeline not
 available via WQP at the time of site collation. At the time of collation, the
 AquaMatch_harmonize pipeline contained data for Secchi disc depth (SDD)
-<span class="citation">(De La Torre et al. 2025)</span>, chlorophyll <em>a</em> (chla) <span class="citation">(Brousil et al. 2024)</span>, dissolved organic carbon (DOC)
-<span class="citation">(Brousil, Meyer, Willi, Steele, and Ross 2025)</span>, total suspended solids (TSS) <span class="citation">(Brousil, Meyer, Willi, Steele, Gardner, et al. 2025)</span>, colored dissolved organic
-matter (CDOM) <span class="citation">(Brousil, Ryan, et al. 2025)</span>, and water color <span class="citation">(Brousil et al. 2026)</span>.</p>
+<span class="citation">(<a href="#ref-delatorre">De La Torre et al., 2025</a>)</span>, chlorophyll <em>a</em> (chla) <span class="citation">(<a href="#ref-brousil">Brousil et al., 2024</a>)</span>, dissolved organic carbon (DOC)
+<span class="citation">(<a href="#ref-brousila">Brousil et al., 2025b</a>)</span>, total suspended solids (TSS) <span class="citation">(<a href="#ref-brousilb">Brousil et al., 2025a</a>)</span>, colored dissolved organic
+matter (CDOM) <span class="citation">(<a href="#ref-brousilc">Brousil et al., 2025c</a>)</span>, and water color <span class="citation">(<a href="#ref-brousild">Brousil et al., 2026</a>)</span>.</p>
 <div id="lakesr-code-architecture" class="section level2 hasAnchor" number="2.1">
 <h2><span class="header-section-number">2.1</span> lakeSR Code Architecture<a href="background.html#lakesr-code-architecture" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><a href="https://github.com/AquaSat/AquaMatch_lakeSR">lakeSR code</a> is broken down into
@@ -326,12 +328,12 @@ changes.</p>
 buffer instead of the entire lake area to reduce processing time and the
 downstream impacts of lakes whose surface crosses World Reference System 2
 (WRS-2) path-row boundaries. This {targets} list calculates Pole of
-Inaccessibility (POI) <span class="citation">(e.g. Stefansson 1920)</span> for all non-intermittent lakes,
+Inaccessibility (POI) <span class="citation">(e.g. <a href="#ref-stefansson1920">Stefansson, 1920</a>)</span> for all non-intermittent lakes,
 ponds, and reservoirs greater than 1 hectare in surface area and intermittent
 lakes, ponds, and reservoirs greater than 4 hectares using the National
 Hydrography Dataset (NHD) Best Resolution waterbody polygons
-<span class="citation">(US Geological Survey 2023b)</span> and the <code>poi()</code> function in the {polylabelr} package
-<span class="citation">(Larsson 2024)</span>. We limit the inclusion of small intermittent waterbodies
+<span class="citation">(<a href="#ref-usgeologicalsurvey">US Geological Survey, 2023b</a>)</span> and the <code>poi()</code> function in the {polylabelr} package
+<span class="citation">(<a href="#ref-larsson2024">Larsson, 2024</a>)</span>. We limit the inclusion of small intermittent waterbodies
 operating under the assumption that these features are not consistently visible
 via remote sensing. See Section <a href="locs-data-acq.html#locs-data-acq">3</a> for additional background
 and detailed methodology.</p>
@@ -427,7 +429,7 @@ waterbody features, and flags meant to aid in data interpretation. See Section
 content as the {targets} object <code>a_poi_with_flags</code>, which can be loaded into
 the R studio environment using <code>tar_load(a_poi_with_flags)</code>.</p></li>
 <li><p>NHD manifest file (<code>lakeSR_NHD_manifest_2026-10-20.csv</code>) listing each NHD Best
-Resolution HU4 GeoPackage used to create the locations file, along with the
+Resolution HUC4 GeoPackage used to create the locations file, along with the
 last-modified date and ETag of each file at the time of download. See Section
 <a href="locs-data-acq.html#waterbodies">3.1</a> for more information about this file.</p></li>
 <li><p>remote sensing data file(s) for sites (e.g.
@@ -610,7 +612,7 @@ recommend running this without at least 64GB memory available on your computer.<
 <p>The resulting list of <em>in situ</em> locations are used to assess remote-sensing
 visibility in this {targets} group. Sites are assessed for visibility using the
 European Commission’s Joint Research Centre (JRC) Global Surface Water product
-<span class="citation">(Pekel et al. 2016)</span> which is based on the historical Landsat record. This {targets}
+<span class="citation">(<a href="#ref-pekel2016">Pekel et al., 2016</a>)</span> which is based on the historical Landsat record. This {targets}
 group takes a number of hours to run, if the configuration of <code>run_pekel</code> is set
 to TRUE. If the configuration is set to FALSE, run time will be dependent on
 your internet connection (to access the previously-created files) and the number
@@ -673,7 +675,7 @@ this file. This file is the same content as the {targets} object
 <code>a_sites_with_NHD_info</code>, which can be loaded into the R studio environment
 using <code>tar_load(a_sites_with_NHD_info)</code>.</p></li>
 <li><p>NHD manifest file (<code>siteSR_NHD_manifest_2026-10-26.csv</code>) listing each NHD Best
-Resolution HU4 GeoPackage used to create the locations file, along with the
+Resolution HUC4 GeoPackage used to create the locations file, along with the
 last-modified date and ETag of each file at the time of download. See Section
 <a href="locs-data-acq.html#siteSR-locs">3.2</a> for more information about this file.</p></li>
 <li><p>remote sensing data file(s) for sites (e.g.
@@ -743,9 +745,6 @@ by default, see Section <a href="locs-data-acq.html#site-grouping">3.2.4</a>).</
 <code>share_to_Drive</code>), the version settings (<code>collated_site_version</code>,
 <code>pekel_gee_version</code>, and <code>qa_version</code>), and the combinations that are not
 allowed are described in the README and in <code>config.yml</code>.</p>
-<p>All repositories stored on the AquaMatch GitHub will contain files that link to
-versions of the data that the AquaMatch team has harmonized so that a local run
-is not necessitated unless changes are made in upstream steps of the workflow.</p>
 <p><strong>gee_config.yml (“Google Earth Engine Configuration”)</strong>:</p>
 <p>This configuration file defines parameters of the GEE pull. This configuration
 can be customized. To create a different configuration of the GEE pull, fill out
@@ -826,6 +825,39 @@ file, you will need to update the file name at line 17 of the
         |-- pySetup.R</code></pre>
 
 </div>
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-brousil" class="csl-entry">
+Brousil, M. R., Meyer, M. F., Willi, K., Steele, B. G., De La Torre, J., &amp; Ross, M. R. V. (2024). <em>AquaMatch chlorophyll a data from water quality portal:  1970-2024</em>. <a href="https://doi.org/10.6073/PASTA/2F750544112E5408928DD9A61E6ACE30">https://doi.org/10.6073/PASTA/2F750544112E5408928DD9A61E6ACE30</a>
+</div>
+<div id="ref-brousilb" class="csl-entry">
+Brousil, M. R., Meyer, M. F., Willi, K., Steele, B. G., Gardner, J. R., &amp; Ross, M. R. V. (2025a). <em>AquaMatch total suspended solids from water quality portal  1970-2025</em>. <a href="https://doi.org/10.6073/PASTA/6CDE7F8613EF5E7E2BEF3A19160E02EA">https://doi.org/10.6073/PASTA/6CDE7F8613EF5E7E2BEF3A19160E02EA</a>
+</div>
+<div id="ref-brousila" class="csl-entry">
+Brousil, M. R., Meyer, M. F., Willi, K., Steele, B. G., &amp; Ross, M. R. V. (2025b). <em>AquaMatch dissolved organic carbon data from water quality portal:  1970-2024</em>. <a href="https://doi.org/10.6073/PASTA/31D271897F074DA990A4F25108FF2A40">https://doi.org/10.6073/PASTA/31D271897F074DA990A4F25108FF2A40</a>
+</div>
+<div id="ref-brousilc" class="csl-entry">
+Brousil, M. R., Ryan, K. A., Cory, R. M., Meyer, M. F., &amp; Ross, M. R. V. (2025c). <em>AquaMatch colored dissolved organic matter from water quality portal  1970-2025</em>. <a href="https://doi.org/10.6073/PASTA/C77DD74F42580C52F6BBB549778C827F">https://doi.org/10.6073/PASTA/C77DD74F42580C52F6BBB549778C827F</a>
+</div>
+<div id="ref-brousild" class="csl-entry">
+Brousil, M. R., Ryan, K. A., Cory, Rose M, Meyer, M. F., &amp; Ross, M. R. V. (2026). <em>AquaMatch water color from water quality portal  1970-2026</em>. <a href="https://doi.org/10.6073/PASTA/49DD77E3E8F1C97613DDC2241384758A">https://doi.org/10.6073/PASTA/49DD77E3E8F1C97613DDC2241384758A</a>
+</div>
+<div id="ref-delatorre" class="csl-entry">
+De La Torre, J., Steele, B. G., Brousil, M. R., Meyer, M. F., Willi, K., &amp; Ross, M. R. V. (2025). <em>AquaMatch secchi disk depth data from water quality portal:  1970-2024</em>. <a href="https://doi.org/10.6073/PASTA/542A305E8484AE5ABC33881BD7761308">https://doi.org/10.6073/PASTA/542A305E8484AE5ABC33881BD7761308</a>
+</div>
+<div id="ref-larsson2024" class="csl-entry">
+Larsson, J. (2024). <em>Polylabelr: Find the pole of inaccessibility (visual center) of a polygon</em>. <a href="https://cran.r-project.org/package=polylabelr">https://cran.r-project.org/package=polylabelr</a>
+</div>
+<div id="ref-pekel2016" class="csl-entry">
+Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <em>Nature</em>, <em>540</em>(7633), 418–422. <a href="https://doi.org/10.1038/nature20584">https://doi.org/10.1038/nature20584</a>
+</div>
+<div id="ref-stefansson1920" class="csl-entry">
+Stefansson, V. (1920). The region of maximum inaccessibility in the arctic. <em>Geographical Review</em>, <em>10</em>(3), 167–172. <a href="https://doi.org/10.2307/207749">https://doi.org/10.2307/207749</a>
+</div>
+<div id="ref-usgeologicalsurvey" class="csl-entry">
+US Geological Survey. (2023b). <em>USGS national hydrography dataset best resolution (NHD) for hydrological unit (HU) 4 GeoPackages</em>. <a href="https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Hydrography/NHD/HU4/GPKG/">https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Hydrography/NHD/HU4/GPKG/</a>
 </div>
 </div>
             </section>

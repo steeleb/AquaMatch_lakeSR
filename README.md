@@ -151,7 +151,7 @@ assigned a `lakeSR_id` (HUC4 and a sequential number within the HUC4, assigned
 in order of the NHD permanent identifier).
 
 *Timing Note*
-This group of targets downloads ~40 GB of NHD files (each HU4 file is deleted 
+This group of targets downloads ~40 GB of NHD files (each HUC4 file is deleted 
 once processed) and will take an hour or more to complete, depending on 
 download speed and the number of cores available.
 

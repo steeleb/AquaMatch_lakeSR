@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-08" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -131,6 +131,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging div.csl-entry {
   margin-left:2em;
@@ -205,14 +206,15 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.1</b> R Environment and Package Information</a></li>
-<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.2</b> {reticulate} Conda Environment</a></li>
-<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.3</b> Google Earth Engine Setup</a>
+<li class="chapter" data-level="4.1" data-path="software-settings.html"><a href="software-settings.html#eecu"><i class="fa fa-check"></i><b>4.1</b> Earth Engine compute quotas</a></li>
+<li class="chapter" data-level="4.2" data-path="software-settings.html"><a href="software-settings.html#r-environment-and-package-information"><i class="fa fa-check"></i><b>4.2</b> R Environment and Package Information</a></li>
+<li class="chapter" data-level="4.3" data-path="software-settings.html"><a href="software-settings.html#reticulate-conda-environment"><i class="fa fa-check"></i><b>4.3</b> {reticulate} Conda Environment</a></li>
+<li class="chapter" data-level="4.4" data-path="software-settings.html"><a href="software-settings.html#google-earth-engine-setup"><i class="fa fa-check"></i><b>4.4</b> Google Earth Engine Setup</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.3.1</b> Create a GEE account</a></li>
-<li class="chapter" data-level="4.3.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.3.2</b> gcloud CLI</a></li>
-<li class="chapter" data-level="4.3.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.3.3</b> GEE project setting</a></li>
-<li class="chapter" data-level="4.3.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.3.4</b> GEE Authentication</a></li>
+<li class="chapter" data-level="4.4.1" data-path="software-settings.html"><a href="software-settings.html#create-account"><i class="fa fa-check"></i><b>4.4.1</b> Create a GEE account</a></li>
+<li class="chapter" data-level="4.4.2" data-path="software-settings.html"><a href="software-settings.html#gcloud"><i class="fa fa-check"></i><b>4.4.2</b> gcloud CLI</a></li>
+<li class="chapter" data-level="4.4.3" data-path="software-settings.html"><a href="software-settings.html#proj-setting"><i class="fa fa-check"></i><b>4.4.3</b> GEE project setting</a></li>
+<li class="chapter" data-level="4.4.4" data-path="software-settings.html"><a href="software-settings.html#auth"><i class="fa fa-check"></i><b>4.4.4</b> GEE Authentication</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="LS-C2-SRST.html"><a href="LS-C2-SRST.html"><i class="fa fa-check"></i><b>5</b> Landsat Collection 2 SR &amp; ST</a>
@@ -361,8 +363,8 @@ Section <a href="LS-C2-SRST.html#valid-dates">5.2</a> - in the previous version 
 after the Landsat stack was acquired.</p></li>
 <li><p>implementation of Collection 2 updates, specifically scaling changes and
 updated QA band conventions. The updated scaling factor function is as
-follows as directed by the <span class="citation">US Geological Survey (2021)</span> and
-<span class="citation">US Geological Survey (2024)</span> documents. Code below from the file
+follows as directed by the <span class="citation">US Geological Survey (<a href="#ref-usgeologicalsurvey2021">2021</a>)</span> and
+<span class="citation">US Geological Survey (<a href="#ref-usgeologicalsurvey2024">2024</a>)</span> documents. Code below from the file
 <code>b_pull_Landsat_SRST_poi/py/run_GEE_per_pathrow.py</code> in the lakeSR
 repository.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="LS-SRST-pull.html#cb4-1" tabindex="-1"></a><span class="kw">def</span> apply_scale_factors(image):</span>
@@ -390,9 +392,9 @@ location buffer that were masked out due to clouds is now tracked as
 extraction.</p></li>
 <li><p>Dynamic Surface Water Extent (DSWE)-like implementation for water detection.
 We have moved from using the JRC Global Surface Water Mapping Layers
-<span class="citation">Pekel et al. (2016)</span> to using a modified DSWE algorithm based on the USGS
+<span class="citation">Pekel et al. (<a href="#ref-pekel2016">2016</a>)</span> to using a modified DSWE algorithm based on the USGS
 implementation of DSWE described in Landsat Satellites Data System (LSDS)
-document number 2042 version 3 <span class="citation">(US Geological Survey 2023a)</span>. See Section
+document number 2042 version 3 <span class="citation">(<a href="#ref-usgeologicalsurvey2023">US Geological Survey, 2023a</a>)</span>. See Section
 <a href="LS-SRST-pull.html#dswe-implementation">6.3.2</a> for details.</p></li>
 <li><p>removing no-data acquisitions before GEE export. In AquaMatch, we remove any
 rows from the summarized GEE product containing no data before export. This
@@ -415,7 +417,10 @@ be documented within the workflow in the file
 “RUN_DATE” is the <code>run_date</code> noted in the GEE configuration file
 (<code>b_pull_Landsat_SRST_poi/config_files/config_poi.yml</code>). While this rarely
 occurs, without checking the task history in GEE a user would not know if
-there were path-row acquisitions that failed.</p></li>
+there were path-row acquisitions that failed. Note that GEE only retains
+roughly the previous 10 days of task history, so this check only captures
+failures among tasks that ended in the 10 days before it runs (see Section
+<a href="LS-SRST-pull.html#payload-handling">6.5</a>).</p></li>
 </ul>
 </div>
 <div id="overview-of-acquisition-steps" class="section level2 hasAnchor" number="6.2">
@@ -438,14 +443,14 @@ to extract remote sensing data from Google Earth Engine for the locations
 contained in that pathrow</p></li>
 <li><p>check to see that all tasks are complete in GEE before moving to next step</p></li>
 <li><p>check to see if any tasks failed in GEE extraction which is not visible from
-the RStudio IDE</p></li>
+the RStudio IDE (limited to GEE’s roughly 10-day task history)</p></li>
 </ol>
 <div id="custom-config" class="section level3 hasAnchor" number="6.2.1">
 <h3><span class="header-section-number">6.2.1</span> Creating a Custom Configuration File<a href="LS-SRST-pull.html#custom-config" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>lakeSR and siteSR can be modified to be run by a user by setting up a new config
 file and altering the {targets} workflow to point to that config file. To
 configure a new run of this workflow, fill out the yaml file at the file path
-<code>b_pull_Landsat_SRST_poi/config_files/config.yml</code> for lakeSR and
+<code>b_pull_Landsat_SRST_poi/config_files/config_poi.yml</code> for lakeSR and
 <code>gee_config.yml</code> for siteSR. To run the pipeline with this custom configuration,
 follow the steps in <code>run_targets.Rmd</code>, which will assure proper set up and run
 the pipeline.</p>
@@ -490,7 +495,7 @@ used to describe any non-thermal band.</p>
 <ul>
 <li><p><code>apply_rad_mask</code>: Masks out all pixels that are radiometrically saturated in
 any optical band using the QA_RADSAT (radiometric saturation quality
-assessment) band. The Landsat User Guides <span class="citation">(US Geological Survey 2021, 2024)</span> note that radiometrically saturated data are
+assessment) band. The Landsat User Guides <span class="citation">(<a href="#ref-usgeologicalsurvey2021">US Geological Survey, 2021</a>; <a href="#ref-usgeologicalsurvey2024">US Geological Survey, 2024</a>)</span> note that radiometrically saturated data are
 “unusable”. Saturated bands happen infrequently in Landsat 8 and 9, but we
 still apply this mask to all Landsat mission data for continuity.</p></li>
 <li><p><code>add_cf_mask</code>: Adds a mask band for any pixels obstructed by clouds and
@@ -500,7 +505,7 @@ defined by the atmospheric processing procedure. We have elected to only
 include pixels that do not contain dilated clouds, clouds, cloud shadows,
 or snow/ice as defined by this band (QA_PIXEL bits 1, 3, 4, and 5); the
 Landsat 8/9 cirrus flag (bit 2) is not used. In particular, we follow the
-suggestions in the product User Guide <span class="citation">(US Geological Survey 2021, 2024)</span></p>
+suggestions in the product User Guide <span class="citation">(<a href="#ref-usgeologicalsurvey2021">US Geological Survey, 2021</a>; <a href="#ref-usgeologicalsurvey2024">US Geological Survey, 2024</a>)</span></p>
 <blockquote>
 <p>Users are advised to engage the QA “Dilated Cloud” (bit 1) AND “Cloud”
 (bit 3) OFF condition to correctly identify clear pixels over water.</p>
@@ -509,7 +514,7 @@ suggestions in the product User Guide <span class="citation">(US Geological Surv
 have “medium” or “high” aerosol QA flags from the SR_QA_AEROSOL (aerosol
 surface reflectance quality assurance) band. Because water is particularly
 difficult to assess from space, we are more aggressive in this mask than
-suggested by the Landsat 8 and 9 User Guide <span class="citation">(US Geological Survey 2024)</span> which
+suggested by the Landsat 8 and 9 User Guide <span class="citation">(<a href="#ref-usgeologicalsurvey2024">US Geological Survey, 2024</a>)</span> which
 states: “Note that pixels classified as high aerosol content are not
 recommended for use.”</p></li>
 <li><p><code>add_opac_mask</code>: Adds a mask band to remove pixels where atmospheric opacity
@@ -517,7 +522,7 @@ is greater than 0.3 in Landsat 4, 5, and 7 using the SR_ATMOS_OPACITY
 (surface reflectance product atmospheric opacity) band. For similar reasons
 as a more aggressive aerosol mask in Landsat 8 &amp; 9, we use this mask in
 addition to the cloud mask (<code>add_cf_mask</code> function). The Landsat 4-7 User
-Guide <span class="citation">(US Geological Survey 2021)</span> states the following about the atmospheric
+Guide <span class="citation">(<a href="#ref-usgeologicalsurvey2021">US Geological Survey, 2021</a>)</span> states the following about the atmospheric
 opacity values:</p>
 <blockquote>
 <p>A general interpretation of atmospheric opacity is that values less than
@@ -526,15 +531,16 @@ haze or other cloud situations. SR values from pixels with high
 atmospheric opacity will be less reliable, especially under high solar
 zenith angle conditions.</p>
 </blockquote></li>
-<li><p><code>apply_fill_mask_457</code> and <code>apply_fill_mask_89</code>: Adds a mask band where any
-band value is 0 before applying scaling factors to bands. Filled values are
-infrequent; however, when acquiring data across such a large area and time
-they are bound to happen.</p></li>
+<li><p><code>apply_fill_mask_457</code> and <code>apply_fill_mask_89</code>: Masks out pixels where any
+optical band is 0 (fill) before scaling factors are applied (Landsat 4, 5,
+and 7 and Landsat 8 and 9, respectively). Filled values are infrequent;
+however, when acquiring data across such a large area and time they are
+bound to happen.</p></li>
 <li><p><code>add_realistic_mask</code>: Adds a mask band where any optical band (Blue, Green,
 Red, NIR, SWIR1, SWIR2) is less than -0.01 after scaling, indicating
 overcorrection of SR product. The Landsat 8/9 Aerosol band is not included
 in this mask. In an assessment of Landsat surface reflectance over water,
-<span class="citation">Maciel et al. (2023)</span> found the coastal aerosol band had the highest uncertainty of
+<span class="citation">Maciel et al. (<a href="#ref-maciel2023">2023</a>)</span> found the coastal aerosol band had the highest uncertainty of
 any visible band for both Landsat 8 (110%, vs. 27-48% for Blue, Green, and
 Red) and Landsat 9 (32%, vs. 9-19%), and we encourage users to treat
 Aerosol band summaries as diagnostic rather than as a measure of
@@ -549,15 +555,20 @@ data set while implementing this QA filter.</p></li>
 <li><p><code>add_sun_glint_mask</code>: Adds a mask band where any optical band other than
 the Landsat 8/9 Aerosol band is greater than or equal to 0.2, indicating
 likely sun glint artifacts.</p></li>
+<li><p><code>add_ir_glint_flag</code>: Adds a band flagging pixels where all three infrared
+bands (NIR, SWIR1, and SWIR2) are greater than or equal to 0.1, indicating
+possible sun glint in the infrared. This is a flag only and is not used to
+mask pixels; it is tallied in the <code>pCount_ir_glint</code> column (see Section
+<a href="LS-SRST-pull.html#diagnostic-columns">6.4</a>).</p></li>
 </ul>
 </div>
 <div id="dswe-implementation" class="section level3 hasAnchor" number="6.3.2">
 <h3><span class="header-section-number">6.3.2</span> Defining water area<a href="LS-SRST-pull.html#dswe-implementation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We use an adapted version of the DSWE algorithm to define what pixels are water
 within the buffer of our specific locations (also implemented in
-<code>run_GEE_per_pathrow.py</code>). DSWE was defined in <span class="citation">Jones (2019)</span> for Landsat Collection
+<code>run_GEE_per_pathrow.py</code>). DSWE was defined in <span class="citation">Jones (<a href="#ref-jones2019">2019</a>)</span> for Landsat Collection
 1 and re-implemented for Collection 2 as a Level-3 data product in
-<span class="citation">US Geological Survey (2023a)</span>. Differences between the Level-3 implementation and the
+<span class="citation">US Geological Survey (<a href="#ref-usgeologicalsurvey2023">2023a</a>)</span>. Differences between the Level-3 implementation and the
 on-the-fly calculation made within our workflow are as follows:</p>
 <ol style="list-style-type: decimal">
 <li><p>we use the Level 2 SR product instead of the Level 2 Analysis Ready Data
@@ -565,7 +576,7 @@ Product to calculate DSWE threshold values</p></li>
 <li><p>we mask any DSWE values that are not fully illuminated (a value of 0 in the
 function below) as defined by the <code>ee.Terrain.hillShadow</code> function in Google
 Earth Engine using the Multi-Error-Removed Improved-Terrain Digital
-Elevation Model (MERIT DEM) version 1.0.3 <span class="citation">(Yamazaki et al. 2017)</span>, clipped to the
+Elevation Model (MERIT DEM) version 1.0.3 <span class="citation">(<a href="#ref-yamazaki2017">Yamazaki et al., 2017</a>)</span>, clipped to the
 WRS-2 path-row buffered by 3000 meters.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="LS-SRST-pull.html#cb5-1" tabindex="-1"></a><span class="kw">def</span> calc_hill_shadows(image, geo):</span>
 <span id="cb5-2"><a href="LS-SRST-pull.html#cb5-2" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot; caluclate the hill shadow per pixel</span></span>
@@ -605,7 +616,7 @@ whether or not the resulting DSWE value should be masked. Based on visual
 inspection, our adaptation seems to label pixels as expected.</p></li>
 </ol>
 <p>Our implementation of the DSWE algorithm results in the following values per
-pixel based on the thresholds described in <span class="citation">US Geological Survey (2023a)</span> table 2.2 and
+pixel based on the thresholds described in <span class="citation">US Geological Survey (<a href="#ref-usgeologicalsurvey2023">2023a</a>)</span> table 2.2 and
 2.3</p>
 <ul>
 <li><p>a value of 0 indicates no water/fill</p></li>
@@ -622,7 +633,7 @@ in the Python script <code>run_GEE_per_pathrow.py</code>. The algae mask is defi
 a pixel has a DSWE value greater than 1 and the green band scaled value is
 greater than 0.05 and the red band scaled value is less than 0.04. These values
 are based on optical properties intended to mimic the spectral response of
-chlorophyll <em>a</em> as described by <span class="citation">Burket et al. (2023)</span>. This is an experimental mask, so we
+chlorophyll <em>a</em> as described by <span class="citation">Burket et al. (<a href="#ref-burket2023">2023</a>)</span>. This is an experimental mask, so we
 export both DSWE1 and DSWE1a summaries within lakeSR. We have found some
 omission error within DSWE1 for visible floating scum within river systems and
 this additional mask captures many of those pixels without adding unnecessary
@@ -675,7 +686,16 @@ or aerosol mask.</p></li>
 glint masks. A pixel can fail both, so these counts may overlap.
 <code>pCount_ir_glint</code> counts pixels where NIR, SWIR1, and SWIR2 are all greater
 than or equal to 0.1, which indicates possible sun glint in the infrared.
-It is a flag only and is not used to mask pixels.</p></li>
+It is a flag only and is not used to mask pixels. At this same layer, a
+set of per-band counts records how many pixels fall below or above each
+threshold for each band: <code>pCount_&lt;band&gt;_zero</code> (value less than 0),
+<code>pCount_&lt;band&gt;_thresh</code> (value less than -0.01), and <code>pCount_&lt;band&gt;_glint</code>
+(value greater than or equal to 0.2) for the Blue, Green, Red, NIR, SWIR1,
+and SWIR2 bands, and <code>pCount_nir_ir_glint</code>, <code>pCount_swir1_ir_glint</code>, and
+<code>pCount_swir2_ir_glint</code> (value greater than or equal to 0.1). Landsat 8/9
+files also include <code>pCount_aero_zero</code> and <code>pCount_aero_thresh</code> for the
+Aerosol band. These counts show which bands are responsible for the
+pixels removed by the realistic value and sun glint masks.</p></li>
 <li><p><strong>Summarized pixels.</strong> Pixels that pass every mask are summarized in the
 <code>med_</code>, <code>mean_</code>, <code>sd_</code>, and <code>min_SurfaceTemp</code> columns.</p></li>
 </ul>
@@ -689,7 +709,7 @@ matching tally is the number of pixels summarized; for example, <code>pCount_dsw
 in a DSWE1 file.</p>
 <p>We encourage users to treat the Landsat 8/9 Aerosol band summaries
 (<code>med_Aerosol</code>, <code>mean_Aerosol</code>, <code>sd_Aerosol</code>) as diagnostic, because the coastal
-aerosol band has high uncertainty over water <span class="citation">(Maciel et al. 2023)</span> and is not screened
+aerosol band has high uncertainty over water <span class="citation">(<a href="#ref-maciel2023">Maciel et al., 2023</a>)</span> and is not screened
 by the realistic value mask.</p>
 <p>See the formal metadata for full definitions of these columns, which are stored
 alongside the remote sensing summaries in the lakeSR and siteSR output files
@@ -737,8 +757,15 @@ are sent from the RStudio IDE, you can not tell whether or not they have
 completed or failed without (a) manually looking at the tasks list or (b)
 programatically checking the task list. This stores a text file at the filepath
 <code>b_pull_Landsat_SRST_poi/out/GEE_task_errors_vRUN_DATE.csv</code> containing the names
-of the tasks that have failed. If no tasks have failed, no file will be present.
-Generally speaking, failed tasks would indicate an error within the GEE
+of the tasks that have failed. If no tasks have failed, no file will be present.</p>
+<p>This check is limited by GEE’s task history, which only retains tasks from
+roughly the previous 10 days. Because a full lakeSR run takes about a month,
+the check runs once all tasks are complete and will only capture failures among
+tasks that ended in the final ~10 days of the run; earlier failures will not be
+recorded and the absence of the error file does not guarantee that every task
+succeeded. To catch failures across the full run, check the task list at
+<a href="https://code.earthengine.google.com/tasks" class="uri">https://code.earthengine.google.com/tasks</a> periodically while the run is in
+progress. Generally speaking, failed tasks would indicate an error within the GEE
 acquisition script, usually due to changes in the
 <code>b_pull_Landsat_SRST_poi/py/run_GEE_per_pathrow.py</code> script. We recommend
 checking the task status of the GEE run at
@@ -746,6 +773,33 @@ checking the task status of the GEE run at
 functions file, which will indicate if tasks are failing due to code error
 without waiting for the total completion of the GEE target.</p>
 
+</div>
+</div>
+<h3> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-burket2023" class="csl-entry">
+Burket, M. O., Olmanson, L. G., &amp; Brezonik, P. L. (2023). Comparison of two water color algorithms: Implications for the remote sensing of water bodies with moderate to high CDOM or chlorophyll levels. <em>Sensors</em>, <em>23</em>(3), 1071. <a href="https://doi.org/10.3390/s23031071">https://doi.org/10.3390/s23031071</a>
+</div>
+<div id="ref-jones2019" class="csl-entry">
+Jones, J. W. (2019). Improved automated detection of subpixel-scale inundation<span></span>revised dynamic surface water extent (DSWE) partial surface water tests. <em>Remote Sensing</em>, <em>11</em>(4), 374. <a href="https://doi.org/10.3390/rs11040374">https://doi.org/10.3390/rs11040374</a>
+</div>
+<div id="ref-maciel2023" class="csl-entry">
+Maciel, D. A., Pahlevan, N., Barbosa, C. C. F., Novo, E. M. L. de M. de, Paulino, R. S., Martins, V. S., Vermote, E., &amp; Crawford, C. J. (2023). Validity of the landsat surface reflectance archive for aquatic science: Implications for cloud-based analysis. <em>Limnology and Oceanography Letters</em>, <em>8</em>(n/a). <a href="https://doi.org/10.1002/lol2.10344">https://doi.org/10.1002/lol2.10344</a>
+</div>
+<div id="ref-pekel2016" class="csl-entry">
+Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <em>Nature</em>, <em>540</em>(7633), 418–422. <a href="https://doi.org/10.1038/nature20584">https://doi.org/10.1038/nature20584</a>
+</div>
+<div id="ref-usgeologicalsurvey2021" class="csl-entry">
+US Geological Survey. (2021). <em>Landsat 4-7 collection 2 (C2) level 2 science product (L2SP) guide</em>. <a href="https://www.usgs.gov/media/files/landsat-4-7-collection-2-level-2-science-product-guide">https://www.usgs.gov/media/files/landsat-4-7-collection-2-level-2-science-product-guide</a>
+</div>
+<div id="ref-usgeologicalsurvey2023" class="csl-entry">
+US Geological Survey. (2023a). <em>Landsat collection 2 (C2) level 3 (L3) dynamic surface water extent (DSWE) data format control book (DFCB)</em>. <a href="https://www.usgs.gov/media/files/landsat-collection-2-level-3-dynamic-surface-water-extent-data-format-control-book">https://www.usgs.gov/media/files/landsat-collection-2-level-3-dynamic-surface-water-extent-data-format-control-book</a>
+</div>
+<div id="ref-usgeologicalsurvey2024" class="csl-entry">
+US Geological Survey. (2024). <em>Landsat 8-9 collection 2 (C2) level 2 science product (L2SP) guide</em>. <a href="https://www.usgs.gov/media/files/landsat-8-9-collection-2-level-2-science-product-guide">https://www.usgs.gov/media/files/landsat-8-9-collection-2-level-2-science-product-guide</a>
+</div>
+<div id="ref-yamazaki2017" class="csl-entry">
+Yamazaki, D., Ikeshima, D., Tawatari, R., Yamaguchi, T., O’Loughlin, F., Neal, J. C., Sampson, C. C., Kanae, S., &amp; Bates, P. D. (2017). A high-accuracy map of global terrain elevations. <em>Geophysical Research Letters</em>, <em>44</em>(11), 5844–5853. <a href="https://doi.org/10.1002/2017GL072874">https://doi.org/10.1002/2017GL072874</a>
 </div>
 </div>
             </section>

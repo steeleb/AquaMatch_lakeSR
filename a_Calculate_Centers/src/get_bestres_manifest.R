@@ -1,8 +1,8 @@
-#' @title List the NHD Best Resolution HU4 GeoPackages on The National Map
+#' @title List the NHD Best Resolution HUC4 GeoPackages on The National Map
 #'
 #' @description
 #' Query the public S3 bucket behind The National Map for every NHD Best
-#' Resolution HU4 GeoPackage and record each file's last-modified date and ETag.
+#' Resolution HUC4 GeoPackage and record each file's last-modified date and ETag.
 #' This listing defines which HUC4s are processed and serves as the record of
 #' exactly which version of each file was used to calculate centers.
 #'

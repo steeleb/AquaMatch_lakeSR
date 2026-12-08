@@ -533,14 +533,16 @@ repo_path <- function(path) file.path("..", path)
 First, we grab this site's location and shoreline flag information from the
 lakeSR POI file:
 
-```{r dense-example-location, echo=TRUE}
+```{r dense-example-locatio, echo = TRUE}
 site_info <- a_poi_with_flags %>%
   filter(gnis_name == "Neenoshe Reservoir") %>%
   slice_max(areasqkm, n = 1)
 
 dense_id <- site_info$lakeSR_id
 stopifnot("Expected exactly one lakeSR_id for the dense-record example" = length(dense_id) == 1)
+```
 
+```{r dense-example-location-plot}
 site_info %>%
   select(lakeSR_id, gnis_name, areasqkm, poi_Latitude, poi_Longitude,
          flag_optical_shoreline, flag_thermal_TM_shoreline,
@@ -626,7 +628,9 @@ dense_qa <- dense_raw %>%
 qa_summary <- dense_raw %>%
   count(sat_short, name = "n_raw") %>%
   left_join(dense_qa %>% count(sat_short, name = "n_after_qa_filters"), by = "sat_short")
+```
 
+```{r dense-example-filter-table}
 qa_summary %>%
   kable(
     format = "html",
@@ -634,7 +638,9 @@ qa_summary %>%
   ) %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
   scroll_box(width = "100%")
+```
 
+```{r dense-example-filter-2, echo = TRUE}
 # pivot long and apply the band-level shoreline flags
 dense_long <- dense_qa %>%
   pivot_longer(cols = all_of(band_cols), names_to = "band", values_to = "value") %>%

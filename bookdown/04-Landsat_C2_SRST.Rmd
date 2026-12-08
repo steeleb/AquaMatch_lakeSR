@@ -273,6 +273,33 @@ Surface Reflectance Processing Algorithms' on the USGS Landsat C2
 website](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance)
 for details.
 
+We acknowledge that both LEDAPS and LaSRC were developed and tuned for land
+surfaces, not for water. Water is a dark target where the water-leaving signal
+is a small fraction of the signal measured at the sensor, so small errors in
+atmospheric correction (e.g., from aerosol retrieval, adjacency effects, or sun
+and sky glint) can be large relative to the aquatic signal. Atmospheric
+correction algorithms designed specifically for aquatic applications exist
+[e.g., @vanhellemont2019], but they are not available as a standard,
+globally-processed product for the full Landsat 4-9 record in Google Earth
+Engine. lakeSR uses the Collection 2 SR product
+because it is processed consistently, available globally, and accessible
+through cloud-based platforms like Google Earth Engine, and because there is
+precedent for using the Landsat SR product to study inland waters. Early
+large-scale inland water datasets and analyses were built on the Collection 1 SR
+product [e.g., @ross2019; @topp; @gardner2021; @meyer2024], and more recent
+work has used the Collection 2 SR and ST products [e.g., @king; @sillen2026].
+
+We consider the Collection 2 SR product an acceptable tradeoff for inland water
+applications when it is paired with rigorous quality assurance and quality
+control (Section \@ref(post-hoc-qa)) and when intermission handoffs are applied
+to standardize band values between missions (Section \@ref(define-handoff)).
+@maciel2023 notes that the Landsat SR product should not be used as an aquatic
+timeseries without careful handling of data between missions; for this reason,
+**applying intermission handoffs is an absolute requirement for any timeseries
+analysis using lakeSR**. Users should also keep the land-tuned atmospheric
+correction in mind when interpreting lakeSR data, particularly for the coastal
+aerosol band, which has the highest uncertainty over water [@maciel2023].
+
 ## Surface Temperature {#st-product}
 
 *The information presented in this section originates from the [USGS Landsat

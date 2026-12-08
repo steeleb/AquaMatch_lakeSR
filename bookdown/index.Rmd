@@ -7,7 +7,8 @@ documentclass: book
 site: bookdown::bookdown_site
 bibliography: [../bookdown/references.bib]
 biblio-style: apalike
-link-citations: no
+csl: apa.csl
+link-citations: true
 description: "Acquisition and compilation of satellite surface reflectance data for all lakes in the United States and US territories."
 params:
   poi: NA
@@ -44,7 +45,25 @@ AquaMatch code is built on the {targets} workflow management system for R [@land
 
 Full documentation of the WQP download and quality assurance (QA) process from the upstream AquaMatch download and harmonize pipelines [is located here](https://aquasat.github.io/AquaMatch_documentation/).
 
+**NOTE TO ALL USERS: data and code versions prior to the October 2026 run
+(v2026-10-29) contain an aerosol masking issue
+([Issue #66](https://github.com/AquaSat/AquaMatch_lakeSR/issues/66)) that
+impacts the validity of Landsat 8 and 9 data summaries as well as the
+intermission handoff coefficients. Please use the most recent version of the
+data and code.** Landsat 4-7 data and the associated location information from
+previous releases are not affected by this issue, but the updated versions are
+preferred. Landsat 8 and 9 data and handoff coefficients from previous releases
+should not be used, and data from previous releases should not be combined with
+the current release, since waterbody and site identifiers have changed.
+For details of this issue
+and of other changes since the initial release, please see the CHANGELOG in each
+of the [lakeSR](https://github.com/AquaSat/AquaMatch_lakeSR/blob/main/CHANGELOG.md)
+and [siteSR](https://github.com/AquaSat/AquaMatch_siteSR/blob/main/CHANGELOG.md)
+repositories.
+
 ## Repository Links for the AquaMatch Data Suite
+
+[AquaMatchr](https://github.com/AquaSat/AquaMatchr): This R package provides streamlined access to and functionality across the suite of AquaMatch data products, including the published lakeSR files and intermission handoff coefficients. If you do not need to re-run any portion of the AquaMatch workflows, this package is the recommended starting point.
 
 [AquaMatch_download_WQP](https://github.com/AquaSat/AquaMatch_download_WQP): This repository contains code that downloads parameters from the WQP using the {dataRetrieval} package.
 
