@@ -36,7 +36,7 @@ default:
   # metadata exports are created. If FALSE, the previously-shared lakeSR files
   # and metadata exports with the `qa_version` below will be downloaded and used
   # in the pipeline. Must be TRUE if run_GEE or update_bookdown is TRUE.
-  run_QA: TRUE
+  run_QA: FALSE
 
   # yyyy-mm-dd of filtered/qa'd files to filter by if
   # run_QA is FALSE, otherwise, the NEW version date you are creating.
