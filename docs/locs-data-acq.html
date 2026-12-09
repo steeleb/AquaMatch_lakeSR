@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-08" />
+<meta name="date" content="2026-12-09" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -518,7 +518,7 @@ Figure 3.2: Deepest point of Wisconsin lakes included in LimnoSat-US defined by 
 <p><strong>Technical Note</strong></p>
 <p>This process is orchestrated in the targets group <code>a_compile_sites</code> in the
 siteSR workflow. The primary output file of this process is the siteSR site file
-(<code>siteSR_collated_WQP_NWIS_sites_with_NHD_info_2025-06-04.csv</code>).</p>
+(<code>siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv</code>).</p>
 <p><strong>Background</strong></p>
 <p>The acquisition locations within siteSR are defined using the {dataRetrieval}
 package <span class="citation">(<a href="#ref-decicco2025">DeCicco et al., 2026</a>)</span> functions <code>whatWQPsites()</code> and <code>whatNWISsites()</code> which
@@ -836,17 +836,19 @@ the extraction site (<code>extraction_flag_wb</code>, <code>extraction_flag_fl</
 should be used when filtering remote sensing data for shoreline contamination.
 The flags in the siteSR site file describe the individual site location and may
 differ from those at the extraction site for a small number of groups.</p>
-<p>Grouping the sites does not change the number of siteSR sites. The extraction
-site crosswalk file (<code>siteSR_extraction_site_crosswalk_v[GEE run date].csv</code>)
-provides, for every siteSR site that was deemed visible by remote sensing, the
-siteSR identifier of the extraction site (<code>extraction_siteSR_id</code>), so that
-remote sensing data can be matched to all sites in a group, along with the
-number of sites in the group (<code>n_sites_in_cluster</code>), the basis for the grouping
+<p>Grouping the sites does not change the number of siteSR sites. The siteSR site
+information file (<code>siteSR_site_information_v[GEE run date].csv</code>) provides, for
+every siteSR site that was deemed visible by remote sensing, the siteSR
+identifier of the extraction site (<code>extraction_siteSR_id</code>), the number of sites
+in the group (<code>n_sites_in_cluster</code>), the basis for the grouping
 (<code>cluster_basis</code>: waterbody, flowline, location_and_type, or unclustered), and
 the distance of the site to the extraction site in meters
-(<code>dist_to_extraction_site_m</code>). The remote sensing data files contain data only
-for extraction sites. We provide the data this way, rather than duplicating the
-data for every site in a group, to limit the size of the data files.</p>
+(<code>dist_to_extraction_site_m</code>). Remote sensing data are acquired only for the
+extraction site of each group and then back-joined to every RS-visible site in
+the group, so the remote sensing data files contain a row for every RS-visible
+site. In those files, <code>extraction_siteSR_id</code> identifies the site that was
+summarized in GEE, and <code>flag_grouped_extraction</code> is 1 when more than one site
+was in the group (0 otherwise).</p>
 <p>Two considerations when using the data:</p>
 <ul>
 <li>Sites in a group are within approximately 79 m of the extraction site, but

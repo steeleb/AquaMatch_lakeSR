@@ -397,7 +397,7 @@ plot_grid(
 
 This process is orchestrated in the targets group `a_compile_sites` in the
 siteSR workflow. The primary output file of this process is the siteSR site file
-(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2025-06-04.csv`).
+(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv`).
 
 **Background**
 
@@ -729,17 +729,19 @@ should be used when filtering remote sensing data for shoreline contamination.
 The flags in the siteSR site file describe the individual site location and may
 differ from those at the extraction site for a small number of groups.
 
-Grouping the sites does not change the number of siteSR sites. The extraction
-site crosswalk file (`siteSR_extraction_site_crosswalk_v[GEE run date].csv`)
-provides, for every siteSR site that was deemed visible by remote sensing, the
-siteSR identifier of the extraction site (`extraction_siteSR_id`), so that
-remote sensing data can be matched to all sites in a group, along with the
-number of sites in the group (`n_sites_in_cluster`), the basis for the grouping
+Grouping the sites does not change the number of siteSR sites. The siteSR site
+information file (`siteSR_site_information_v[GEE run date].csv`) provides, for
+every siteSR site that was deemed visible by remote sensing, the siteSR
+identifier of the extraction site (`extraction_siteSR_id`), the number of sites
+in the group (`n_sites_in_cluster`), the basis for the grouping
 (`cluster_basis`: waterbody, flowline, location_and_type, or unclustered), and
 the distance of the site to the extraction site in meters
-(`dist_to_extraction_site_m`). The remote sensing data files contain data only
-for extraction sites. We provide the data this way, rather than duplicating the
-data for every site in a group, to limit the size of the data files.
+(`dist_to_extraction_site_m`). Remote sensing data are acquired only for the
+extraction site of each group and then back-joined to every RS-visible site in
+the group, so the remote sensing data files contain a row for every RS-visible
+site. In those files, `extraction_siteSR_id` identifies the site that was
+summarized in GEE, and `flag_grouped_extraction` is 1 when more than one site
+was in the group (0 otherwise).
 
 Two considerations when using the data:
 
