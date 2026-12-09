@@ -497,13 +497,14 @@ process assigns a HUC8 as a value add to downstream users. These HUC assignments
 are stored in the `assigned_HUC` column in the siteSR site file. After this
 process, only `r a_sites_with_NHD_info %>% filter(flag_HUC8 >= 3) %>% nrow(.)`
 sites remained without a HUC8 assignment using the WBD intersection. Most of
-these sites were coastal sites outside of the extent of NHD boundaries (n =
+these sites had no HUC8 reported in the WQP/NWIS data and were outside of the
+extent of the WBD (n =
 `r a_sites_with_NHD_info %>% filter(flag_HUC8 == 4) %>% nrow(.)`) or were
-assigned a HUC8 in the WQP data and were estuaries, but were unable to be
+assigned a HUC8 in the WQP data (most were estuaries), but were unable to be
 assigned in this process (n =
 `r a_sites_with_NHD_info %>% filter(flag_HUC8 == 3) %>% nrow(.)`). All sites
 remain in siteSR, but those without an assigned HUC8 using this process
-(`flag_HUC` of 3 or 4) will have no NHD feature attribution information.
+(`flag_HUC8` of 3 or 4) will have no NHD feature attribution information.
 
 In siteSR, we provide a `flag_HUC8` column in the siteSR site file with the
 following code definitions:
@@ -516,8 +517,8 @@ following code definitions:
 > 2: HUC8 mismatch between Water Quality Portal HUCEightDigitCode assignment and
 > WBD assignment
 >
-> 3: HUCEightDigitCode was assigned to a site type of estuary, but not able to
-> be assigned using the WBD
+> 3: HUC8 reported in WQP (HUCEightDigitCode), but not able to be assigned using
+> the WBD (any site type; most are estuaries)
 >
 > 4: HUC8 unable to be assigned for site location using the WBD and was not
 > provided by WQP/NWIS site information

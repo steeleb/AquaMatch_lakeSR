@@ -638,13 +638,14 @@ process assigns a HUC8 as a value add to downstream users. These HUC assignments
 are stored in the <code>assigned_HUC</code> column in the siteSR site file. After this
 process, only 962
 sites remained without a HUC8 assignment using the WBD intersection. Most of
-these sites were coastal sites outside of the extent of NHD boundaries (n =
+these sites had no HUC8 reported in the WQP/NWIS data and were outside of the
+extent of the WBD (n =
 46) or were
-assigned a HUC8 in the WQP data and were estuaries, but were unable to be
+assigned a HUC8 in the WQP data (most were estuaries), but were unable to be
 assigned in this process (n =
 916). All sites
 remain in siteSR, but those without an assigned HUC8 using this process
-(<code>flag_HUC</code> of 3 or 4) will have no NHD feature attribution information.</p>
+(<code>flag_HUC8</code> of 3 or 4) will have no NHD feature attribution information.</p>
 <p>In siteSR, we provide a <code>flag_HUC8</code> column in the siteSR site file with the
 following code definitions:</p>
 <blockquote>
@@ -653,8 +654,8 @@ following code definitions:</p>
 HUCEightDigitCode</p>
 <p>2: HUC8 mismatch between Water Quality Portal HUCEightDigitCode assignment and
 WBD assignment</p>
-<p>3: HUCEightDigitCode was assigned to a site type of estuary, but not able to
-be assigned using the WBD</p>
+<p>3: HUC8 reported in WQP (HUCEightDigitCode), but not able to be assigned using
+the WBD (any site type; most are estuaries)</p>
 <p>4: HUC8 unable to be assigned for site location using the WBD and was not
 provided by WQP/NWIS site information</p>
 </blockquote>
