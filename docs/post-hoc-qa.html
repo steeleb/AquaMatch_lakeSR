@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-09" />
+<meta name="date" content="2026-12-10" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -304,8 +304,8 @@ designed to reduce data corruption due to file size in the upload/download
 process to Google Drive, where the collated files are stored for posterity and
 to add functionality to this workflow. The GEE exports summarize all DSWE types
 in each file, and the rows for each DSWE type are written to that DSWE type’s
-collated file during collation. lakeSR collated files are .parquet files and
-siteSR collated files are .feather files. The Google
+collated file during collation. The collated files are zstd-compressed .parquet
+files; the final, QA’d lakeSR and siteSR files are .feather files. The Google
 Drive identifiers can be found at the folder path <code>c_collate_Landsat_data/out/</code>
 (lakeSR) and <code>c_siteSR_stack/out/</code> (siteSR) and can be accessed without special
 permissions by downstream users. Many of these files are quite large (on

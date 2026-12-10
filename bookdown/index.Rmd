@@ -13,8 +13,6 @@ description: "Acquisition and compilation of satellite surface reflectance data 
 params:
   poi: NA
   locs_run_date: NA
-  sites: NA
-  visible_sites: NA
   crosswalk_examples: NA
   LS5_for57: NA
   LS7_for57: NA

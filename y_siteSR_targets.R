@@ -25,84 +25,6 @@ if (config::get(config = general_config)$update_bookdown) {
       cue = tar_cue("always")
     ), 
     
-    tar_file_read(
-      name = a_sites_Drive_id,
-      command = latest_siteSR_id_file(config_siteSR_directory, 
-                                      "a_compile_sites/out/all_site_locations_drive_id"),
-      read = read_csv(!!.x),
-      cue = tar_cue("always")
-    ),
-    
-    tar_target(
-      name = a_all_site_locations,
-      command = {
-        # filter for most recent id
-        most_recent <- a_sites_Drive_id %>% 
-          arrange(desc(name)) %>% 
-          slice(1)
-        retrieve_target(target = "a_all_site_locations",
-                        id_df = most_recent, 
-                        local_folder = "y_siteSR_targets/out/", 
-                        google_email = lakeSR_config$google_email,
-                        version_date = str_sub(most_recent$name, -14 , -5),
-                        file_type = ".rds")
-      },
-      packages = c("sf", "tidyverse", "googledrive"),
-      cue = tar_cue("always")
-    ),
-    
-    tar_file_read(
-      name = a_sites_with_NHD_drive_id,
-      command = latest_siteSR_id_file(config_siteSR_directory, 
-                                      "a_compile_sites/out/sites_with_NHD_drive_id"),
-      read = read_csv(!!.x),
-      cue = tar_cue("always")
-    ),
-    
-    tar_target(
-      name = a_sites_with_NHD_info,
-      command = {
-        most_recent <- a_sites_with_NHD_drive_id %>% 
-          arrange(desc(name)) %>% 
-          slice(1)
-        retrieve_target(target = "a_sites_with_NHD_info",
-                        id_df = most_recent, 
-                        local_folder = "y_siteSR_targets/out/", 
-                        google_email = lakeSR_config$google_email,
-                        version_date = str_sub(most_recent$name, -14 , -5),
-                        file_type = ".rds")
-      },
-      packages = c("tidyverse", "googledrive"),
-      cue = tar_cue("always")
-    ), 
-    
-    
-    # load visible sites
-    tar_file_read(
-      name = b_visible_site_Drive_id,
-      command = latest_siteSR_id_file(config_siteSR_directory, 
-                                      "b_determine_RS_visibility/out/visible_site_id"),
-      read = read_csv(!!.x),
-      cue = tar_cue("always")
-    ),
-    
-    tar_target(
-      name = b_visible_sites,
-      command = {
-        most_recent <- b_visible_site_Drive_id %>% 
-          arrange(desc(name)) %>% 
-          slice(1)
-        retrieve_target(target = "b_visible_sites",
-                        id_df = most_recent, 
-                        local_folder = "y_siteSR_targets/out/", 
-                        google_email = lakeSR_config$google_email,
-                        version_date = str_sub(most_recent$name, -14 , -5),
-                        file_type = ".rds")
-      },
-      packages = c("tidyverse", "googledrive"),
-      cue = tar_cue("always")
-    ),
-    
     # spatial data for the site-grouping examples in the bookdown (made in the 
     # siteSR workflow, target `c_crosswalk_examples`, only created if the siteSR 
     # workflow was run with `run_GEE: TRUE`)
@@ -128,6 +50,82 @@ if (config::get(config = general_config)$update_bookdown) {
                         file_type = ".rds")
       },
       packages = c("tidyverse", "googledrive"),
+      cue = tar_cue("always")
+    ),
+    
+    # Lines are commented out to pull the patched site data instead of the data 
+    # stored in drive due to a HUC8 naming issue from the NHD that created NAs
+    # in the flag_HUC8 column -- see issue #
+    #
+    # The siteSR site information file travels with the siteSR data: it is made
+    # in siteSR's -d- group (`d_site_info`), sent to Drive with the final siteSR
+    # files, and its Drive id is listed in the -d- group feather-file id file. 
+    # Once the siteSR run that adds the file to that id file is complete, these 
+    # targets can replace the patched-file read below.
+    
+    # tar_file_read(
+    #   name = d_site_info_Drive_id,
+    #   command = latest_siteSR_id_file(config_siteSR_directory, 
+    #                                   "d_qa_stack/out/siteSR_Landsat_QA_feather_files_drive_ids"),
+    #   read = read_csv(!!.x),
+    #   cue = tar_cue("always")
+    # ),
+    
+    # tar_target(
+    #   name = d_site_info,
+    #   command = {
+    #     # get the site info file from the list
+    #     most_recent <- d_site_info_Drive_id %>% 
+    #       filter(grepl("^siteSR_site_information_v", name)) %>% 
+    #       arrange(desc(name)) %>% 
+    #       slice(1)
+    #     retrieve_target(target = "siteSR_site_information",
+    #                     id_df = most_recent, 
+    #                     local_folder = "y_siteSR_targets/out/", 
+    #                     google_email = lakeSR_config$google_email,
+    #                     version_date = str_sub(most_recent$name, -14 , -5),
+    #                     file_type = ".csv",
+    #                     # keep identifiers as characters (leading zeros)
+    #                     col_types = cols(.default = col_guess(),
+    #                                      org_id = col_character(),
+    #                                      loc_id = col_character(),
+    #                                      site_tp_cd = col_character(),
+    #                                      HUCEightDigitCode = col_character(),
+    #                                      assigned_HUC = col_character(),
+    #                                      huc2 = col_character(),
+    #                                      wb_nhd_id = col_character(),
+    #                                      wb_gnis_id = col_character(),
+    #                                      fl_nhd_id = col_character(),
+    #                                      fl_gnis_id = col_character()))
+    #   },
+    #   packages = c("tidyverse", "googledrive"),
+    #   cue = tar_cue("always")
+    # ),
+   
+    # Instead, we read the updated file directly from the siteSR repository
+    # object) so that the bookdown describes the published file, which includes
+    # the HUC8 patch (`d_site_info_patch.Rmd` in siteSR: empty-string
+    # `HUCEightDigitCode` set to NA, `flag_HUC8` recalculated).
+    tar_file_read(
+      name = d_site_info,
+      command = {
+        file.path(config_siteSR_directory,
+          "d_qa_stack/out/siteSR_site_information_v2026-10-29_patched.csv")
+      },
+      read = read_csv(!!.x,
+                      col_types = cols(.default = col_guess(),
+                                       org_id = col_character(),
+                                       loc_id = col_character(),
+                                       site_tp_cd = col_character(),
+                                       HUCEightDigitCode = col_character(),
+                                       assigned_HUC = col_character(),
+                                       wb_nhd_id = col_character(),
+                                       wb_gnis_id = col_character(),
+                                       fl_nhd_id = col_character(),
+                                       fl_gnis_id = col_character()),
+                      # write_csv() writes NA as "NA"; empty strings are real values 
+                      na = "NA"),
+      packages = "tidyverse",
       cue = tar_cue("always")
     )
     

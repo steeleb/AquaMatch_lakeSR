@@ -112,7 +112,8 @@ as an opportunity to fix other smaller issues throughout the workflow.
   columns, types, and values (and row order, for the metadata; row order
   within the site files may differ from earlier versions). `c_collated_files`
   now lists the files returned by the collation targets.
-- **The collated files are now Parquet files to reduce file size and increase computational efficiency** (`c_collate_Landsat_data.R`,
+- **The intermediary collated files are now Parquet files to reduce file size and increase computational efficiency** 
+(`c_collate_Landsat_data.R`,
   `c_collate_Landsat_data/src/collate_csvs_from_drive.R`, `d_qa_filter_sort.R`,
   `d_qa_filter_sort/src/`, `src/read_arrow_file.R`): the collated files (-c-)
   are now zstd-compressed Parquet files, locally and on Drive, written in
@@ -180,6 +181,16 @@ as an opportunity to fix other smaller issues throughout the workflow.
   Landsat 5/7, peak memory dropped from ~84 GB to ~14 GB and run time from
   ~5 to ~1 minute per DSWE type.
 
+#### SiteSR target imports (-y-)
+- **Temporary workaround:** the site information file created in the siteSR pipeline has NA values in the column
+  `flag_HUC8` due to an HUC8 naming issue from the NHD. In
+  `y_siteSR_targets.R`, `d_site_info` is read from the patched file in the
+  siteSR repository
+  (`d_qa_stack/out/siteSR_site_information_v2026-10-29_patched.csv`), created in
+  `d_site_info_patch.Rmd`, rather than retrieved from Drive. The
+  Drive-retrieval target code remains in the codebase here, but is commented out. See issue #69 for tracking.
+
+
 #### Whole pipeline
 - **`update_and_share` is replaced by `run_QA` and `share_to_Drive`**
   (`config.yml`, `_targets.R`, `src/check_lakeSR_config.R`, all group files):
@@ -201,11 +212,8 @@ as an opportunity to fix other smaller issues throughout the workflow.
   `src/`, `bookdown/07-intermission_handoffs.Rmd`): `read_feather()` is
   deprecated and `write_feather()` superseded in {arrow} (warnings as of
   26.0.1). The files are the same format (byte-identical output in tests).
-  This also fixes the unused `.feather` option of `export_single_target()`,
-  which passed `path` (not an argument of `write_feather()`).
 
 #### Bookdown
-- Chapters 1-2 updated to describe the new locations workflow and file names.
 - `bookdown/05-lakeSR_LS_C2_SRST.Rmd`: the cloud mask is documented as using
   `QA_PIXEL` (not `CLOUD_QA`) with the bits used; the sun glint mask is
   documented as excluding the Landsat 8/9 Aerosol band; function names

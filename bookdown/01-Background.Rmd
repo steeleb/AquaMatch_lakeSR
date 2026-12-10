@@ -394,8 +394,7 @@ files) and the number of cores available to run the workflow; the collated files
 are only downloaded if `run_QA` is TRUE.
 
 The raw GEE export files are downloaded one at a time, added to the collated
-files (zstd-compressed .parquet files; the collated files published for
-v2026-10-29 and earlier are .feather files), and deleted, so the raw files are
+files (zstd-compressed .parquet files), and deleted, so the raw files are
 never all on disk at once.
 
 Before acquisition, sites that are very close to one another are grouped, and
@@ -411,25 +410,22 @@ See section \@ref(LS-SRST-pull) for details on this process.
 
 If `run_QA` is set to TRUE, collated Landsat data are filtered for quality based
 on broadly applicable thresholds and streamed into one QA'd file per mission and
-DSWE type. Because the data are keyed to the extraction site, the QA'd data are
-then back-joined to every RS-visible site in the extraction site's group using
-the site crosswalk (`c_site_crosswalk`) and written to the final siteSR feather
-files (one per mission and DSWE type) and to .csv files (by HUC2 for Landsat 5,
-7, and 8; one file per DSWE type for Landsat 4 and 9), along with scene-level
-metadata exports, all labeled with the general configuration setting
-`qa_version`. If set to FALSE, no QA is completed and the pipeline downloads the
-published siteSR .csv files, metadata exports, and site information file for
-`qa_version`.
+DSWE type, so memory use does not grow with the size of a mission. Because the
+data are keyed to the extraction site, the QA'd data are back-joined to every
+RS-visible site in the extraction site's group using the site crosswalk
+(`c_site_crosswalk`) and written to the final siteSR feather files (one per
+mission and DSWE type), along with scene-level metadata exports and the site
+information file (see siteSR Output Files, below), all labeled with the general
+configuration setting `qa_version`. In admin updates (`share_to_Drive` set to
+TRUE), the data are also sorted into .csv files (by HUC2 for Landsat 5, 7, and
+8; one file per DSWE type for Landsat 4 and 9), and the siteSR feather files,
+metadata exports, and site information file are sent to Google Drive. The Drive
+file identifiers are stored in the `d_qa_stack/out/` folder of this repository
+for external access. If `run_QA` is set to FALSE, no QA is completed and the
+pipeline downloads the published siteSR files, metadata exports, and site
+information file for `qa_version`.
 
 See section \@ref(post-hoc-filters) for details on this process.
-
-**e_export_files:**
-
-If `run_QA` is set to TRUE, this {targets} group writes the site information
-file (see siteSR Output Files, below). In admin updates (`share_to_Drive` set to
-TRUE), the siteSR files, metadata exports, and site information file are sent to
-Google Drive, and the Drive file identifiers are stored in the
-`e_export_files/out/` folder of this repository for external access.
 
 ### siteSR Output Files
 
@@ -443,9 +439,11 @@ This workflow creates a number of files:
   present in the WQP site pull. This file also contains columns attributing a
   HUC8, NHD features (waterbodies and/or flowlines), and flags meant to aid in
   data interpretation. See Section \@ref(siteSR-locs) for more information about
-  this file. This file is the same content as the {targets} object
-  `a_sites_with_NHD_info`, which can be loaded into the R studio environment
-  using `tar_load(a_sites_with_NHD_info)`.
+  this file. This file is the output of the {targets} group
+  `a_compile_sites` and does not include the HUC8 patch described below:
+  empty-string `HUCEightDigitCode` values returned by the WQP have not been
+  converted to `NA`, and a `flag_HUC8` of 3 only applies to estuaries (see
+  Section \@ref(fl-wb-assignment)).
 
 - NHD manifest file (`siteSR_NHD_manifest_2026-10-26.csv`) listing each NHD Best
   Resolution HUC4 GeoPackage used to create the locations file, along with the
@@ -471,7 +469,12 @@ This workflow creates a number of files:
   details.
 
 - site information file (`siteSR_site_information_v2026-10-29.csv`) which has a
-  row for every site in the locations file, with a flag for remote sensing
+  row for every site in the locations file. This file includes a patch to the
+  HUC8 information (`d_site_info_patch.Rmd` in the siteSR repository; see
+  Section \@ref(fl-wb-assignment)), so it differs from the {targets} object
+  `d_site_info` in the `HUCEightDigitCode` and `flag_HUC8` columns only. The
+  patched site information file is the reference for the HUC8 numbers reported in
+  this document. The file has a flag for remote sensing
   visibility (`flag_RS_visible`), the HUC2 assignment (`huc2`), and, for every
   RS-visible site, the extraction site crosswalk: the siteSR identifier of the
   extraction site that represents it (`extraction_siteSR_id`), the number of
@@ -539,7 +542,10 @@ The siteSR folder structure is as follows:
 ```         
 |-- AquaMatch_siteSR
     |-- README.md
+    |-- CHANGELOG.md
+    |-- LICENSE
     |-- run_targets.Rmd
+    |-- d_site_info_patch.Rmd
     |-- _targets.R
     |-- config.yml
     |-- gee_config.yml
@@ -588,7 +594,6 @@ The siteSR folder structure is as follows:
             |-- qa_and_document_LS.R
             |-- sort_qa_Landsat_data.R
             |-- stream_arrow_chunks.R
-    |-- e_export_files.R
     |-- src
         |-- check_download_only.R
         |-- check_siteSR_config.R

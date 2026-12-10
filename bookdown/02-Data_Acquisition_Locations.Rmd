@@ -6,8 +6,6 @@ bibliography: references.bib
 params:
   poi: NA
   locs_run_date: NA
-  sites: NA
-  visible_sites: NA
   crosswalk_examples: NA
 ---
 
@@ -418,18 +416,18 @@ Characters that cause issues in delimited files (double quotes and control
 characters, such as line breaks) are removed from the location identifiers and
 other text fields, and any sites that are duplicates after this cleaning are
 dropped. Across the WQP, NWIS, and the harmonization pipeline, there are
-currently `r format(nrow(a_sites_with_NHD_info), big.mark = ",")` sites in the
+currently `r format(nrow(d_site_info), big.mark = ",")` sites in the
 United States and territories for which we attempt to create "stacks" of remote
 sensing data. A "stack" refers to all the remote sensing data available during a
 time period of interest at a single site.
 
 Every site in the WQP has a `MonitoringLocationTypeName` associated with it.
 Within siteSR there are
-`r format(a_sites_with_NHD_info %>% filter(source == "WQP") %>% nrow(.), big.mark = ",")`
+`r format(d_site_info %>% filter(source == "WQP") %>% nrow(.), big.mark = ",")`
 sites from the WQP.
 
 ```{r siteSR-types-WQP, fig.cap="Water Quality Portal data location types present in siteSR. Unique WQP monitoring location count above bar, divided by `MonitoringLocationTypeName`.", fig.alt="This figure is a histogram representing the number of NHD features associated with siteSR site locations acquired from the Water Quality Portal. The highest bars are for River/Stream (490,637 sites), Stream (152,812), Lake (129,908), and Estuary (102,222)."}
-a_sites_with_NHD_info %>% 
+d_site_info %>% 
   filter(source == "WQP") %>% 
   ggplot(., aes(x = MonitoringLocationTypeName)) +
   geom_bar() +
@@ -440,11 +438,11 @@ a_sites_with_NHD_info %>%
 
 Similarly, every site in the NWIS database has a site type code (`site_tp_cd`)
 associated with it. Within siteSR there are
-`r format(a_sites_with_NHD_info %>% filter(source == "NWIS") %>% nrow(.), big.mark = ",")`
+`r format(d_site_info %>% filter(source == "NWIS") %>% nrow(.), big.mark = ",")`
 sites from NWIS.
 
 ```{r siteSR-types-NWIS, fig.cap="National Water Information System data location types present in siteSR. Unique NWIS monitoring location count above bar, divided by site type. ST = Stream, ST-CA = Canal, ST-DCH = Ditch, LK = Lake/Reservoir, ES = Estuary.", alt.text="This figure is a histogram depicting sites from the National Water Information Service by site type. The majority of sites from NWIS are Stream sites (154,022), followed by Lakes (27,776)."}
-a_sites_with_NHD_info %>% 
+d_site_info %>% 
   filter(source == "NWIS") %>% 
   ggplot(., aes(x = site_tp_cd)) +
   geom_bar() +
@@ -470,7 +468,7 @@ Ditch/Canal, Estuary, Other. These designations are stored in the column
 | Other | all remaining codes | all remaining codes |
 
 ```{r siteSR-types-AM, fig.cap="AquaMatch `harmonized_site_type` categories provided in siteSR. Unique AquaMatch site count above bar, divided by harmonized_site_type.", fig.alt="This figure shows a histogram of all sites in siteSR using the simplified `harmonized_site_type` category. The highest category is Stream (816,145 sites), followed by Lake/Reservoir (224,551), then Estuary (106,447)."}
-a_sites_with_NHD_info %>% 
+d_site_info %>% 
   ggplot(., aes(x = harmonized_site_type)) +
   geom_bar() +
   theme_bw() +
@@ -488,21 +486,22 @@ downloaded once using the {hydrogeofetch} [@blodgett2026] package in R (formerly
 {nhdplusTools}) rather than queried for each site. While there is a column
 (`HUCEightDigitCode`) provided with WQP sites query that attributes a HUC8 to
 sites, some of them are missing data (n =
-`r a_sites_with_NHD_info %>% filter(source == "WQP" & is.na(HUCEightDigitCode)) %>% nrow(.)`)
+`r d_site_info %>% filter(source == "WQP" & is.na(HUCEightDigitCode)) %>% nrow(.)`)
 and some of them differ from those obtained using the reported location latitude
 and longitude and the WBD HUC8 polygons (n =
-`r a_sites_with_NHD_info %>% filter(source == "WQP" & flag_HUC8 == 2) %>% nrow(.)`).
+`r d_site_info %>% filter(source == "WQP" & flag_HUC8 == 2) %>% nrow(.)`).
 Additionally, NWIS sites are not associated with HUC8's when queried and this
 process assigns a HUC8 as a value add to downstream users. These HUC assignments
 are stored in the `assigned_HUC` column in the siteSR site file. After this
-process, only `r a_sites_with_NHD_info %>% filter(flag_HUC8 >= 3) %>% nrow(.)`
+process, only `r d_site_info %>% filter(flag_HUC8 >= 3) %>% nrow(.)`
 sites remained without a HUC8 assignment using the WBD intersection. Most of
 these sites had no HUC8 reported in the WQP/NWIS data and were outside of the
 extent of the WBD (n =
-`r a_sites_with_NHD_info %>% filter(flag_HUC8 == 4) %>% nrow(.)`) or were
-assigned a HUC8 in the WQP data (most were estuaries), but were unable to be
+`r d_site_info %>% filter(flag_HUC8 == 4) %>% nrow(.)`) or were
+assigned a HUC8 in the WQP data (most were estuaries, but any site type is
+possible), but were unable to be
 assigned in this process (n =
-`r a_sites_with_NHD_info %>% filter(flag_HUC8 == 3) %>% nrow(.)`). All sites
+`r d_site_info %>% filter(flag_HUC8 == 3) %>% nrow(.)`). All sites
 remain in siteSR, but those without an assigned HUC8 using this process
 (`flag_HUC8` of 3 or 4) will have no NHD feature attribution information.
 
@@ -522,6 +521,20 @@ following code definitions:
 >
 > 4: HUC8 unable to be assigned for site location using the WBD and was not
 > provided by WQP/NWIS site information
+
+The WQP returns an empty string, rather than a missing value, for sites that do
+not report a HUC8. In the siteSR site information file
+(`siteSR_site_information_v2026-10-29.csv`), these are set to `NA` in
+`HUCEightDigitCode` and `flag_HUC8` was recalculated accordingly (so that a
+`flag_HUC8` of 3 applies to any site type, not only estuaries) by a patch
+applied to that file after the pipeline was run (`d_site_info_patch.Rmd` in the
+siteSR repository). The locations file made by the site compilation
+(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv`) is not patched
+and still contains the empty strings and the previous `flag_HUC8` logic. This
+patch does not change the order of the sites or the `siteSR_id` values, so the
+site grouping and the Earth Engine acquisition, which use `siteSR_id`, are
+unchanged. The numbers reported in this section are calculated from the patched
+siteSR site information file.
 
 **NHD Waterbody Feature Assignment**
 
@@ -663,15 +676,14 @@ least 80% of the time during that 38 year period within a 200 meter radius, we
 include the site in the list for which we acquire Landsat stacks.
 
 After assessing for remote sensing visibility,
-`r format(nrow(b_visible_sites), big.mark = ",")` sites were deemed to be
+`r format(sum(d_site_info$flag_RS_visible == 1), big.mark = ",")` sites were deemed to be
 visible by remote sensing
-(`r round(abs((nrow(b_visible_sites)-nrow(a_sites_with_NHD_info))/nrow(a_sites_with_NHD_info)*100), 1)`%
+(`r round(100 * mean(d_site_info$flag_RS_visible == 0), 1)`%
 loss of sites).
 
 ```{r siteSR-filtered, fig.cap="siteSR data location types present in the dataset after filtering for those that are deemed visible by remote sensing. Count of sites provided above bar, arranged by `harmonized_site_type`.", fig.alt="The figure is a histogram of siteSR sites after being filtered for remote sensing visibility. The highest category after filtering is Lake/Reservoir (165,745 sites), Stream (118,156), and Estuary (100,323)."}
-b_visible_sites %>% 
-  rename(siteSR_id = id) %>% 
-  left_join(., a_sites_with_NHD_info) %>% 
+d_site_info %>% 
+  filter(flag_RS_visible == 1) %>% 
   ggplot(., aes(x = harmonized_site_type)) +
   geom_bar() +
   theme_bw() +

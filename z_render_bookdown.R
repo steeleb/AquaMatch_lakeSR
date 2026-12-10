@@ -110,6 +110,8 @@ if (config::get(config = general_config)$update_bookdown) {
                  # needed for row drop figs (made with the lakeSR files)
                  move_siteSR_drop_images
                  move_lakeSR_drop_images
+                 # needed for the siteSR site information (locations chapter)
+                 d_site_info
                  # needed for site-grouping examples
                  c_crosswalk_examples
                  # needed for dense-record handoff example
@@ -141,8 +143,6 @@ if (config::get(config = general_config)$update_bookdown) {
                              params = list(
                                poi = a_poi_with_flags,
                                locs_run_date = d_gee_version_identifier,
-                               sites = a_sites_with_NHD_info,
-                               visible_sites = b_visible_sites,
                                crosswalk_examples = c_crosswalk_examples,
                                LS5_for57 = e_LS5_forLS57corr_quantiles,
                                LS7_for57 = e_LS7_forLS57corr_quantiles,
