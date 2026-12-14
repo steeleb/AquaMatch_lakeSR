@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-10" />
+<meta name="date" content="2026-12-14" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -738,16 +738,18 @@ feature</p>
 stream/river/canal/ditch site because distance to nearest NHD flowline feature
 &gt; 500 meters</p>
 <p>4: point is a lake/reservoir/pond (defined by harmonized_site_type) and is &gt;
-500 meters away from nearest NHD flowline feature. Estuary and Other sites
-more than 500 meters from a flowline retain their flowline information and are
-not assigned a <code>flag_fl</code> value.</p>
-<p>5: point does not have HUC8 assignment. No flowline assigned.</p>
+500 meters away from nearest NHD flowline feature</p>
+<p>5: point does not have HUC8 assignment (no flowline assigned), or point is an
+Estuary or Other site (defined by harmonized_site_type) and is &gt; 500 meters
+away from nearest NHD flowline feature (flowline information retained)</p>
 </blockquote>
-<p>For all points with a flag 0-3 we provide the NHD identifier (<code>fl_nhd_id</code> in the
-siteSR site file) for the flowline the monitoring location is associated with
-(permanent identifier from the NHD Best Resolution), for all points with a flag
-value of 0-4, we provide the distance (in meters) to the nearest NHD flowline
-(<code>dist_to_fl</code> in siteSR site file) of feature type 460, 558, 336.</p>
+<p>For all points with a flag value of 0, 1, 2, or 4, and for Estuary and Other
+sites with a flag value of 5 that have a HUC8 assignment, we provide the NHD
+identifier (<code>fl_nhd_id</code> in the siteSR site file) for the flowline the monitoring
+location is associated with (permanent identifier from the NHD Best Resolution)
+and the distance (in meters) to the nearest NHD flowline (<code>dist_to_fl</code> in the
+siteSR site file) of feature type 460, 558, 336. For points with a flag value of
+3, we provide only the distance to the nearest NHD flowline.</p>
 <p><strong>Multiple Intersecting NHD Features</strong></p>
 <p>For all sites with an <code>assigned_HUC8</code>, we calculate how many waterbodies or
 flowlines are within the buffer distance set in the siteSR GEE configuration

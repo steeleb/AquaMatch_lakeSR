@@ -614,17 +614,19 @@ NHD waterbody features) (NHD feature types 460, 336, and 558). We flag
 > \> 500 meters
 >
 > 4: point is a lake/reservoir/pond (defined by harmonized_site_type) and is \>
-> 500 meters away from nearest NHD flowline feature. Estuary and Other sites
-> more than 500 meters from a flowline retain their flowline information and are
-> not assigned a `flag_fl` value.
+> 500 meters away from nearest NHD flowline feature
 >
-> 5: point does not have HUC8 assignment. No flowline assigned.
+> 5: point does not have HUC8 assignment (no flowline assigned), or point is an
+> Estuary or Other site (defined by harmonized_site_type) and is \> 500 meters
+> away from nearest NHD flowline feature (flowline information retained)
 
-For all points with a flag 0-3 we provide the NHD identifier (`fl_nhd_id` in the
-siteSR site file) for the flowline the monitoring location is associated with
-(permanent identifier from the NHD Best Resolution), for all points with a flag
-value of 0-4, we provide the distance (in meters) to the nearest NHD flowline
-(`dist_to_fl` in siteSR site file) of feature type 460, 558, 336.
+For all points with a flag value of 0, 1, 2, or 4, and for Estuary and Other
+sites with a flag value of 5 that have a HUC8 assignment, we provide the NHD
+identifier (`fl_nhd_id` in the siteSR site file) for the flowline the monitoring
+location is associated with (permanent identifier from the NHD Best Resolution)
+and the distance (in meters) to the nearest NHD flowline (`dist_to_fl` in the
+siteSR site file) of feature type 460, 558, 336. For points with a flag value of
+3, we provide only the distance to the nearest NHD flowline.
 
 **Multiple Intersecting NHD Features**
 
