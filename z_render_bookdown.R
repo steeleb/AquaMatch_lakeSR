@@ -46,14 +46,27 @@ if (config::get(config = general_config)$update_bookdown) {
       name = move_siteSR_drop_images,
       command = {
         # Define source and destination directories
-        source_dir <- file.path(config_siteSR_directory, "d_qa_stack/qa/")
+        # the siteSR QA files are in a folder for each `qa_version`; use the same
+        # version as the site information file (`d_site_info`)
+        siteSR_version <- d_site_info_Drive_id %>% 
+          filter(grepl("^siteSR_site_information_v", name)) %>% 
+          pull(name) %>% 
+          str_sub(-14, -5) %>% 
+          max()
+        source_dir <- file.path(config_siteSR_directory, "d_qa_stack/qa", siteSR_version)
         site_dir <- "bookdown/images/siteSR/"
         dir.create(site_dir, recursive = TRUE, showWarnings = FALSE)
-        # Get list of files to copy
-        files_to_copy <- list.files(source_dir, pattern = ".png", full.names = TRUE)
+        # Get list of files to copy: the QA summary charts (.png) and the record
+        # counts behind them (.csv: `*_drop_summary.csv`, `*_published_rows.csv`),
+        # which the siteSR captions in bookdown/06-post_hoc_qa.Rmd cite
+        files_to_copy <- list.files(source_dir, pattern = "\\.(png|csv)$", full.names = TRUE)
+        if (length(files_to_copy) == 0) {
+          stop("There are no siteSR QA summary files in ", source_dir, ".")
+        }
         # Copy files
         file.copy(from = files_to_copy, to = site_dir, overwrite = TRUE)
       },
+      packages = "tidyverse",
       cue = tar_cue("always")
     ),
     

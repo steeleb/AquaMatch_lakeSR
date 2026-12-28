@@ -97,7 +97,7 @@ available despite the scanline error since the data are still of acceptable
 quality [per the USGS](https://www.usgs.gov/faqs/what-landsat-7-etm-slc-data).
 Additionally, Landsat 7 began to experience orbital drift beginning in 2017,
 resulting in top-of-atmosphere (and therefore also surface reflectance) values
-that had growing uncertainties over time as the drift increased [@qiu2021]. Qui
+that had growing uncertainties over time as the drift increased [@qiu2021]. Qiu
 [-@qiu2021] suggests that data are not robust enough for trend analysis after
 the start of the growing season in 2020, but because their analysis was of NDVI,
 we conservatively truncate the data at the end of 2019.

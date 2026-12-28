@@ -229,7 +229,7 @@ parallel::detectCores()
 
 And this code chunk will run the pipeline. Before the pipeline runs, we
 determine whether you config settings would be better served by the
-[AquaMatchr](#0) package functionality. Then, we check whether any group that
+[AquaMatchr](https://github.com/AquaSat/AquaMatchr) package functionality. Then, we check whether any group that
 your configuration runs would write files under a version label that is already
 published (listed in the Drive id files in this repository): `centers_version`
 if `calculate_centers: TRUE`, the GEE `run_date` if `run_GEE: TRUE`, and

@@ -575,7 +575,12 @@ e_calculate_handoffs <- list(
     name = e_collated_handoffs,
     command = {
       handoffs <- bind_rows(e_Roy_handoffs, e_Gardner_handoffs) %>%
-        select(band, correction, dswe, sat_corr, sat_to, method, intercept, slope, B1, B2, min_in_val, max_in_val)
+        select(band, correction, dswe, sat_corr, sat_to, method, intercept, slope, B1, B2, min_in_val, max_in_val) %>% 
+        # report the coefficients to six significant figures. This keeps rounding
+        # error below the resolution of the data (0.01 K for temperature, where
+        # B2 multiplies the squared input of ~300 K), without the false precision
+        # of the 15+ digits the regressions return
+        mutate(across(c(intercept, slope, B1, B2), ~ signif(.x, 6)))
       # GEE version is the GEE run date if GEE is re-run, otherwise 
       # `collated_version` (see `d_gee_version_identifier`)
       write_csv(handoffs, paste0("e_calculate_handoffs/out/lakeSR_collated_handoffs_GEEv",

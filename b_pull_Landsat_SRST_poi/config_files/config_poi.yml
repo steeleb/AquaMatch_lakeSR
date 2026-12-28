@@ -13,6 +13,9 @@ google_settings:
 - proj_folder: "ls_c2_srst_poi_2026" # this is the folder name where the GEE data will be save to Google Drive. If it doesn't exist, it will be created.
 - ee_proj: "ee-aquamatch" # this is the ee project name you are running your pulls from
 - run_date: "2026-10-29" # date of run for versioning, must be in YYYY-MM-DD format
+# TODO (port from siteSR, decided 2026-12-18): the parent folder should be set only
+# once, in the general `config.yml` (`parent_Drive_folder`), and inherited here
+# rather than set separately in this file, so the two cannot disagree.
 - parent_folder: "lakeSR_Landsat_C2_2026" # optional, name of parent folder in Drive to save versioned run folders
 
 temporal_settings: 

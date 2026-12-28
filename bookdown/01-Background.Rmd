@@ -8,7 +8,7 @@ bibliography: references.bib
 # Background
 
 Currently, AquaMatch remote sensing products contain data from the historical
-Landsat Collection 2 record from 1984 until mid-October 2026, including the
+Landsat Collection 2 record from 1983 until mid-October 2026, including the
 following missions:
 
 - Landsat 4 Thematic Mapper (TM)
@@ -191,8 +191,8 @@ This workflow creates a number of files:
   \@ref(LS-SRST-pull), and \@ref(post-hoc-qa) for additional details.
 
 - remote sensing scene-level metadata file(s) (e.g.
-  `lakeSR_collated_metadata_LS89_export_2026-10-29.csv`,
-  `lakeSR_collated_metadata_LS457_export_2026-10-29.csv`) which contain a subset
+  `lakeSR_metadata_LS89_export_2026-10-29.csv`,
+  `lakeSR_metadata_LS457_export_2026-10-29.csv`) which contain a subset
   of columns of the scene-level metadata for each Landsat image within the
   lakeSR remote sensing data file. This can be joined to the remote sensing data
   using the `sat_id` column. While we reduce the number of columns from the
@@ -387,11 +387,12 @@ This group of {targets} acquires Landsat Collection 2 SR & ST stacks for sites
 determined to be visible in the previous {targets} group. Data are collated in
 this step. If the configuration `run_GEE` is set to TRUE, run time depends
 mostly on the Earth Engine compute (EECU) quota of the Google Cloud project used
-for the pull, not on your computer: the v2026-10-29 GEE run (688 path-rows) took
-about four days to complete. If the configuration is set to FALSE, run time will
-be dependent on your internet connection (to access the previously-created
-files) and the number of cores available to run the workflow; the collated files
-are only downloaded if `run_QA` is TRUE.
+for the pull, not on your computer: a full run (688 path-rows in v2026-12-22)
+takes about 2-4 days to complete, depending on the load on Earth Engine. If the
+configuration is set to FALSE, run time will be dependent on your internet
+connection (to access the previously-created files) and the number of cores
+available to run the workflow; the collated files are only downloaded if
+`run_QA` is TRUE.
 
 The raw GEE export files are downloaded one at a time, added to the collated
 files (zstd-compressed .parquet files), and deleted, so the raw files are
@@ -431,7 +432,7 @@ See section \@ref(post-hoc-filters) for details on this process.
 
 This workflow creates a number of files:
 
-- locations file (`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv`)
+- locations file (`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-12-22.csv`)
   containing all sites from the WQP and NWIS at the time of running the
   pipeline, as well as any additional sites from the AquaMatch pipeline (for
   chlorophyll *a*, colored dissolved organic matter, dissolved organic carbon,
@@ -440,19 +441,17 @@ This workflow creates a number of files:
   HUC8, NHD features (waterbodies and/or flowlines), and flags meant to aid in
   data interpretation. See Section \@ref(siteSR-locs) for more information about
   this file. This file is the output of the {targets} group
-  `a_compile_sites` and does not include the HUC8 patch described below:
-  empty-string `HUCEightDigitCode` values returned by the WQP have not been
-  converted to `NA`, and a `flag_HUC8` of 3 only applies to estuaries (see
-  Section \@ref(fl-wb-assignment)).
+  `a_compile_sites` (see Section \@ref(fl-wb-assignment) for the HUC8 and NHD
+  flags).
 
-- NHD manifest file (`siteSR_NHD_manifest_2026-10-26.csv`) listing each NHD Best
+- NHD manifest file (`siteSR_NHD_manifest_2026-12-22.csv`) listing each NHD Best
   Resolution HUC4 GeoPackage used to create the locations file, along with the
   last-modified date and ETag of each file at the time of download. See Section
   \@ref(siteSR-locs) for more information about this file.
 
 - remote sensing data file(s) for sites (e.g.
-  `siteSR_Landsat8_DSWE1_2026-10-29.feather`,
-  `siteSR_HUC2_18_Landsat7_DSWE1_v2026-10-29.csv`) which contain the siteSR
+  `siteSR_Landsat8_DSWE1_2026-12-22.feather`,
+  `siteSR_HUC2_18_Landsat7_DSWE1_v2026-12-22.csv`) which contain the siteSR
   identifier (`siteSR_id`, can be matched with the locations file), numerical
   summaries of remote sensing data for each site and satellite image, as well as
   columns containing summarized information about pixels that have been masked
@@ -468,14 +467,10 @@ This workflow creates a number of files:
   \@ref(LS-C2-SRST), \@ref(LS-SRST-pull), and \@ref(post-hoc-qa) for additional
   details.
 
-- site information file (`siteSR_site_information_v2026-10-29.csv`) which has a
-  row for every site in the locations file. This file includes a patch to the
-  HUC8 information (`d_site_info_patch.Rmd` in the siteSR repository; see
-  Section \@ref(fl-wb-assignment)), so it differs from the {targets} object
-  `d_site_info` in the `HUCEightDigitCode` and `flag_HUC8` columns only. The
-  patched site information file is the reference for the HUC8 numbers reported in
-  this document. The file has a flag for remote sensing
-  visibility (`flag_RS_visible`), the HUC2 assignment (`huc2`), and, for every
+- site information file (`siteSR_site_information_v2026-12-22.csv`) which has a
+  row for every site in the locations file. The file has a flag for remote sensing
+  visibility (`flag_RS_visible`), a flag for RS-visible sites that have no remote
+  sensing data (`flag_no_data`), the HUC2 assignment (`huc2`), and, for every
   RS-visible site, the extraction site crosswalk: the siteSR identifier of the
   extraction site that represents it (`extraction_siteSR_id`), the number of
   sites in the group (`n_sites_in_cluster`), the basis for the group
@@ -486,8 +481,8 @@ This workflow creates a number of files:
   site in the group. See Section \@ref(site-grouping) for more information.
 
 - remote sensing scene-level metadata file(s) (e.g.
-  `siteSR_collated_metadata_LS89_v2026-10-29.csv`,
-  `siteSR_collated_metadata_LS457_v2026-10-29.csv`) which contain a subset of
+  `siteSR_collated_metadata_LS89_v2026-12-22.csv`,
+  `siteSR_collated_metadata_LS457_v2026-12-22.csv`) which contain a subset of
   columns of the scene-level metadata for each Landsat image within the siteSR
   remote sensing data file. This can be joined to the remote sensing data using
   the `sat_id` column. While we reduce the number of columns from the upstream
@@ -545,7 +540,6 @@ The siteSR folder structure is as follows:
     |-- CHANGELOG.md
     |-- LICENSE
     |-- run_targets.Rmd
-    |-- d_site_info_patch.Rmd
     |-- _targets.R
     |-- config.yml
     |-- gee_config.yml
@@ -561,6 +555,7 @@ The siteSR folder structure is as follows:
             |-- get_bestres_manifest.R
             |-- get_site_info.R
             |-- harmonize_crs.R
+            |-- is_far_from_HUC8.R
             |-- set_local_utm.R
     |-- b_determine_RS_visibility.R
     |-- b_determine_RS_visibility
@@ -583,6 +578,7 @@ The siteSR folder structure is as follows:
             |-- siteSR_wait_for_completion.py
         |-- src
             |-- check_if_fully_within_pr.R
+            |-- check_pathrow_completeness.R
             |-- cluster_sites_for_GEE.R
             |-- collate_csvs_from_drive.R
             |-- make_crosswalk_examples.R
@@ -603,7 +599,7 @@ The siteSR folder structure is as follows:
         |-- export_single_file.R
         |-- export_single_target.R
         |-- get_file_ids.R
-        |-- move_gee_folder_to_parent.R
+        |-- make_gee_export_folder.R
         |-- read_arrow_file.R
         |-- retrieve_data.R
         |-- retrieve_target.R

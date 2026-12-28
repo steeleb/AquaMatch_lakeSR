@@ -1,5 +1,7 @@
 # AquaMatch_lakeSR
 
+**📖 [Read the lakeSR and siteSR documentation](https://aquasat.github.io/AquaMatch_lakeSR/index.html)**: a plain-language guide to how these data are made, what the files contain, and how to use them.
+
 Repository to acquire, collate, and baseline QAQC Landsat Collection 2 Surface 
 Reflectance Product for all lakes/reservoirs/impoundments \>1ha in the United States
 and Territories. This workflow is part of the [AquaMatch data products](https://github.com/AquaSat), 

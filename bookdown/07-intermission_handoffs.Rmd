@@ -19,6 +19,14 @@ params:
 library(kableExtra)
 library(tidyverse)
 
+# handoff coefficients are reported to six significant figures (see the note
+# before the coefficient tables); format each value separately so that small and
+# large coefficients both show six significant figures
+fmt_coef <- function(x) {
+  vapply(x, function(v) format(signif(v, 6), scientific = FALSE, drop0trailing = TRUE),
+         character(1))
+}
+
 # filter for DSWE1 optical only, these are lists, so have to get the name of the list we need for each
 names_LS5_57 <- names(e_LS5_forLS57corr_quantiles)
 optical_LS5_57 <- names_LS5_57 %>% .[grepl("optical", .)] %>% .[endsWith(., "DSWE1")]
@@ -58,9 +66,10 @@ Landsat 7 due to lack of mission overlap between Landsat 8 and Landsat 5, so the
 resulting standardized data timeseries is shorter for any application of
 correction relative to Landsat 8.
 
-For the purposes of this document, we only present the handoff coefficients for
-DSWE1 (confident water) and do not investigate differences between the DSWE1 or
-DSWE1a coefficients, though we provide both. Users should use these handoff
+For the purposes of this document, the summaries of matches and the figures
+show DSWE1 (confident water) only, and the tables of coefficients include DSWE1
+and DSWE1a. We do not investigate differences between the DSWE1 and DSWE1a
+coefficients, though we provide both. Users should use these handoff
 coefficients if using data from more than one sensor group (TM, ETM+, OLI).
 
 ## Additional filtering applied
@@ -113,7 +122,7 @@ estimation or MLE, assuming equal and constant error in both x and y variables).
 Because Deming regression is computationally intensive, the regression line is
 defined by a random sample of 10,000 matches. For the purposes of this
 documentation, we only include figures and tables for the Deming regression
-(minimum likelihood estimation method) and DSWE1. Intercepts and slopes for all
+(minimum likelihood estimation method). Intercepts and slopes for all
 handoffs are available at the file path
 `e_calculate_handoffs/out/lakeSR_collated_handoffs_GEEv2026-10-29_QAv2026-10-29.csv`
 and figures for all handoffs are created when the pipeline is run.
@@ -164,6 +173,7 @@ knitr::kable(roy_handoff_table, caption = "Summary of Landsat mission data used 
 e_collated_handoffs %>% 
   filter(correction == "Roy", method == "deming", sat_to == "LS7") %>% 
   select(-c(B1, B2, correction, method)) %>%
+  mutate(across(c(intercept, slope), fmt_coef)) %>%
   kable(
     format = "html",
     digits = 3,
@@ -190,11 +200,12 @@ e_collated_handoffs %>%
 ```{r roy-coeff-dem-corr8}
 e_collated_handoffs %>% 
   filter(correction == "Roy", method == "deming", sat_to == "LS8") %>% 
-  select(-c(B1, B2, correction, method)) %>% 
+  select(-c(B1, B2, correction, method)) %>%
+  mutate(across(c(intercept, slope), fmt_coef)) %>% 
   kable(
    format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Roy method and Deming (MLE) regression",
+    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Roy method and Deming (MLE) regression",
     align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",
@@ -329,7 +340,7 @@ gardner_handoff_table <- tibble("Early mission" = c("Landsat 5", "Landsat 7"),
                                 "Late mission" = c("Landsat 7", "Landsat 8"),
                                 "Correction to" = c("Landsat 7", "Landsat 7, Landsat8"),
                                 "Overlap Start" = c("1999-04-15", "2013-02-11"),
-                                "Overlap End" = c("2013-02-11", "2022-04-16"),
+                                "Overlap End" = c("2013-06-05", "2022-04-16"),
                                 "n Observations from Early Mission" = c(format(LS5_forLS57_optical$n_rows[1], big.mark = ","), 
                                                                 format(LS7_forLS78_optical$n_rows[1], big.mark = ",")),
                                 "n Observations from Late Mission" = c(format(LS7_forLS57_optical$n_rows[1], big.mark = ","), 
@@ -338,10 +349,24 @@ gardner_handoff_table <- tibble("Early mission" = c("Landsat 5", "Landsat 7"),
 knitr::kable(gardner_handoff_table, caption = "Summary of Landsat mission data for optical handoffs calculated by the Gardner method for DSWE1.")
 ```
 
+**Coefficient precision.** The coefficients (intercept, slope, `B1` and `B2`)
+are reported to six significant figures here and in the handoff file
+(`e_calculate_handoffs/out/lakeSR_collated_handoffs_GEEv2026-10-29_QAv2026-10-29.csv`).
+That precision is chosen so that rounding the coefficients does not change the
+corrected values by more than the resolution of the data (0.01 K for
+temperature); it is not a measure of how well the coefficients are known, which
+is lower. It matters most for temperature, where the input values are near 300
+K: `B2` multiplies the square of the input value, so rounding `B2` to three
+decimal places (for example, 0.00850606 to 0.009) would change a corrected
+temperature by tens of K, and rounding `B1` to three decimal places can change
+it by about 0.1 K. Use the coefficients in the handoff file rather than
+retyping rounded values from these tables.
+
 ```{r gard-coeff-corr7, echo = F}
 e_collated_handoffs %>% 
   filter(correction == "Gardner", sat_to == "LS7") %>% 
-  select(-c(slope, correction, method))  %>% 
+  select(-c(slope, correction, method)) %>%
+  mutate(across(c(intercept, B1, B2), fmt_coef))  %>% 
   arrange(dswe) %>% 
   kable(
     format = "html",
@@ -370,14 +395,15 @@ e_collated_handoffs %>%
 ```{r gard-coeff-corr8, echo = F}
 e_collated_handoffs %>% 
   filter(correction == "Gardner", sat_to == "LS8") %>% 
-  select(-c(slope, correction, method)) %>% 
+  select(-c(slope, correction, method)) %>%
+  mutate(across(c(intercept, B1, B2), fmt_coef)) %>% 
   arrange(dswe) %>% 
   # don't need LS9 here, as it is nearly 1:1 and the assumption is LS 8 = LS 9
   filter(sat_corr != "LS9") %>% 
   kable(
     format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Gardner polynomial method",
+    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Gardner polynomial method",
     align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",

@@ -182,14 +182,18 @@ as an opportunity to fix other smaller issues throughout the workflow.
   ~5 to ~1 minute per DSWE type.
 
 #### SiteSR target imports (-y-)
-- **Temporary workaround:** the site information file created in the siteSR pipeline has NA values in the column
-  `flag_HUC8` due to an HUC8 naming issue from the NHD. In
-  `y_siteSR_targets.R`, `d_site_info` is read from the patched file in the
-  siteSR repository
-  (`d_qa_stack/out/siteSR_site_information_v2026-10-29_patched.csv`), created in
-  `d_site_info_patch.Rmd`, rather than retrieved from Drive. The
-  Drive-retrieval target code remains in the codebase here, but is commented out. See issue #69 for tracking.
-
+- **The siteSR site information file is retrieved from Drive**
+  (`y_siteSR_targets.R`): `d_site_info` is the most recent version listed in the
+  siteSR -d- group Drive id file. This replaces the temporary read of a patched
+  v2026-10-29 file, which was needed because of NA values in `flag_HUC8` (issue
+  #69); the HUC8 fix is included in the siteSR files as of v2026-12-22.
+  `retrieve_target()` has a new `na` argument so that empty strings in the file
+  are not read as NA.
+- **The siteSR QA charts and record counts are copied from the versioned siteSR
+  folder** (`move_siteSR_drop_images`, `z_render_bookdown.R`): siteSR now saves
+  these in `d_qa_stack/qa/[qa_version]/`, so no files were being copied and the
+  bookdown would have shown charts from the previous version. The target now
+  stops if no files are found.
 
 #### Whole pipeline
 - **`update_and_share` is replaced by `run_QA` and `share_to_Drive`**

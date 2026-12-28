@@ -20,6 +20,14 @@ knitr::opts_chunk$set(echo = FALSE,
 # waterbodies outside of the conterminous US are in HUC2s 19-22
 nonCONUS <- a_poi_with_flags %>%
   filter(as.numeric(str_sub(lakeSR_id, 1, 2)) >= 19)
+
+# list the `n` most common site types and their site counts, for figure alt text
+top_types <- function(types, n) {
+  counts <- head(sort(table(types), decreasing = TRUE), n)
+  labels <- paste0(names(counts), " (", format(as.vector(counts), big.mark = ",", trim = TRUE),
+                   c(" sites", rep("", n - 1)), ")")
+  paste0(paste(labels[-n], collapse = ", "), ", and ", labels[n])
+}
 ```
 
 # Locations of Data Acquisition {#locs-data-acq}
@@ -92,7 +100,7 @@ sensing images (see Section \@ref(rs-vis)). This filtering resulted in
 dataset, including `r format(nrow(nonCONUS), big.mark = ",")` non-CONUS
 waterbodies. This is a
 `r format(round((nrow(a_poi_with_flags)-56792)*100/56792, 0), big.mark = ",")`
-percent increase over the 56,792 lakes included in the original AquaSat product.
+percent increase over the 56,792 lakes included in LimnoSat-US.
 
 Waterbodies that cross HUC4 boundaries are included in the GeoPackage of each
 HUC4 they intersect. These waterbodies are retained once, assigned to the HUC4
@@ -207,7 +215,7 @@ changes in surface water height (and therefore inundation area) may impact their
 analyses or interpretation of the information provided in the location data.
 
 To increase computational efficiency, we allow for multicore processing and the
-use of `targets::crew_controller_local()` function within this workflow. This
+use of `crew::crew_controller_local()` function within this workflow. This
 reduces processing time substantially as processing thousands of polygons is
 quite time consuming. If you are running this workflow on your own computer, the
 length of time that it takes to calculate POIs will be dependent on the number
@@ -395,7 +403,7 @@ plot_grid(
 
 This process is orchestrated in the targets group `a_compile_sites` in the
 siteSR workflow. The primary output file of this process is the siteSR site file
-(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv`).
+(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-12-22.csv`).
 
 **Background**
 
@@ -412,7 +420,9 @@ since some of the AquaMatch parameter harmonization was queried at a different
 time than the query for siteSR. The siteSR pipeline collates these sites, then
 reduces that collation to only distinct sites defined by organization
 identifier, monitoring location identifier, WGS84 latitude and WGS84 longitude.
-Characters that cause issues in delimited files (double quotes and control
+WQP sites are re-projected to WGS84 from the horizontal datum reported for each
+site; sites with a missing or unknown datum are assumed to be in WGS84 and are
+retained. Characters that cause issues in delimited files (double quotes and control
 characters, such as line breaks) are removed from the location identifiers and
 other text fields, and any sites that are duplicates after this cleaning are
 dropped. Across the WQP, NWIS, and the harmonization pipeline, there are
@@ -426,7 +436,7 @@ Within siteSR there are
 `r format(d_site_info %>% filter(source == "WQP") %>% nrow(.), big.mark = ",")`
 sites from the WQP.
 
-```{r siteSR-types-WQP, fig.cap="Water Quality Portal data location types present in siteSR. Unique WQP monitoring location count above bar, divided by `MonitoringLocationTypeName`.", fig.alt="This figure is a histogram representing the number of NHD features associated with siteSR site locations acquired from the Water Quality Portal. The highest bars are for River/Stream (490,637 sites), Stream (152,812), Lake (129,908), and Estuary (102,222)."}
+```{r siteSR-types-WQP, fig.cap="Water Quality Portal data location types present in siteSR. Unique WQP monitoring location count above bar, divided by `MonitoringLocationTypeName`.", fig.alt=paste0("This figure is a histogram representing the number of siteSR site locations acquired from the Water Quality Portal by location type. The highest bars are for ", top_types(d_site_info$MonitoringLocationTypeName[d_site_info$source == "WQP"], 4), ".")}
 d_site_info %>% 
   filter(source == "WQP") %>% 
   ggplot(., aes(x = MonitoringLocationTypeName)) +
@@ -441,7 +451,7 @@ associated with it. Within siteSR there are
 `r format(d_site_info %>% filter(source == "NWIS") %>% nrow(.), big.mark = ",")`
 sites from NWIS.
 
-```{r siteSR-types-NWIS, fig.cap="National Water Information System data location types present in siteSR. Unique NWIS monitoring location count above bar, divided by site type. ST = Stream, ST-CA = Canal, ST-DCH = Ditch, LK = Lake/Reservoir, ES = Estuary.", alt.text="This figure is a histogram depicting sites from the National Water Information Service by site type. The majority of sites from NWIS are Stream sites (154,022), followed by Lakes (27,776)."}
+```{r siteSR-types-NWIS, fig.cap="National Water Information System data location types present in siteSR. Unique NWIS monitoring location count above bar, divided by site type. ST = Stream, ST-CA = Canal, ST-DCH = Ditch, LK = Lake/Reservoir, ES = Estuary.", fig.alt=paste0("This figure is a histogram depicting sites from the National Water Information System by site type code. The highest bars are for ", top_types(d_site_info$site_tp_cd[d_site_info$source == "NWIS"], 3), ".")}
 d_site_info %>% 
   filter(source == "NWIS") %>% 
   ggplot(., aes(x = site_tp_cd)) +
@@ -451,7 +461,7 @@ d_site_info %>%
   geom_text(aes(label = after_stat(count)), stat = "count", vjust = -0.5, colour = "black", size = 3)
 ```
 
-### Harmonizing siteSR site types {#rs-vis}
+### Harmonizing siteSR site types
 
 In order to harmonize the site types across WQP and NWIS data providers, we
 attempt to generalize site types into six groups: Lake/Reservoir, Pond, Stream,
@@ -467,7 +477,7 @@ Ditch/Canal, Estuary, Other. These designations are stored in the column
 | Estuary | ES | Estuary |
 | Other | all remaining codes | all remaining codes |
 
-```{r siteSR-types-AM, fig.cap="AquaMatch `harmonized_site_type` categories provided in siteSR. Unique AquaMatch site count above bar, divided by harmonized_site_type.", fig.alt="This figure shows a histogram of all sites in siteSR using the simplified `harmonized_site_type` category. The highest category is Stream (816,145 sites), followed by Lake/Reservoir (224,551), then Estuary (106,447)."}
+```{r siteSR-types-AM, fig.cap="AquaMatch `harmonized_site_type` categories provided in siteSR. Unique AquaMatch site count above bar, divided by harmonized_site_type.", fig.alt=paste0("This figure shows a histogram of all sites in siteSR using the simplified `harmonized_site_type` category. The highest categories are ", top_types(d_site_info$harmonized_site_type, 3), ".")}
 d_site_info %>% 
   ggplot(., aes(x = harmonized_site_type)) +
   geom_bar() +
@@ -494,16 +504,23 @@ Additionally, NWIS sites are not associated with HUC8's when queried and this
 process assigns a HUC8 as a value add to downstream users. These HUC assignments
 are stored in the `assigned_HUC` column in the siteSR site file. After this
 process, only `r d_site_info %>% filter(flag_HUC8 >= 3) %>% nrow(.)`
-sites remained without a HUC8 assignment using the WBD intersection. Most of
-these sites had no HUC8 reported in the WQP/NWIS data and were outside of the
+sites remained without a HUC8 assignment using the WBD intersection. Many of
+these sites are in coastal or offshore waters. Most had no HUC8 reported in the WQP/NWIS data and were outside of the
 extent of the WBD (n =
 `r d_site_info %>% filter(flag_HUC8 == 4) %>% nrow(.)`) or were
 assigned a HUC8 in the WQP data (most were estuaries, but any site type is
 possible), but were unable to be
 assigned in this process (n =
-`r d_site_info %>% filter(flag_HUC8 == 3) %>% nrow(.)`). All sites
-remain in siteSR, but those without an assigned HUC8 using this process
-(`flag_HUC8` of 3 or 4) will have no NHD feature attribution information.
+`r d_site_info %>% filter(flag_HUC8 == 3) %>% nrow(.)`). The remaining sites (n =
+`r d_site_info %>% filter(flag_HUC8 == 5) %>% nrow(.)`) are more than 100 km from
+every HUC8 polygon and are considered outside of a feasible area, often because
+the coordinates appear to be wrong as reported (for example, a missing minus
+sign on the longitude). All sites remain in the siteSR site information file, but
+those without an assigned HUC8 using this process (`flag_HUC8` of 3, 4, or 5)
+will have no NHD feature attribution information, and sites outside of a feasible
+area (`flag_HUC8` of 5) are not assessed for remote sensing visibility or sent to
+GEE, so `flag_RS_visible` is always 0 and there are no remote sensing data for
+them.
 
 In siteSR, we provide a `flag_HUC8` column in the siteSR site file with the
 following code definitions:
@@ -521,20 +538,17 @@ following code definitions:
 >
 > 4: HUC8 unable to be assigned for site location using the WBD and was not
 > provided by WQP/NWIS site information
+>
+> 5: HUC8 unable to be assigned using the WBD and the site is more than 100 km
+> from every HUC8 (outside of a feasible area); not assessed for remote sensing
+> visibility and not sent to GEE, whether or not a HUC8 was reported in the WQP
 
 The WQP returns an empty string, rather than a missing value, for sites that do
-not report a HUC8. In the siteSR site information file
-(`siteSR_site_information_v2026-10-29.csv`), these are set to `NA` in
-`HUCEightDigitCode` and `flag_HUC8` was recalculated accordingly (so that a
-`flag_HUC8` of 3 applies to any site type, not only estuaries) by a patch
-applied to that file after the pipeline was run (`d_site_info_patch.Rmd` in the
-siteSR repository). The locations file made by the site compilation
-(`siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv`) is not patched
-and still contains the empty strings and the previous `flag_HUC8` logic. This
-patch does not change the order of the sites or the `siteSR_id` values, so the
-site grouping and the Earth Engine acquisition, which use `siteSR_id`, are
-unchanged. The numbers reported in this section are calculated from the patched
-siteSR site information file.
+not report a HUC8. These are set to `NA` in `HUCEightDigitCode` before the HUC8
+assignment, so that a site with no reported HUC8 is flagged 1 or 4, rather than
+2 (mismatch), and a `flag_HUC8` of 3 applies to any site type with a reported
+HUC8 that could not be assigned using the WBD, not only estuaries, unless the
+site is outside of a feasible area (5).
 
 **NHD Waterbody Feature Assignment**
 
@@ -565,6 +579,11 @@ follows:
 >
 > 4: point does not have HUC8 assignment or harmonized_site_type is not
 > Lake/Reservoir, Pond, Estuary, or Other. No NHD waterbody feature is assigned.
+>
+> 5: the NHD waterbody assignment failed for the HUC4 the site is in (for
+> example, the NHD file could not be read), so no NHD waterbody feature is
+> assigned. These HUC4s are noted in
+> `a_compile_sites/mid/huc4_wbd_no_process.txt` in the siteSR repository.
 
 For all points with a flag value of 0, 1, and 2, we provide the NHD identifier
 (`wb_nhd_id` in the siteSR site file) for the polygon the monitoring location is
@@ -619,6 +638,11 @@ NHD waterbody features) (NHD feature types 460, 336, and 558). We flag
 > 5: point does not have HUC8 assignment (no flowline assigned), or point is an
 > Estuary or Other site (defined by harmonized_site_type) and is \> 500 meters
 > away from nearest NHD flowline feature (flowline information retained)
+>
+> 6: the NHD flowline assignment failed for the HUC4 the site is in (for
+> example, the NHD file could not be read), so no NHD flowline is assigned.
+> These HUC4s are noted in `a_compile_sites/mid/huc4_fl_no_process.txt` in the
+> siteSR repository.
 
 For all points with a flag value of 0, 1, 2, or 4, and for Estuary and Other
 sites with a flag value of 5 that have a HUC8 assignment, we provide the NHD
@@ -659,13 +683,18 @@ Best Resolution permanent identifier (NHDBestRes) or a NHDPlusV2 COMID
 identifiers are NHD Best Resolution permanent identifiers. Site data are not 
 interoperable between the early version and the latest release.
 
-### Assessing for remote sensing visibility
+### Assessing for remote sensing visibility {#rs-vis}
 
-For siteSR, we will acquire Landsat stacks for all sites deemed "visible" by
+For siteSR, we acquire Landsat stacks for all sites deemed "visible" by
 remote sensing irrelevant of site type. Note that this is different from lakeSR,
 where we only acquire data for lakes, reservoirs and ponds according to the NHD.
 This was a functional choice, as estuary extents are limited in the NHD (and
 when present the technique to determine the POI may not be appropriate).
+
+Sites that are more than 100 km from every WBD HUC8 polygon (`flag_HUC8` of 5,
+see Section \@ref(fl-wb-assignment)) are outside of a feasible area and are
+removed before this step. They are not assessed for visibility and are not sent
+to GEE.
 
 We use the European Commission's JRC Global Surface Water Mapping Layers v1.4
 [@pekel2016] to determine whether or not sites are visible by remote sensing (RS
@@ -683,7 +712,7 @@ visible by remote sensing
 (`r round(100 * mean(d_site_info$flag_RS_visible == 0), 1)`%
 loss of sites).
 
-```{r siteSR-filtered, fig.cap="siteSR data location types present in the dataset after filtering for those that are deemed visible by remote sensing. Count of sites provided above bar, arranged by `harmonized_site_type`.", fig.alt="The figure is a histogram of siteSR sites after being filtered for remote sensing visibility. The highest category after filtering is Lake/Reservoir (165,745 sites), Stream (118,156), and Estuary (100,323)."}
+```{r siteSR-filtered, fig.cap="siteSR data location types present in the dataset after filtering for those that are deemed visible by remote sensing. Count of sites provided above bar, arranged by `harmonized_site_type`.", fig.alt=paste0("The figure is a histogram of siteSR sites after being filtered for remote sensing visibility. The highest categories after filtering are ", top_types(d_site_info$harmonized_site_type[d_site_info$flag_RS_visible == 1], 3), ".")}
 d_site_info %>% 
   filter(flag_RS_visible == 1) %>% 
   ggplot(., aes(x = harmonized_site_type)) +
@@ -745,7 +774,7 @@ The flags in the siteSR site file describe the individual site location and may
 differ from those at the extraction site for a small number of groups.
 
 Grouping the sites does not change the number of siteSR sites. The siteSR site
-information file (`siteSR_site_information_v[GEE run date].csv`) provides, for
+information file (`siteSR_site_information_v[qa_version].csv`) provides, for
 every siteSR site that was deemed visible by remote sensing, the siteSR
 identifier of the extraction site (`extraction_siteSR_id`), the number of sites
 in the group (`n_sites_in_cluster`), the basis for the grouping
@@ -855,7 +884,7 @@ waterbody polygon. The largest group based on a waterbody is shown in Figure
 map_crosswalk_example(cwx$largest)
 ```
 
-```{r largest-waterbody-group, fig.cap = map_cap(cwx$largest_waterbody, "The largest group based on a waterbody (dark outline):"), fig.alt = "A map of a reservoir shoreline with one orange diamond, labeled with the number of sites it represents, inside a dashed 200 meter circle, and a few gray dots for other sites.", fig.height = crosswalk_fig_height(cwx$largest_waterbody, 6), fig.width = 6}
+```{r largest-waterbody-group, fig.cap = map_cap(cwx$largest_waterbody, "The largest group based on a waterbody (dark outline):"), fig.alt = "A map of a reservoir shoreline with several orange diamonds, each labeled with the number of sites it represents and inside a dashed 200 meter circle. The circles overlap. White dots connected to two of the diamonds by gray lines are sites grouped with them.", fig.height = crosswalk_fig_height(cwx$largest_waterbody, 6), fig.width = 6}
 map_crosswalk_example(cwx$largest_waterbody)
 ```
 
@@ -874,13 +903,17 @@ stream site that falls within a waterbody polygon, as in Figure
 \@ref(fig:largest-group), is still grouped with the sites on its flowline. Sites
 near the flowline that are attributed to a different flowline are not grouped
 with it, which matters most where there are many sites close together (Figure
-\@ref(fig:flowline-example)).
+\@ref(fig:flowline-example)). The NHD draws wide rivers as area polygons
+(`NHDArea`), which are not used here: a site on a wide river is attributed to
+the flowline along the river's center, and does not receive a waterbody or area
+attribution. The maps in this section show only waterbodies and flowlines, so a
+flowline can appear to run through open space where the river is wide.
 
-```{r flowline-sparse-example, fig.cap = map_cap(cwx$flowline_sparse, "A single flowline (dark blue):"), fig.alt = "A map of a river segment, highlighted in dark blue, with two orange diamonds labeled with the number of sites they represent and two purple triangles, each inside a dashed 200 meter circle. A few gray dots are sites that are not on this flowline.", fig.height = crosswalk_fig_height(cwx$flowline_sparse, 6.5), fig.width = 6.5}
+```{r flowline-sparse-example, fig.cap = map_cap(cwx$flowline_sparse, "A single flowline (dark blue):"), fig.alt = "A map of a river segment, highlighted in dark blue, with three orange diamonds, each labeled with the number of sites it represents and inside a dashed 200 meter circle. One diamond is at the far end of the segment, away from the other two, which are close together with overlapping circles.", fig.height = crosswalk_fig_height(cwx$flowline_sparse, 6.5), fig.width = 6.5}
 map_crosswalk_example(cwx$flowline_sparse)
 ```
 
-```{r flowline-example, fig.cap = map_cap(cwx$flowline, "A single flowline (dark blue) in a corridor with many sites. Other sites are colored by the flowline they are attributed to, for the four most common flowlines:"), fig.alt = "A map of a short river segment, highlighted in dark blue, with several orange diamonds each inside a dashed 200 meter circle and labeled with the number of sites it represents. Many other dots are colored by the other flowlines they are attributed to; the dots and flowlines in the same color are the same flowline.", fig.height = crosswalk_fig_height(cwx$flowline, 6.5), fig.width = 6.5}
+```{r flowline-example, fig.cap = map_cap(cwx$flowline, "A single flowline (dark blue) in a corridor with many sites. Other sites are colored by the flowline they are attributed to, for the most common flowlines:"), fig.alt = "A map of a short river segment, highlighted in dark blue, with several orange diamonds each inside a dashed 200 meter circle and labeled with the number of sites it represents. Many other dots are colored by the other flowlines they are attributed to; the dots and flowlines in the same color are the same flowline.", fig.height = crosswalk_fig_height(cwx$flowline, 6.5), fig.width = 6.5}
 map_crosswalk_example(cwx$flowline, color_context = TRUE)
 ```
 
@@ -892,7 +925,7 @@ are not grouped with any other site. Many have close neighbors, but are
 attributed to different NHD features or are more than \~79 m away (Figure
 \@ref(fig:singleton-example)).
 
-```{r singleton-example, fig.cap = "Ungrouped sites (purple triangles) near other sites. The buffers overlap, but the sites are attributed to different NHD features or are too far apart to be grouped.", fig.alt = "A map of a stream flowing into a wide waterbody with many purple triangles, each in a dashed 200 meter circle that overlaps its neighbors. A few orange diamonds with small numbers mark groups of two to four sites.", fig.height = crosswalk_fig_height(cwx$singletons, 6), fig.width = 6}
+```{r singleton-example, fig.cap = "Ungrouped sites (purple triangles) near other sites. The buffers overlap, but the sites are attributed to different NHD features or are too far apart to be grouped.", fig.alt = "A map of an area with many small flowlines and many purple triangles and orange diamonds, each in a dashed 200 meter circle that overlaps its neighbors. The diamonds are labeled with the number of sites they represent.", fig.height = crosswalk_fig_height(cwx$singletons, 6), fig.width = 6}
 map_crosswalk_example(cwx$singletons)
 ```
 
@@ -901,7 +934,8 @@ map_crosswalk_example(cwx$singletons)
 the sites that are not sent to GEE are at the exact location of their extraction
 site, and none is farther than
 `r max(cwx_sum$distances$dist_to_extraction_site_m)` m (Figure
-\@ref(fig:grouping-summary)). Reductions by site type are in Table
+\@ref(fig:grouping-summary)). Reductions by grouping basis are in Table
+\@ref(tab:grouping-by-basis) and by site type in Table
 \@ref(tab:grouping-by-type).
 
 ```{r grouping-summary, fig.cap = "Summary of the siteSR site grouping. (a) Number of extraction sites by the number of sites they represent (20+ combined). (b) Distance between each grouped site and its extraction site; sites at the same location as the extraction site are at 0 m.", fig.alt = "Two-panel figure. The left panel is a bar chart on a log scale showing that most extraction sites represent one site, with fewer representing two, three and more sites. The right panel is a histogram of the distance of grouped sites to their extraction site, showing a large bar at zero meters and a tail that ends at about 79 meters.", fig.height = 3.5, fig.width = 7}
@@ -927,16 +961,95 @@ dist_plot <- cwx_sum$distances %>%
 cowplot::plot_grid(size_plot, dist_plot, labels = c("a", "b"))
 ```
 
-```{r grouping-by-type}
-cwx_sum$by_type %>% 
+```{r grouping-by-basis}
+basis_labels <- c(waterbody = "NHD waterbody (Lake/Reservoir, Pond)",
+                  flowline = "NHD flowline (Stream, Ditch/Canal)",
+                  location_and_type = "Location and site type (Estuary, Other)",
+                  unclustered = "No NHD attribution (never grouped)")
+
+cwx_sum$by_basis %>% 
+  mutate(Basis = basis_labels[cluster_basis]) %>% 
   arrange(desc(sites)) %>% 
-  transmute(`Site type` = coalesce(harmonized_site_type, "Unassigned"),
-            `RS-visible sites` = format(sites, big.mark = ","),
-            `Sites sent to GEE` = format(extraction_sites, big.mark = ","),
+  transmute(`Grouping basis` = Basis,
+            `RS-visible sites` = sites,
+            `Sites sent to GEE` = extraction_sites,
             `Reduction (%)` = reduction_pct) %>% 
-  knitr::kable(caption = "Number of RS-visible sites and the number of sites sent to GEE after grouping, by harmonized site type.", 
+  bind_rows(tibble(`Grouping basis` = "All sites",
+                   `RS-visible sites` = cwx_sum$n_sites,
+                   `Sites sent to GEE` = cwx_sum$n_extraction,
+                   `Reduction (%)` = round(100 * (1 - cwx_sum$n_extraction / cwx_sum$n_sites), 1))) %>% 
+  mutate(across(c(`RS-visible sites`, `Sites sent to GEE`), ~ format(.x, big.mark = ","))) %>% 
+  knitr::kable(caption = "Number of RS-visible sites and the number of sites sent to GEE after grouping, by the basis used to group sites. Each group is built on one basis, so the sites sent to GEE add up to the total.", 
                align = "lrrr")
 ```
+
+The two tables count the same sites sent to GEE, split two ways, so their totals
+match but their rows do not. Sites are grouped by the NHD feature they are
+attributed to, not by site type: Lake/Reservoir and Pond sites on the same
+waterbody, and Stream and Ditch/Canal sites on the same flowline, can share an
+extraction site. The site type comes from the WQP and can be inconsistent for
+the same place, so Table \@ref(tab:grouping-by-type) combines those types.
+Counting each type separately would count a shared extraction site more than
+once.
+
+```{r grouping-by-type, eval = !is.null(cwx_sum$by_type_group)}
+cwx_sum$by_type_group %>% 
+  arrange(desc(sites)) %>% 
+  transmute(`Site type` = type_group,
+            `RS-visible sites` = sites,
+            `Sites sent to GEE` = extraction_sites,
+            `Reduction (%)` = reduction_pct) %>% 
+  bind_rows(tibble(`Site type` = "All sites",
+                   `RS-visible sites` = cwx_sum$n_sites,
+                   `Sites sent to GEE` = cwx_sum$n_extraction,
+                   `Reduction (%)` = round(100 * (1 - cwx_sum$n_extraction / cwx_sum$n_sites), 1))) %>% 
+  mutate(across(c(`RS-visible sites`, `Sites sent to GEE`), ~ format(.x, big.mark = ","))) %>% 
+  knitr::kable(caption = "Number of RS-visible sites and the number of sites sent to GEE after grouping, by harmonized site type. Lake/Reservoir and Pond sites, and Stream and Ditch/Canal sites, are combined because they can share an extraction site.", 
+               align = "lrrr")
+```
+
+### RS-visible sites without remote sensing data {#sites-no-data}
+
+Not every site that is deemed visible by remote sensing has data in the siteSR
+files. The siteSR site information file includes a `flag_no_data` column (added
+in v2026-12-22) with the following code definitions:
+
+> 0: the site has data in at least one of the siteSR files
+>
+> 1: no data were returned from GEE for the site
+>
+> 2: data were returned from GEE, but no records passed the post-hoc filters
+> (Section \@ref(post-hoc-filters))
+>
+> NA: the site is not RS-visible, so no data were acquired
+
+```{r no-data-setup}
+visible_sites <- d_site_info %>% filter(flag_RS_visible == 1)
+no_data_sites <- visible_sites %>% filter(flag_no_data == 1)
+n_filtered <- sum(visible_sites$flag_no_data == 2)
+```
+
+Of the `r format(nrow(visible_sites), big.mark = ",")` RS-visible sites,
+`r format(nrow(no_data_sites), big.mark = ",")`
+(`r round(100 * nrow(no_data_sites) / nrow(visible_sites), 1)`%) have a
+`flag_no_data` of 1 and `r format(n_filtered, big.mark = ",")`
+(`r round(100 * n_filtered / nrow(visible_sites), 1)`%) have a
+`flag_no_data` of 2. Data are acquired at the extraction site (Section
+\@ref(site-grouping)), so all sites in a group have the same flag.
+
+Sites with a `flag_no_data` of 1 are mostly in ocean and coastal waters:
+`r format(sum(no_data_sites$harmonized_site_type == "Estuary"), big.mark = ",")`
+are Estuary sites and
+`r format(sum(no_data_sites$harmonized_site_type == "Stream"), big.mark = ",")`
+are Stream sites. The JRC surface water dataset used to assess visibility
+includes these waters, but the MERIT DEM used to mask terrain shadow in GEE
+(Section \@ref(LS-SRST-pull)) has no values over the ocean.
+Pixels without an elevation value are masked, so no pixels remain to be
+summarized at these sites. A `flag_no_data` of 1 therefore does not mean that
+there are no Landsat images of the site, or that there is no water at the site.
+
+Where the MERIT DEM covers only part of a site's buffer, only the pixels with an
+elevation value are summarized. These sites are not flagged.
 
 ### siteSR updates in AquaMatch
 
@@ -947,7 +1060,9 @@ is deemed visible by remote sensing (Section
 is associated with a specific *in situ* observation present in our harmonization
 pipeline. Sites that are not deemed visible by remote sensing are included in
 the siteSR site information file (flagged with `flag_RS_visible`), but no
-Landsat data are acquired for them. In the previous iteration, we only provided
+Landsat data are acquired for them. Some sites that are deemed visible also have
+no data, mostly in ocean and coastal waters (see Section
+\@ref(sites-no-data)). In the previous iteration, we only provided
 a matchup dataset, containing Landsat data only where they could be paired with
 *in situ* observations. Assigning NHD flowlines and waterbodies to all siteSR sites is also a
 feature introduced in AquaMatch.

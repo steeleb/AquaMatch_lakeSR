@@ -71,8 +71,8 @@ remote sensing data as much as possible.
 -   total count of pixels (`pCount_dswe1` or `pCount_dswe1a`) contributing to
     summary values must be ≥ 8. This is a slight change from AquaSat v1 which
     required 10 pixels. Due to the more rigorous masking procedures (than
-    AquaSat v1) we believe allows for a slightly more conservative QA filter via
-    the reduction of required pixels for inclusion in the lakeSR and siteSR
+    AquaSat v1) we believe allows for a slightly lower pixel count
+    requirement (fewer required pixels) for inclusion in the lakeSR and siteSR
     datasets.
 
 -   either NIR surface reflectance or SWIR1 and SWIR2 surface reflectance must
@@ -138,15 +138,50 @@ the values that are published and no record in the final files breaks the
 threshold because of rounding. The rounding reflects radiometric resolution
 only and does not account for the accuracy of the Surface Reflectance product.
 
+```{r qa-counts, include = FALSE}
+# record counts behind the siteSR QA charts, written by the siteSR workflow
+# (`qa_and_document_LS()` and `sort_qa_Landsat_data()`) and copied into
+# images/siteSR/ with the charts. If they are missing, the captions are shown
+# without counts.
+site_img_dir <- "images/siteSR/"
+fmt_n <- function(x) format(x, big.mark = ",")
+
+qa_counts <- function(mission_id, dswe = "DSWE1") {
+  fp <- file.path(site_img_dir, paste0(mission_id, "_", dswe, "_drop_summary.csv"))
+  if (!file.exists(fp)) return("")
+  d <- readr::read_csv(fp, show_col_types = FALSE)
+  paste0(" Prior to post-hoc QA, there were ",
+         fmt_n(d$value[d$name == "all_data"]),
+         " records, after post-hoc QA there were ",
+         fmt_n(d$value[d$name == "ir_glint_thresh"]), " records.")
+}
+
+published_example <- function(mission_id = "LT04", dswe = "DSWE1",
+                              mission = "Landsat 4") {
+  fp_qa <- file.path(site_img_dir, paste0(mission_id, "_", dswe, "_drop_summary.csv"))
+  fp_pub <- file.path(site_img_dir, paste0(mission_id, "_", dswe, "_published_rows.csv"))
+  if (!file.exists(fp_qa) || !file.exists(fp_pub)) return("")
+  qa <- readr::read_csv(fp_qa, show_col_types = FALSE)
+  pub <- readr::read_csv(fp_pub, show_col_types = FALSE)
+  paste0(" For ", mission, " ", dswe, ", the chart ends at ",
+         fmt_n(qa$value[qa$name == "ir_glint_thresh"]),
+         " records and the published file has ",
+         fmt_n(pub$published_rows), " rows.")
+}
+```
+
+The siteSR charts below count extraction sites only (see Section
+\@ref(site-grouping)). The published siteSR files repeat the rows of each
+extraction site for every site in its group, so they have more rows than the
+charts show.`r published_example()`
+
 ### Landsat 4 QA Summary
 
 ![Summary of rows retained during lakeSR Landsat 4's quality filtering for DSWE1
 (confident water) remote sensing summaries.](images/lakeSR/LT04_DSWE1_drop_summary.png){#fig:lake-ls4-dswe1-drop}
 
 ![Summary of rows retained during siteSR Landsat 4's quality filtering for DSWE1
-(confident water) remote sensing summaries. Prior to post-hoc QA, there were
-496,827 records, after post-hoc QA there were 356,824
-records.](images/siteSR/LT04_DSWE1_drop_summary.png)
+(confident water) remote sensing summaries.`r qa_counts("LT04")`](images/siteSR/LT04_DSWE1_drop_summary.png)
 
 ### Landsat 5 QA Summary
 
@@ -154,9 +189,7 @@ records.](images/siteSR/LT04_DSWE1_drop_summary.png)
 (confident water) remote sensing summaries.](images/lakeSR/LT05_DSWE1_drop_summary.png)
 
 ![Summary of rows retained during siteSR Landsat 5's quality filtering for DSWE1
-(confident water) remote sensing summaries. Prior to post-hoc QA, there were
-89,645,418 records, after post-hoc QA there were 74,295,228
-records.](images/siteSR/LT05_DSWE1_drop_summary.png)
+(confident water) remote sensing summaries.`r qa_counts("LT05")`](images/siteSR/LT05_DSWE1_drop_summary.png)
 
 ### Landsat 7 QA Summary
 
@@ -164,9 +197,7 @@ records.](images/siteSR/LT05_DSWE1_drop_summary.png)
 (confident water) remote sensing summaries.](images/lakeSR/LE07_DSWE1_drop_summary.png)
 
 ![Summary of rows retained during siteSR Landsat 7's quality filtering for DSWE1
-(confident water) remote sensing summaries. Prior to post-hoc QA, there were
-73,452,572 records, after post-hoc QA there were 61,650,399
-records.](images/siteSR/LE07_DSWE1_drop_summary.png)
+(confident water) remote sensing summaries.`r qa_counts("LE07")`](images/siteSR/LE07_DSWE1_drop_summary.png)
 
 ### Landsat 8 QA Summary
 
@@ -174,9 +205,7 @@ records.](images/siteSR/LE07_DSWE1_drop_summary.png)
 (confident water) remote sensing summaries.](images/lakeSR/LC08_DSWE1_drop_summary.png){#fig:lake-ls8-dswe1-drop}
 
 ![Summary of rows retained during siteSR quality filtering for Landsat 8 DSWE1
-(confident water) remote sensing summaries. Prior to post-hoc QA, there were
-83,945,134 records, after post-hoc QA there were 24,416,786
-records.](images/siteSR/LC08_DSWE1_drop_summary.png){#fig:site-ls8-dswe1-drop}
+(confident water) remote sensing summaries.`r qa_counts("LC08")`](images/siteSR/LC08_DSWE1_drop_summary.png){#fig:site-ls8-dswe1-drop}
 
 ### Landsat 9 QA Summary
 
@@ -184,6 +213,4 @@ records.](images/siteSR/LC08_DSWE1_drop_summary.png){#fig:site-ls8-dswe1-drop}
 (confident water) remote sensing summaries.](images/lakeSR/LC09_DSWE1_drop_summary.png){#fig:lake-ls9-dswe1-drop}
 
 ![Summary of rows retained during siteSR quality filtering for Landsat 9 DSWE1
-(confident water) remote sensing summaries. Prior to post-hoc QA, there were
-9,347,528 records, after post-hoc QA there were 6,753,349
-records.](images/siteSR/LC09_DSWE1_drop_summary.png)
+(confident water) remote sensing summaries.`r qa_counts("LC09")`](images/siteSR/LC09_DSWE1_drop_summary.png)

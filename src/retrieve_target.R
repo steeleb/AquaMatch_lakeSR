@@ -26,12 +26,16 @@
 #' when `file_type` is ".csv" (e.g. to keep identifiers as characters). Ignored
 #' for other file types.
 #' 
+#' @param na Character vector of strings to read as `NA`, passed to `read_csv()`
+#' when `file_type` is ".csv". Ignored for other file types.
+#' 
 #' @returns 
 #' The dataset after being downloaded and read into the pipeline from Google Drive.
 #' 
 retrieve_target <- function(target, id_df, local_folder, 
                             google_email, file_type = ".rds", 
-                            version_date = NULL, col_types = NULL){
+                            version_date = NULL, col_types = NULL,
+                            na = c("", "NA")){
   
   # Authorize using the google email provided
   drive_auth(google_email)
@@ -71,7 +75,7 @@ retrieve_target <- function(target, id_df, local_folder,
     
   } else if (file_type == ".csv") {
     
-    return(read_csv(local_path, col_types = col_types))
+    return(read_csv(local_path, col_types = col_types, na = na))
     
   } else {
     

@@ -111,6 +111,13 @@ format_qa_chunk <- function(dt, fp) {
 
   # convert to DT by reference
   setDT(dt)
+  # TODO (port from siteSR, decided 2026-12-18): siteSR now retains ALL pCount_*
+  # diagnostic columns, including pCount_ir_glint (0 for DSWE1/DSWE3 by
+  # construction, nearly always 0 for DSWE1a), because the tallies were fixed
+  # (issues #57, #58) and the bookdown says the lakeSR and siteSR files both
+  # have them. Remove this drop so the lakeSR outputs match siteSR's; it needs
+  # the -d- QA step re-run and a new upload, but not a new Earth Engine pull.
+  # See `format_qa_chunk()` in AquaMatch_siteSR d_qa_stack/src/qa_and_document_LS.R
   # drop some of the pCount columns that didn't count correctly in GEE
   # see issues #57, #58
   cols_to_drop <- c(
