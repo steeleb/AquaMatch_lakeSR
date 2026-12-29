@@ -86,7 +86,7 @@ the NHD file. If the [feature type
 of the waterbody is assigned to an intermittent category (39001, 39005, 39006,
 43614) the threshold for inclusion was increased to 0.04 km^2^ (4 hectares) to
 reduce processing time when extracting data from GEE assuming that intermittent
-waterbodies smaller than 4 hectares would not normally be "visible" in remote
+waterbodies smaller than 4 hectares would not always be "visible" in remote
 sensing images (see Section \@ref(rs-vis)). This filtering resulted in
 `r format(nrow(a_poi_with_flags), big.mark = ",")` waterbodies included in our
 dataset, including `r format(nrow(nonCONUS), big.mark = ",")` non-CONUS
