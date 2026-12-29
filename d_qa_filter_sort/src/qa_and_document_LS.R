@@ -219,13 +219,9 @@ qa_and_document_LS <- function(mission_info,
       drops_plot <- ggplot(drops) +
         geom_bar(aes(x = name, y = value, fill = name),
                  stat = "identity")  +
-        geom_text_repel(aes(x = name, y = 0.1, label = lab),
-                        bg.color = "white", bg.r = 0.15, size = 2.5,
-                        point.size = NA,
-                        xlim = c(-Inf, Inf),
-                        ylim =  c(-Inf, Inf),
-                        nudge_y = max(drops$value) * 0.01,
-                        hjust = "left") +
+        geom_label(aes(x = name, y = max(value) * 0.01, label = lab),
+                   size = 3.5, fontface = "bold", color = "grey20",
+                   fill = "white", hjust = "left") +
         labs(title = paste0("Summary of lakeSR ", paste(mission_info$mission_names, toupper(dswe), sep = " "), " data QA records"), 
              x = NULL, y = NULL) +
         scale_fill_manual(values = viridis(n = nrow(drops),

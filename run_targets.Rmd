@@ -57,7 +57,6 @@ packages <- c("arrow",
               "curl",
               "data.table",
               "deming",
-              "ggrepel",
               "ggthemes",
               "googledrive",
               "kableExtra",
@@ -250,8 +249,3 @@ source("src/check_version_reuse.R")
 if (check_download_only() && check_version_reuse()) tar_make()
 ```
 
-### Create a network diagram of the workflow.
-
-```{r see_targets_net}
-tar_visnetwork()
-```

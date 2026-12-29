@@ -113,9 +113,9 @@ thermal data were outside of specific minimum and maximum thresholds:
     the maximum value included in @willard2021, a dataset composed of *in situ*
     measurements and remote sensing estimates.
 
-When thermal data are outside of these ranges (and the flag column is 2) we
-suggest removing the thermal data from your analysis. While the thermal data and
-optical data are processed separately, when either `flag_temp_min` or
+When thermal data are outside of these ranges (and the flag column is 2) the
+surface temperature values are set to NA and only the flag is retained. While
+the thermal data and optical data are processed separately, when either `flag_temp_min` or
 `flag_temp_max` is 2, users should consider whether the optical data is
 appropriate to use in your analysis or whether there may be contamination of
 some kind that could impact the validity optical data. For instance, if your

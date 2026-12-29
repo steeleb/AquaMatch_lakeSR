@@ -35,6 +35,10 @@ e_calculate_handoffs <- list(
   # date range are loaded) and returning the 1-99 quantiles to keep things
   # efficient with targets. This is the adapted
   # Roy et al 2016 method used in Gardner et al (Color of Rivers)
+  #
+  # The LS5/7 and LS7/8 date ranges are the dates that both missions have data in
+  # AquaMatch (bookdown section "valid-dates"): LS7 is 1999-05-28 to 2019-12-31,
+  # LS5 ends 2011-11-18, and LS8 begins 2013-02-11.
   
   tar_target(
     name = e_LS4_forLS45corr_quantiles,
@@ -92,8 +96,8 @@ e_calculate_handoffs <- list(
                           mission_id = "LT05",
                           location_info = a_poi_with_flags,
                           dswe = c_dswe_types,
-                          start_date = ymd("1999-04-15"), 
-                          end_date = ymd("2013-06-05"),
+                          start_date = ymd("1999-05-28"), 
+                          end_date = ymd("2011-11-18"),
                           for_corr = "LS7",
                           record_length_prop = 0.75,
                           bands = c("med_Red", "med_Green", "med_Blue", 
@@ -115,8 +119,8 @@ e_calculate_handoffs <- list(
                           mission_id = "LE07",
                           location_info = a_poi_with_flags,
                           dswe = c_dswe_types,
-                          start_date = ymd("1999-04-15"), 
-                          end_date = ymd("2013-06-05"),
+                          start_date = ymd("1999-05-28"), 
+                          end_date = ymd("2011-11-18"),
                           for_corr = "LS5",
                           record_length_prop = 0.75,
                           bands = c("med_Red", "med_Green", "med_Blue", 
@@ -139,7 +143,7 @@ e_calculate_handoffs <- list(
                           location_info = a_poi_with_flags,
                           dswe = c_dswe_types,
                           start_date = ymd("2013-02-11"), 
-                          end_date = ymd("2022-04-16"),
+                          end_date = ymd("2019-12-31"),
                           for_corr = "LS8",
                           record_length_prop = 0.75,
                           bands = c("med_Red", "med_Green", "med_Blue", 
@@ -162,7 +166,7 @@ e_calculate_handoffs <- list(
                           location_info = a_poi_with_flags,
                           dswe = c_dswe_types,
                           start_date = ymd("2013-02-11"), 
-                          end_date = ymd("2022-04-16"),
+                          end_date = ymd("2019-12-31"),
                           for_corr = "LS7",
                           record_length_prop = 0.75,
                           bands = c("med_Red", "med_Green", "med_Blue", 

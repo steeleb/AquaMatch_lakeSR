@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-14" />
+<meta name="date" content="2026-12-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -197,11 +197,12 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="3.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#siteSR-locs"><i class="fa fa-check"></i><b>3.2</b> siteSR Acquisition Locations</a>
 <ul>
-<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
+<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#harmonizing-sitesr-site-types"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
 <li class="chapter" data-level="3.2.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#fl-wb-assignment"><i class="fa fa-check"></i><b>3.2.2</b> Assignment of NHD flowline and waterbodies</a></li>
-<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#assessing-for-remote-sensing-visibility"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
+<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
 <li class="chapter" data-level="3.2.4" data-path="locs-data-acq.html"><a href="locs-data-acq.html#site-grouping"><i class="fa fa-check"></i><b>3.2.4</b> Grouping sites to reduce redundant extraction</a></li>
-<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.5</b> siteSR updates in AquaMatch</a></li>
+<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sites-no-data"><i class="fa fa-check"></i><b>3.2.5</b> RS-visible sites without remote sensing data</a></li>
+<li class="chapter" data-level="3.2.6" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.6</b> siteSR updates in AquaMatch</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
@@ -264,7 +265,11 @@ div.csl-indent {
 <li class="chapter" data-level="8.1" data-path="define-handoff.html"><a href="define-handoff.html#additional-filtering-applied"><i class="fa fa-check"></i><b>8.1</b> Additional filtering applied</a></li>
 <li class="chapter" data-level="8.2" data-path="define-handoff.html"><a href="define-handoff.html#roy-method"><i class="fa fa-check"></i><b>8.2</b> Roy method</a></li>
 <li class="chapter" data-level="8.3" data-path="define-handoff.html"><a href="define-handoff.html#gardner-method"><i class="fa fa-check"></i><b>8.3</b> Gardner method</a></li>
-<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a></li>
+<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="define-handoff.html"><a href="define-handoff.html#ls9-ls8"><i class="fa fa-check"></i><b>8.4.1</b> Landsat 9 relative to Landsat 8</a></li>
+<li class="chapter" data-level="8.4.2" data-path="define-handoff.html"><a href="define-handoff.html#ls4-ls5"><i class="fa fa-check"></i><b>8.4.2</b> Landsat 4 relative to Landsat 5</a></li>
+</ul></li>
 <li class="chapter" data-level="8.5" data-path="define-handoff.html"><a href="define-handoff.html#implementing-gardner-handoffs"><i class="fa fa-check"></i><b>8.5</b> Implementing Gardner Handoffs</a></li>
 <li class="chapter" data-level="8.6" data-path="define-handoff.html"><a href="define-handoff.html#examples-of-raw-rs-data-and-rs-with-handoffs-applied"><i class="fa fa-check"></i><b>8.6</b> Examples of Raw RS Data and RS with Handoffs Applied</a></li>
 </ul></li>
@@ -289,7 +294,7 @@ div.csl-indent {
 <div id="background" class="section level1 hasAnchor" number="2">
 <h1><span class="header-section-number">2</span> Background<a href="background.html#background" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>Currently, AquaMatch remote sensing products contain data from the historical
-Landsat Collection 2 record from 1984 until mid-October 2026, including the
+Landsat Collection 2 record from 1983 until mid-October 2026, including the
 following missions:</p>
 <ul>
 <li>Landsat 4 Thematic Mapper (TM)</li>
@@ -319,8 +324,8 @@ groups of targets that perform specific tasks, listed below with a brief summary
 about what task(s) each group completes. This particular workflow incorporates
 both R and Python programming languages to complete these tasks.</p>
 <p>Significant changes have been made since the original release (v2026-01-28) of
-this codebase. Please see the CHANGELOG.md for a detailed list of updates and
-changes.</p>
+this codebase. Please see the CHANGELOG.md for a list of the changes that affect
+the data.</p>
 <div id="lakesr-targets-groups" class="section level3 hasAnchor" number="2.1.1">
 <h3><span class="header-section-number">2.1.1</span> lakeSR {targets} groups<a href="background.html#lakesr-targets-groups" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>a_Calculate_Centers</strong>:</p>
@@ -377,7 +382,9 @@ publicly-available files for downstream use, storing a dataframe of Drive
 identifiers in a .csv in the <code>c_collate_Landsat_data/out/</code> folder. The raw GEE
 files are downloaded one at a time, their rows are added to the collated files
 (zstd-compressed .parquet files), and each raw file is deleted once read, so the
-raw files are never all on disk at once.</p>
+raw files are never all on disk at once. Before the files are downloaded, the
+GEE export is checked for missing files, and path-rows with missing files are
+re-run (see Section <a href="LS-SRST-pull.html#payload-handling">6.5</a>).</p>
 <p>This group is either run completely or pulled from existing files based on
 lakeSR general configuration file using the boolean <code>run_GEE</code> setting. If set to
 <code>FALSE</code> a version date must be provided in the <code>collated_version</code> setting, and
@@ -405,7 +412,9 @@ workflow.</p>
 handoff” methods that standardize the SR values relative to Landsat 7 and to
 Landsat 8. Handoffs are visualized and are saved as tables for use downstream in
 this group. Corrections are calculated for all neighboring missions, even if not
-explicitly used downstream (e.g. Landsat 4/5 and Landsat 8/9).</p>
+explicitly used downstream (e.g. Landsat 4/5 and Landsat 8/9). The handoff file
+only includes the corrections to Landsat 7 (from Landsat 5 and 8) and to Landsat
+8 (from Landsat 7).</p>
 <p>See Section <a href="define-handoff.html#define-handoff">8</a> for detailed methodology of this portion of
 the workflow.</p>
 <p><strong>y_siteSR_targets:</strong></p>
@@ -444,8 +453,8 @@ alternate data format, where the data have been grouped by the two-digit
 Hydrologic Unit Code (“HUC2”). See sections <a href="LS-C2-SRST.html#LS-C2-SRST">5</a>,
 <a href="LS-SRST-pull.html#LS-SRST-pull">6</a>, and <a href="post-hoc-qa.html#post-hoc-qa">7</a> for additional details.</p></li>
 <li><p>remote sensing scene-level metadata file(s) (e.g.
-<code>lakeSR_collated_metadata_LS89_export_2026-10-29.csv</code>,
-<code>lakeSR_collated_metadata_LS457_export_2026-10-29.csv</code>) which contain a subset
+<code>lakeSR_metadata_LS89_export_2026-10-29.csv</code>,
+<code>lakeSR_metadata_LS457_export_2026-10-29.csv</code>) which contain a subset
 of columns of the scene-level metadata for each Landsat image within the
 lakeSR remote sensing data file. This can be joined to the remote sensing data
 using the <code>sat_id</code> column. While we reduce the number of columns from the
@@ -533,6 +542,7 @@ file.</p>
     |-- c_collate_Landsat_data.R
     |-- c_collate_Landsat_data
         |-- src
+            |-- check_pathrow_completeness.R
             |-- collate_csvs_from_drive.R
     |-- d_qa_filter_sort.R
     |-- d_qa_filter_sort
@@ -556,7 +566,10 @@ file.</p>
     |-- src
         |-- check_download_only.R
         |-- check_lakeSR_config.R
+        |-- check_siteSR_match.R
         |-- check_version_reuse.R
+        |-- copy_images.R
+        |-- download_drive_file.R
         |-- export_single_file.R
         |-- export_single_target.R
         |-- map_crosswalk_example.R
@@ -617,17 +630,18 @@ group takes a number of hours to run, if the configuration of <code>run_pekel</c
 to TRUE. If the configuration is set to FALSE, run time will be dependent on
 your internet connection (to access the previously-created files) and the number
 of cores available to run the workflow.</p>
-<p>See section <a href="locs-data-acq.html#rs-vis">3.2.1</a> for details on this process.</p>
+<p>See section <a href="locs-data-acq.html#rs-vis">3.2.3</a> for details on this process.</p>
 <p><strong>c_siteSR_stack:</strong></p>
 <p>This group of {targets} acquires Landsat Collection 2 SR &amp; ST stacks for sites
 determined to be visible in the previous {targets} group. Data are collated in
 this step. If the configuration <code>run_GEE</code> is set to TRUE, run time depends
 mostly on the Earth Engine compute (EECU) quota of the Google Cloud project used
-for the pull, not on your computer: the v2026-10-29 GEE run (688 path-rows) took
-about four days to complete. If the configuration is set to FALSE, run time will
-be dependent on your internet connection (to access the previously-created
-files) and the number of cores available to run the workflow; the collated files
-are only downloaded if <code>run_QA</code> is TRUE.</p>
+for the pull, not on your computer: a full run (688 path-rows in v2026-12-22)
+takes about 2-4 days to complete, depending on the load on Earth Engine. If the
+configuration is set to FALSE, run time will be dependent on your internet
+connection (to access the previously-created files) and the number of cores
+available to run the workflow; the collated files are only downloaded if
+<code>run_QA</code> is TRUE.</p>
 <p>The raw GEE export files are downloaded one at a time, added to the collated
 files (zstd-compressed .parquet files), and deleted, so the raw files are
 never all on disk at once.</p>
@@ -661,7 +675,7 @@ information file for <code>qa_version</code>.</p>
 <h3><span class="header-section-number">2.2.2</span> siteSR Output Files<a href="background.html#sitesr-output-files" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>This workflow creates a number of files:</p>
 <ul>
-<li><p>locations file (<code>siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-10-26.csv</code>)
+<li><p>locations file (<code>siteSR_collated_WQP_NWIS_sites_with_NHD_info_2026-12-22.csv</code>)
 containing all sites from the WQP and NWIS at the time of running the
 pipeline, as well as any additional sites from the AquaMatch pipeline (for
 chlorophyll <em>a</em>, colored dissolved organic matter, dissolved organic carbon,
@@ -670,17 +684,15 @@ present in the WQP site pull. This file also contains columns attributing a
 HUC8, NHD features (waterbodies and/or flowlines), and flags meant to aid in
 data interpretation. See Section <a href="locs-data-acq.html#siteSR-locs">3.2</a> for more information about
 this file. This file is the output of the {targets} group
-<code>a_compile_sites</code> and does not include the HUC8 patch described below:
-empty-string <code>HUCEightDigitCode</code> values returned by the WQP have not been
-converted to <code>NA</code>, and a <code>flag_HUC8</code> of 3 only applies to estuaries (see
-Section <a href="locs-data-acq.html#fl-wb-assignment">3.2.2</a>).</p></li>
-<li><p>NHD manifest file (<code>siteSR_NHD_manifest_2026-10-26.csv</code>) listing each NHD Best
+<code>a_compile_sites</code> (see Section <a href="locs-data-acq.html#fl-wb-assignment">3.2.2</a> for the HUC8 and NHD
+flags).</p></li>
+<li><p>NHD manifest file (<code>siteSR_NHD_manifest_2026-12-22.csv</code>) listing each NHD Best
 Resolution HUC4 GeoPackage used to create the locations file, along with the
 last-modified date and ETag of each file at the time of download. See Section
 <a href="locs-data-acq.html#siteSR-locs">3.2</a> for more information about this file.</p></li>
 <li><p>remote sensing data file(s) for sites (e.g.
-<code>siteSR_Landsat8_DSWE1_2026-10-29.feather</code>,
-<code>siteSR_HUC2_18_Landsat7_DSWE1_v2026-10-29.csv</code>) which contain the siteSR
+<code>siteSR_Landsat8_DSWE1_2026-12-22.feather</code>,
+<code>siteSR_HUC2_18_Landsat7_DSWE1_v2026-12-22.csv</code>) which contain the siteSR
 identifier (<code>siteSR_id</code>, can be matched with the locations file), numerical
 summaries of remote sensing data for each site and satellite image, as well as
 columns containing summarized information about pixels that have been masked
@@ -695,14 +707,10 @@ the two-digit Hydrologic Unit Code (“HUC2”) of the site for Landsat 5, 7, an
 8 (sites without a HUC2 are in the <code>noHUC2</code> files). See sections
 <a href="LS-C2-SRST.html#LS-C2-SRST">5</a>, <a href="LS-SRST-pull.html#LS-SRST-pull">6</a>, and <a href="post-hoc-qa.html#post-hoc-qa">7</a> for additional
 details.</p></li>
-<li><p>site information file (<code>siteSR_site_information_v2026-10-29.csv</code>) which has a
-row for every site in the locations file. This file includes a patch to the
-HUC8 information (<code>d_site_info_patch.Rmd</code> in the siteSR repository; see
-Section <a href="locs-data-acq.html#fl-wb-assignment">3.2.2</a>), so it differs from the {targets} object
-<code>d_site_info</code> in the <code>HUCEightDigitCode</code> and <code>flag_HUC8</code> columns only. The
-patched site information file is the reference for the HUC8 numbers reported in
-this document. The file has a flag for remote sensing
-visibility (<code>flag_RS_visible</code>), the HUC2 assignment (<code>huc2</code>), and, for every
+<li><p>site information file (<code>siteSR_site_information_v2026-12-22.csv</code>) which has a
+row for every site in the locations file. The file has a flag for remote sensing
+visibility (<code>flag_RS_visible</code>), a flag for RS-visible sites that have no remote
+sensing data (<code>flag_no_data</code>), the HUC2 assignment (<code>huc2</code>), and, for every
 RS-visible site, the extraction site crosswalk: the siteSR identifier of the
 extraction site that represents it (<code>extraction_siteSR_id</code>), the number of
 sites in the group (<code>n_sites_in_cluster</code>), the basis for the group
@@ -712,8 +720,8 @@ assignment and shoreline flags at the extraction site (columns beginning with
 <code>extraction_</code>), which describe the area summarized in GEE and apply to every
 site in the group. See Section <a href="locs-data-acq.html#site-grouping">3.2.4</a> for more information.</p></li>
 <li><p>remote sensing scene-level metadata file(s) (e.g.
-<code>siteSR_collated_metadata_LS89_v2026-10-29.csv</code>,
-<code>siteSR_collated_metadata_LS457_v2026-10-29.csv</code>) which contain a subset of
+<code>siteSR_collated_metadata_LS89_v2026-12-22.csv</code>,
+<code>siteSR_collated_metadata_LS457_v2026-12-22.csv</code>) which contain a subset of
 columns of the scene-level metadata for each Landsat image within the siteSR
 remote sensing data file. This can be joined to the remote sensing data using
 the <code>sat_id</code> column. While we reduce the number of columns from the upstream
@@ -766,7 +774,6 @@ file, you will need to update the file name at line 17 of the
     |-- CHANGELOG.md
     |-- LICENSE
     |-- run_targets.Rmd
-    |-- d_site_info_patch.Rmd
     |-- _targets.R
     |-- config.yml
     |-- gee_config.yml
@@ -782,6 +789,7 @@ file, you will need to update the file name at line 17 of the
             |-- get_bestres_manifest.R
             |-- get_site_info.R
             |-- harmonize_crs.R
+            |-- is_far_from_HUC8.R
             |-- set_local_utm.R
     |-- b_determine_RS_visibility.R
     |-- b_determine_RS_visibility
@@ -804,6 +812,7 @@ file, you will need to update the file name at line 17 of the
             |-- siteSR_wait_for_completion.py
         |-- src
             |-- check_if_fully_within_pr.R
+            |-- check_pathrow_completeness.R
             |-- cluster_sites_for_GEE.R
             |-- collate_csvs_from_drive.R
             |-- make_crosswalk_examples.R
@@ -824,7 +833,7 @@ file, you will need to update the file name at line 17 of the
         |-- export_single_file.R
         |-- export_single_target.R
         |-- get_file_ids.R
-        |-- move_gee_folder_to_parent.R
+        |-- make_gee_export_folder.R
         |-- read_arrow_file.R
         |-- retrieve_data.R
         |-- retrieve_target.R

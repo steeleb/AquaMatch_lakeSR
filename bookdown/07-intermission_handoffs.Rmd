@@ -61,15 +61,20 @@ relative to Landsat 7 and Landsat 8. The Landsat 7 intermission handoffs create
 a continuous record of remote sensing from Landsat 4 through 9 relative to
 Landsat 7. This is because Landsat 4 and 5 and Landsat 8 and 9 can be treated as
 interchangeable due to the similarity in sensor payload and radiometric
-resolution. Data corrected to Landsat 8 relative values can only be applied to
-Landsat 7 due to lack of mission overlap between Landsat 8 and Landsat 5, so the
-resulting standardized data timeseries is shorter for any application of
-correction relative to Landsat 8.
+resolution. **For Landsat 8 and 9, this is only realistic for DSWE1 data**;
+DSWE1a data from the two missions should not be treated as interchangeable (see
+Section \@ref(ls9-ls8)). For Landsat 4 and 5, this is an assumption based on the
+sensors, as there are too few matches between the two missions to confirm it (see
+Section \@ref(ls4-ls5)). Data corrected to Landsat 8 relative values can only be
+applied to Landsat 7 due to lack of mission overlap between Landsat 8 and Landsat
+5, so the resulting standardized data timeseries is shorter for any application
+of correction relative to Landsat 8.
 
-For the purposes of this document, the summaries of matches and the figures
-show DSWE1 (confident water) only, and the tables of coefficients include DSWE1
-and DSWE1a. We do not investigate differences between the DSWE1 and DSWE1a
-coefficients, though we provide both. Users should use these handoff
+All tables and figures in this chapter show DSWE1 (confident water) only.
+**DSWE1a is an experimental product (see Section \@ref(dswe-implementation)), so
+we did not pursue the DSWE1a handoff coefficients further.** They are calculated
+with the same methods and are included in the handoff file, but we have not
+evaluated them or how they differ from the DSWE1 coefficients. Users should use these handoff
 coefficients if using data from more than one sensor group (TM, ETM+, OLI).
 
 ## Additional filtering applied
@@ -130,7 +135,9 @@ and figures for all handoffs are created when the pipeline is run.
 ## Gardner method
 
 Gardner method intermission handoffs are defined by the data obtained in the
-overlapping period of time between two adjacent-in-time missions. These data are
+overlapping period of time between two adjacent-in-time missions. The overlap is
+defined by the dates that both missions have data in AquaMatch (see Section
+\@ref(valid-dates)), listed in Table \@ref(tab:gardner-table). These data are
 filtered to sites that have at least one data point per year for at least 75% of
 the years of overlap. The filtered data are then summarized to each mission's
 1st-99th percentile value per band, and the handoff coefficients between
@@ -171,17 +178,16 @@ knitr::kable(roy_handoff_table, caption = "Summary of Landsat mission data used 
 
 ```{r roy-coeff-dem-corr7, echo = F}
 e_collated_handoffs %>% 
-  filter(correction == "Roy", method == "deming", sat_to == "LS7") %>% 
-  select(-c(B1, B2, correction, method)) %>%
+  filter(correction == "Roy", method == "deming", dswe == "DSWE1", sat_to == "LS7") %>% 
+  select(-c(B1, B2, correction, method, dswe)) %>%
   mutate(across(c(intercept, slope), fmt_coef)) %>%
   kable(
     format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Roy method and Deming (MLE) regression",
-    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
+    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Roy method and Deming (MLE) regression, for DSWE1",
+    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",
-      "DSWE type",
       cell_spec("Satellite<br>to Correct", format = "html", escape = FALSE),
       cell_spec("Satellite<br>to Harmonize to", format = "html", escape = FALSE),
       "Intercept",
@@ -190,26 +196,25 @@ e_collated_handoffs %>%
       cell_spec("Maximum Value<br>in Handoff", format = "html", escape = FALSE)),
     escape = FALSE
   ) %>%
-      column_spec(1:8, width = "auto") %>%
+      column_spec(1:7, width = "auto") %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
-  collapse_rows(columns = c(2, 3, 4), valign = "middle") %>%
-  add_header_above(c(" " = 4, "Coefficients" = 2, "Input Value Range" = 2))%>%
+  collapse_rows(columns = c(2, 3), valign = "middle") %>%
+  add_header_above(c(" " = 3, "Coefficients" = 2, "Input Value Range" = 2))%>%
   scroll_box(width = "100%")
 ```
 
 ```{r roy-coeff-dem-corr8}
 e_collated_handoffs %>% 
-  filter(correction == "Roy", method == "deming", sat_to == "LS8") %>% 
-  select(-c(B1, B2, correction, method)) %>%
+  filter(correction == "Roy", method == "deming", dswe == "DSWE1", sat_to == "LS8") %>% 
+  select(-c(B1, B2, correction, method, dswe)) %>%
   mutate(across(c(intercept, slope), fmt_coef)) %>% 
   kable(
    format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Roy method and Deming (MLE) regression",
-    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
+    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Roy method and Deming (MLE) regression, for DSWE1",
+    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",
-      "DSWE type",
       cell_spec("Satellite<br>to Correct", format = "html", escape = FALSE),
       cell_spec("Satellite<br>to Harmonize to", format = "html", escape = FALSE),
       "Intercept",
@@ -218,10 +223,10 @@ e_collated_handoffs %>%
       cell_spec("Maximum Value<br>in Handoff", format = "html", escape = FALSE)),
     escape = FALSE
   ) %>%
-      column_spec(1:8, width = "auto") %>%
+      column_spec(1:7, width = "auto") %>%
    kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
-  collapse_rows(columns = c(2, 3, 4), valign = "middle") %>%
-  add_header_above(c(" " = 4, "Coefficients" = 2, "Input Value Range" = 2))%>%
+  collapse_rows(columns = c(2, 3), valign = "middle") %>%
+  add_header_above(c(" " = 3, "Coefficients" = 2, "Input Value Range" = 2))%>%
   scroll_box(width = "100%")
 ```
 
@@ -333,14 +338,75 @@ is a 0 intercept, 0 slope line visual aide.
 
 </details>
 
+### Landsat 9 relative to Landsat 8 {#ls9-ls8}
+
+We do not provide handoffs between Landsat 8 and 9 in the handoff file, because
+we treat the two missions as interchangeable for DSWE1 data. To show how similar
+they are, Table \@ref(tab:roy-coeff-ls9) lists the DSWE1 coefficients to harmonize
+Landsat 9 to Landsat 8 using the Roy method. A slope of 1 and an intercept of 0
+would mean that no correction is needed.
+
+```{r ls9-setup}
+ls9_handoffs <- e_Roy_LS9_to_LS8_DSWE1_handoff %>% 
+  filter(method == "deming")
+ls9_slopes <- paste(format(round(range(ls9_handoffs$slope), 2), nsmall = 2),
+                    collapse = " to ")
+```
+
+The slopes are `r ls9_slopes`, which supports treating the two missions as
+interchangeable for DSWE1 data. This is not the case for DSWE1a data, where the
+SWIR bands differ between the missions. Because DSWE1a is an experimental product,
+we did not pursue a Landsat 8 and 9 correction for it. This also applies to the
+handoffs to Landsat 7: the Landsat 8 coefficients can be used for Landsat 9 DSWE1
+data, but not for Landsat 9 DSWE1a data.
+
+```{r roy-coeff-ls9}
+ls9_handoffs %>% 
+  select(band, intercept, slope, min_in_val, max_in_val) %>% 
+  mutate(across(c(intercept, slope), fmt_coef)) %>% 
+  kable(
+    format = "html",
+    digits = 3,
+    caption = "DSWE1 coefficients for Landsat 9 to harmonize to Landsat 8 using the Roy method and Deming (MLE) regression. These are for comparison only and are not in the handoff file.",
+    align = c('l', 'c', 'c', 'c', 'c'),
+    col.names = c(
+      "Band",
+      "Intercept",
+      "Slope",
+      cell_spec("Minimum Value<br>in Handoff", format = "html", escape = FALSE),
+      cell_spec("Maximum Value<br>in Handoff", format = "html", escape = FALSE)),
+    escape = FALSE
+  ) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
+  add_header_above(c(" " = 1, "Coefficients" = 2, "Input Value Range" = 2)) %>%
+  scroll_box(width = "100%")
+```
+
+### Landsat 4 relative to Landsat 5 {#ls4-ls5}
+
+```{r ls45-setup}
+n_matches <- function(matches) format(nrow(matches), big.mark = ",")
+```
+
+We also do not provide handoffs between Landsat 4 and 5. We treat the two missions
+as interchangeable because they carry the same sensor (TM), but there are too few
+matches to confirm this with our data. There are only
+`r n_matches(e_LS45_DSWE1_matches)` DSWE1 matches between Landsat 4 and 5,
+compared to `r n_matches(e_LS57_DSWE1_matches)` between Landsat 5 and 7,
+`r n_matches(e_LS78_DSWE1_matches)` between Landsat 7 and 8, and
+`r n_matches(e_LS89_DSWE1_matches)` between Landsat 8 and 9 (all before removing
+sites flagged for shoreline proximity). Users who combine Landsat 4 and 5 data
+should be aware of this uncertainty, especially for the SWIR bands, where the
+matched values are poorly correlated.
+
 ## Implementing Gardner Handoffs
 
 ```{r gardner-table}
 gardner_handoff_table <- tibble("Early mission" = c("Landsat 5", "Landsat 7"),
                                 "Late mission" = c("Landsat 7", "Landsat 8"),
                                 "Correction to" = c("Landsat 7", "Landsat 7, Landsat8"),
-                                "Overlap Start" = c("1999-04-15", "2013-02-11"),
-                                "Overlap End" = c("2013-06-05", "2022-04-16"),
+                                "Overlap Start" = c("1999-05-28", "2013-02-11"),
+                                "Overlap End" = c("2011-11-18", "2019-12-31"),
                                 "n Observations from Early Mission" = c(format(LS5_forLS57_optical$n_rows[1], big.mark = ","), 
                                                                 format(LS7_forLS78_optical$n_rows[1], big.mark = ",")),
                                 "n Observations from Late Mission" = c(format(LS7_forLS57_optical$n_rows[1], big.mark = ","), 
@@ -364,18 +430,16 @@ retyping rounded values from these tables.
 
 ```{r gard-coeff-corr7, echo = F}
 e_collated_handoffs %>% 
-  filter(correction == "Gardner", sat_to == "LS7") %>% 
-  select(-c(slope, correction, method)) %>%
+  filter(correction == "Gardner", dswe == "DSWE1", sat_to == "LS7") %>% 
+  select(-c(slope, correction, method, dswe)) %>%
   mutate(across(c(intercept, B1, B2), fmt_coef))  %>% 
-  arrange(dswe) %>% 
   kable(
     format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Gardner polynomial method",
-    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
+    caption = "Handoff coefficients for Landsat 5 and 8 to harmonize to Landsat 7 using the Gardner polynomial method, for DSWE1",
+    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",
-      "DSWE type",
       cell_spec("Satellite<br>to Correct", format = "html", escape = FALSE),
       cell_spec("Satellite<br>to Harmonize to", format = "html", escape = FALSE),
       "Intercept",
@@ -387,27 +451,23 @@ e_collated_handoffs %>%
   ) %>%
       column_spec(1:8, width = "auto") %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
-  collapse_rows(columns = c(2, 3, 4), valign = "middle") %>%
-  add_header_above(c(" " = 4, "Coefficients" = 3, "Input Value Range" = 2))%>%
+  collapse_rows(columns = c(2, 3), valign = "middle") %>%
+  add_header_above(c(" " = 3, "Coefficients" = 3, "Input Value Range" = 2))%>%
   scroll_box(width = "100%")
 ```
 
 ```{r gard-coeff-corr8, echo = F}
 e_collated_handoffs %>% 
-  filter(correction == "Gardner", sat_to == "LS8") %>% 
-  select(-c(slope, correction, method)) %>%
+  filter(correction == "Gardner", dswe == "DSWE1", sat_to == "LS8") %>% 
+  select(-c(slope, correction, method, dswe)) %>%
   mutate(across(c(intercept, B1, B2), fmt_coef)) %>% 
-  arrange(dswe) %>% 
-  # don't need LS9 here, as it is nearly 1:1 and the assumption is LS 8 = LS 9
-  filter(sat_corr != "LS9") %>% 
   kable(
     format = "html",
     digits = 3,
-    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Gardner polynomial method",
-    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
+    caption = "Handoff coefficients for Landsat 7 to harmonize to Landsat 8 using the Gardner polynomial method, for DSWE1",
+    align = c('l', 'c', 'c', 'c', 'c', 'c', 'c', 'c'),
     col.names = c(
       "Band",
-      "DSWE type",
       cell_spec("Satellite<br>to Correct", format = "html", escape = FALSE),
       cell_spec("Satellite<br>to Harmonize to", format = "html", escape = FALSE),
       "Intercept",
@@ -419,8 +479,8 @@ e_collated_handoffs %>%
   ) %>%
       column_spec(1:8, width = "auto") %>%
   kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive")) %>%
-  collapse_rows(columns = c(2, 3, 4), valign = "middle") %>%
-  add_header_above(c(" " = 4, "Coefficients" = 3, "Input Value Range" = 2))%>%
+  collapse_rows(columns = c(2, 3), valign = "middle") %>%
+  add_header_above(c(" " = 3, "Coefficients" = 3, "Input Value Range" = 2))%>%
   scroll_box(width = "100%")
 ```
 

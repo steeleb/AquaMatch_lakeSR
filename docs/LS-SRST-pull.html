@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-14" />
+<meta name="date" content="2026-12-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -197,11 +197,12 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="3.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#siteSR-locs"><i class="fa fa-check"></i><b>3.2</b> siteSR Acquisition Locations</a>
 <ul>
-<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
+<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#harmonizing-sitesr-site-types"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
 <li class="chapter" data-level="3.2.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#fl-wb-assignment"><i class="fa fa-check"></i><b>3.2.2</b> Assignment of NHD flowline and waterbodies</a></li>
-<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#assessing-for-remote-sensing-visibility"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
+<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
 <li class="chapter" data-level="3.2.4" data-path="locs-data-acq.html"><a href="locs-data-acq.html#site-grouping"><i class="fa fa-check"></i><b>3.2.4</b> Grouping sites to reduce redundant extraction</a></li>
-<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.5</b> siteSR updates in AquaMatch</a></li>
+<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sites-no-data"><i class="fa fa-check"></i><b>3.2.5</b> RS-visible sites without remote sensing data</a></li>
+<li class="chapter" data-level="3.2.6" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.6</b> siteSR updates in AquaMatch</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
@@ -264,7 +265,11 @@ div.csl-indent {
 <li class="chapter" data-level="8.1" data-path="define-handoff.html"><a href="define-handoff.html#additional-filtering-applied"><i class="fa fa-check"></i><b>8.1</b> Additional filtering applied</a></li>
 <li class="chapter" data-level="8.2" data-path="define-handoff.html"><a href="define-handoff.html#roy-method"><i class="fa fa-check"></i><b>8.2</b> Roy method</a></li>
 <li class="chapter" data-level="8.3" data-path="define-handoff.html"><a href="define-handoff.html#gardner-method"><i class="fa fa-check"></i><b>8.3</b> Gardner method</a></li>
-<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a></li>
+<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="define-handoff.html"><a href="define-handoff.html#ls9-ls8"><i class="fa fa-check"></i><b>8.4.1</b> Landsat 9 relative to Landsat 8</a></li>
+<li class="chapter" data-level="8.4.2" data-path="define-handoff.html"><a href="define-handoff.html#ls4-ls5"><i class="fa fa-check"></i><b>8.4.2</b> Landsat 4 relative to Landsat 5</a></li>
+</ul></li>
 <li class="chapter" data-level="8.5" data-path="define-handoff.html"><a href="define-handoff.html#implementing-gardner-handoffs"><i class="fa fa-check"></i><b>8.5</b> Implementing Gardner Handoffs</a></li>
 <li class="chapter" data-level="8.6" data-path="define-handoff.html"><a href="define-handoff.html#examples-of-raw-rs-data-and-rs-with-handoffs-applied"><i class="fa fa-check"></i><b>8.6</b> Examples of Raw RS Data and RS with Handoffs Applied</a></li>
 </ul></li>
@@ -289,7 +294,7 @@ div.csl-indent {
 <div id="LS-SRST-pull" class="section level1 hasAnchor" number="6">
 <h1><span class="header-section-number">6</span> Landsat Collection 2 SR ST Data Product<a href="LS-SRST-pull.html#LS-SRST-pull" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>The lakeSR data product is a set of tabular datasets, representing the Landsat
-surface reflectance and surface temperarture data summarized for the point of
+surface reflectance and surface temperature data summarized for the point of
 inaccessibility location which is meant to represent conditions at a given
 waterbody at a location far from shore (identified by its <code>lakeSR_id</code>, see
 Section <a href="locs-data-acq.html#locs-data-acq">3</a>). This data product contains “full stacks” of
@@ -420,7 +425,9 @@ occurs, without checking the task history in GEE a user would not know if
 there were path-row acquisitions that failed. Note that GEE only retains
 roughly the previous 10 days of task history, so this check only captures
 failures among tasks that ended in the 10 days before it runs (see Section
-<a href="LS-SRST-pull.html#payload-handling">6.5</a>).</p></li>
+<a href="LS-SRST-pull.html#payload-handling">6.5</a>). The files exported to Google Drive are also
+checked for completeness, which does not depend on the task history
+(see Section <a href="LS-SRST-pull.html#payload-handling">6.5</a>).</p></li>
 </ul>
 </div>
 <div id="overview-of-acquisition-steps" class="section level2 hasAnchor" number="6.2">
@@ -444,6 +451,9 @@ contained in that pathrow</p></li>
 <li><p>check to see that all tasks are complete in GEE before moving to next step</p></li>
 <li><p>check to see if any tasks failed in GEE extraction which is not visible from
 the RStudio IDE (limited to GEE’s roughly 10-day task history)</p></li>
+<li><p>check that the files exported to Google Drive are complete and
+re-run any path-rows with missing files (see Section
+<a href="LS-SRST-pull.html#payload-handling">6.5</a>)</p></li>
 </ol>
 <div id="custom-config" class="section level3 hasAnchor" number="6.2.1">
 <h3><span class="header-section-number">6.2.1</span> Creating a Custom Configuration File<a href="LS-SRST-pull.html#custom-config" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -577,7 +587,10 @@ Product to calculate DSWE threshold values</p></li>
 function below) as defined by the <code>ee.Terrain.hillShadow</code> function in Google
 Earth Engine using the Multi-Error-Removed Improved-Terrain Digital
 Elevation Model (MERIT DEM) version 1.0.3 <span class="citation">(<a href="#ref-yamazaki2017">Yamazaki et al., 2017</a>)</span>, clipped to the
-WRS-2 path-row buffered by 3000 meters.</p>
+WRS-2 path-row buffered by 3000 meters. The MERIT DEM has no values over the
+ocean, and pixels without an elevation value are also masked, so many siteSR
+sites in ocean and coastal waters have no data (see Section
+<a href="locs-data-acq.html#sites-no-data">3.2.5</a>).</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="LS-SRST-pull.html#cb5-1" tabindex="-1"></a><span class="kw">def</span> calc_hill_shadows(image, geo):</span>
 <span id="cb5-2"><a href="LS-SRST-pull.html#cb5-2" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot; caluclate the hill shadow per pixel</span></span>
 <span id="cb5-3"><a href="LS-SRST-pull.html#cb5-3" tabindex="-1"></a></span>
@@ -686,7 +699,14 @@ or aerosol mask.</p></li>
 glint masks. A pixel can fail both, so these counts may overlap.
 <code>pCount_ir_glint</code> counts pixels where NIR, SWIR1, and SWIR2 are all greater
 than or equal to 0.1, which indicates possible sun glint in the infrared.
-It is a flag only and is not used to mask pixels. At this same layer, a
+It is a flag only and is not used to mask pixels. <code>pCount_ir_glint</code> is
+retained in the lakeSR and siteSR files even though it is almost always 0: it is 0 by
+construction for DSWE1 and DSWE3, because the DSWE tests that classify those
+pixels as water require SWIR1 to be less than 0.09 or SWIR2 to be less than
+0.1, and it is rarely non-zero for DSWE1a, which also counts algal pixels
+that are not constrained this way (in the v2026-12-22 collated siteSR data it
+was non-zero in 41 of about 131 million DSWE1a records, all Landsat 5, with
+at most 3 pixels). At this same layer, a
 set of per-band counts records how many pixels fall below or above each
 threshold for each band: <code>pCount_&lt;band&gt;_zero</code> (value less than 0),
 <code>pCount_&lt;band&gt;_thresh</code> (value less than -0.01), and <code>pCount_&lt;band&gt;_glint</code>
@@ -715,12 +735,12 @@ by the realistic value mask.</p>
 alongside the remote sensing summaries in the lakeSR and siteSR output files
 (one feather file per Landsat mission, e.g.
 <code>lakeSR_Landsat9_DSWE1_2026-10-29.feather</code>,
-<code>siteSR_Landsat4_DSWE1_2025-06-06.feather</code>).</p>
+<code>siteSR_Landsat4_DSWE1_2026-12-22.feather</code>).</p>
 </div>
 <div id="payload-handling" class="section level2 hasAnchor" number="6.5">
 <h2><span class="header-section-number">6.5</span> Payload handling<a href="LS-SRST-pull.html#payload-handling" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Because GEE is a free service to those at academic or governmental institutions,
-there are limits to the total number of tasks being run co-currently on GEE’s
+there are limits to the total number of tasks being run concurrently on GEE’s
 platform. For this reason, tasks are sent to GEE as path-row groups as soon as
 there are fewer than 10 tasks in the GEE tasks queue. Additionally, any path-row
 containing more than 5,000 POI locations are sent as separate tasks in 5000
@@ -763,15 +783,29 @@ roughly the previous 10 days. Because a full lakeSR run takes about a month,
 the check runs once all tasks are complete and will only capture failures among
 tasks that ended in the final ~10 days of the run; earlier failures will not be
 recorded and the absence of the error file does not guarantee that every task
-succeeded. To catch failures across the full run, check the task list at
-<a href="https://code.earthengine.google.com/tasks" class="uri">https://code.earthengine.google.com/tasks</a> periodically while the run is in
-progress. Generally speaking, failed tasks would indicate an error within the GEE
+succeeded. To see failures while the run is in progress, check the task list at
+<a href="https://code.earthengine.google.com/tasks" class="uri">https://code.earthengine.google.com/tasks</a> periodically. Generally speaking, failed tasks would indicate an error within the GEE
 acquisition script, usually due to changes in the
 <code>b_pull_Landsat_SRST_poi/py/run_GEE_per_pathrow.py</code> script. We recommend
 checking the task status of the GEE run at
 <a href="https://code.earthengine.google.com/tasks" class="uri">https://code.earthengine.google.com/tasks</a> after any changes to the GEE
 functions file, which will indicate if tasks are failing due to code error
 without waiting for the total completion of the GEE target.</p>
+<p>The files exported to Google Drive are also checked for completeness, since the
+task history above is short and a failed task leaves no file on Drive and no
+error in {targets}. Each path-row sent to GEE must have a
+metadata file and a site file for every chunk of 5,000 sites, for both mission
+groups (LS457 and LS89). Missing files are saved to
+<code>c_collate_Landsat_data/out/missing_pathrows_vRUN_DATE.csv</code> (lakeSR) or
+<code>c_siteSR_stack/out/missing_pathrows_vRUN_DATE.csv</code> (siteSR), the path-rows with
+missing files are re-sent to GEE (all chunks and both mission groups), and the new files
+are added to the export folder on Drive. If the same name is on Drive more than
+once, the most recently created file is used. The collation steps stop if any
+files are still missing after the re-run. In the previous version of siteSR
+(v2026-10-29), this check found three missing site-file chunks (in three
+path-rows) in an otherwise complete export, which were not recorded in the task
+error file. No files were missing from the v2026-12-22 siteSR run or
+the v2026-10-29 lakeSR run.</p>
 
 </div>
 </div>

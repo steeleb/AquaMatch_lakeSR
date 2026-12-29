@@ -23,7 +23,7 @@
 <meta name="author" content="ROSSyndicate" />
 
 
-<meta name="date" content="2026-12-14" />
+<meta name="date" content="2026-12-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -197,11 +197,12 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="3.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#siteSR-locs"><i class="fa fa-check"></i><b>3.2</b> siteSR Acquisition Locations</a>
 <ul>
-<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
+<li class="chapter" data-level="3.2.1" data-path="locs-data-acq.html"><a href="locs-data-acq.html#harmonizing-sitesr-site-types"><i class="fa fa-check"></i><b>3.2.1</b> Harmonizing siteSR site types</a></li>
 <li class="chapter" data-level="3.2.2" data-path="locs-data-acq.html"><a href="locs-data-acq.html#fl-wb-assignment"><i class="fa fa-check"></i><b>3.2.2</b> Assignment of NHD flowline and waterbodies</a></li>
-<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#assessing-for-remote-sensing-visibility"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
+<li class="chapter" data-level="3.2.3" data-path="locs-data-acq.html"><a href="locs-data-acq.html#rs-vis"><i class="fa fa-check"></i><b>3.2.3</b> Assessing for remote sensing visibility</a></li>
 <li class="chapter" data-level="3.2.4" data-path="locs-data-acq.html"><a href="locs-data-acq.html#site-grouping"><i class="fa fa-check"></i><b>3.2.4</b> Grouping sites to reduce redundant extraction</a></li>
-<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.5</b> siteSR updates in AquaMatch</a></li>
+<li class="chapter" data-level="3.2.5" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sites-no-data"><i class="fa fa-check"></i><b>3.2.5</b> RS-visible sites without remote sensing data</a></li>
+<li class="chapter" data-level="3.2.6" data-path="locs-data-acq.html"><a href="locs-data-acq.html#sitesr-updates-in-aquamatch"><i class="fa fa-check"></i><b>3.2.6</b> siteSR updates in AquaMatch</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="software-settings.html"><a href="software-settings.html"><i class="fa fa-check"></i><b>4</b> Satellite Data Acquisition Software and Settings</a>
@@ -264,7 +265,11 @@ div.csl-indent {
 <li class="chapter" data-level="8.1" data-path="define-handoff.html"><a href="define-handoff.html#additional-filtering-applied"><i class="fa fa-check"></i><b>8.1</b> Additional filtering applied</a></li>
 <li class="chapter" data-level="8.2" data-path="define-handoff.html"><a href="define-handoff.html#roy-method"><i class="fa fa-check"></i><b>8.2</b> Roy method</a></li>
 <li class="chapter" data-level="8.3" data-path="define-handoff.html"><a href="define-handoff.html#gardner-method"><i class="fa fa-check"></i><b>8.3</b> Gardner method</a></li>
-<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a></li>
+<li class="chapter" data-level="8.4" data-path="define-handoff.html"><a href="define-handoff.html#implementing-roy-handoffs"><i class="fa fa-check"></i><b>8.4</b> Implementing Roy Handoffs</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="define-handoff.html"><a href="define-handoff.html#ls9-ls8"><i class="fa fa-check"></i><b>8.4.1</b> Landsat 9 relative to Landsat 8</a></li>
+<li class="chapter" data-level="8.4.2" data-path="define-handoff.html"><a href="define-handoff.html#ls4-ls5"><i class="fa fa-check"></i><b>8.4.2</b> Landsat 4 relative to Landsat 5</a></li>
+</ul></li>
 <li class="chapter" data-level="8.5" data-path="define-handoff.html"><a href="define-handoff.html#implementing-gardner-handoffs"><i class="fa fa-check"></i><b>8.5</b> Implementing Gardner Handoffs</a></li>
 <li class="chapter" data-level="8.6" data-path="define-handoff.html"><a href="define-handoff.html#examples-of-raw-rs-data-and-rs-with-handoffs-applied"><i class="fa fa-check"></i><b>8.6</b> Examples of Raw RS Data and RS with Handoffs Applied</a></li>
 </ul></li>
@@ -290,7 +295,7 @@ div.csl-indent {
 <h1 class="title">AquaMatch: Lake Surface Reflectance (lakeSR) and Site Surface Reflectance (siteSR)</h1>
 <h2 class="subtitle"><em>Compiled Satellite Surface Reflectance and Surface Temperature for Waterbodies in the United States and US territories</em></h2>
 <p class="author"><em>ROSSyndicate</em></p>
-<p class="date"><em>2026-12-14</em></p>
+<p class="date"><em>2026-12-29</em></p>
 </div>
 <div id="introduction" class="section level1 hasAnchor" number="1">
 <h1><span class="header-section-number">1</span> Introduction<a href="index.html#introduction" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -324,7 +329,7 @@ repositories.</p>
 <h2><span class="header-section-number">1.1</span> Repository Links for the AquaMatch Data Suite<a href="index.html#repository-links-for-the-aquamatch-data-suite" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><a href="https://github.com/AquaSat/AquaMatchr">AquaMatchr</a>: This R package provides streamlined access to and functionality across the suite of AquaMatch data products, including the published lakeSR files and intermission handoff coefficients. If you do not need to re-run any portion of the AquaMatch workflows, this package is the recommended starting point.</p>
 <p><a href="https://github.com/AquaSat/AquaMatch_download_WQP">AquaMatch_download_WQP</a>: This repository contains code that downloads parameters from the WQP using the {dataRetrieval} package.</p>
-<p><a href="https://github.com/AquaSat/AquaMatch_harmonize_WQP">AquaMatch_harmonize_WQP</a>: This repository contains code that applies QA steps to the heterogenous dataset resulting from the WQP download. The pipleline applies tiering, flagging, and quality control across WQP parameter groups.</p>
+<p><a href="https://github.com/AquaSat/AquaMatch_harmonize_WQP">AquaMatch_harmonize_WQP</a>: This repository contains code that applies QA steps to the heterogenous dataset resulting from the WQP download. The pipeline applies tiering, flagging, and quality control across WQP parameter groups.</p>
 <p><a href="https://github.com/AquaSat/AquaMatch_siteSR">AquaMatch_siteSR</a>: This repository contains code that collates locations for acquisition of remote sensing data, and obtains, collates, and applies quality control filters on the resulting data.</p>
 <p><a href="https://github.com/AquaSat/AquaMatch_lakeSR">AquaMatch_lakeSR</a>: This repository contains code that calculates a centrally-located point within NHD waterbody features for remote sensing data acquisition, obtains, collates, and applies quality control filters on the resulting data. The code in this repository also calculates intermission handoff coefficients for Landsat Surface Reflectance data to allow for timeseries analysis across multiple sensors and atmospheric correction differences.</p>
 </div>

@@ -12,10 +12,12 @@ fig:flowline-sparse-example
 fig:flowline-example
 fig:singleton-example
 fig:grouping-summary
+tab:grouping-by-basis
 tab:grouping-by-type
 tab:roy-table
 tab:roy-coeff-dem-corr7
 tab:roy-coeff-dem-corr8
+tab:roy-coeff-ls9
 tab:gardner-table
 tab:gard-coeff-corr7
 tab:gard-coeff-corr8
@@ -44,11 +46,12 @@ technical-implementation-of-lakesr
 lakeSR-shoreline
 case-study-wisconsin-waterbodies
 siteSR-locs
-rs-vis
+harmonizing-sitesr-site-types
 fl-wb-assignment
-assessing-for-remote-sensing-visibility
+rs-vis
 site-grouping
 site-grouping-examples
+sites-no-data
 sitesr-updates-in-aquamatch
 software-settings
 eecu
@@ -90,6 +93,8 @@ additional-filtering-applied
 roy-method
 gardner-method
 implementing-roy-handoffs
+ls9-ls8
+ls4-ls5
 implementing-gardner-handoffs
 examples-of-raw-rs-data-and-rs-with-handoffs-applied
 references

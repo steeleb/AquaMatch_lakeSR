@@ -109,7 +109,7 @@ if (config::get(config = general_config)$run_QA) {
                                                d_qa_version_identifier))
       },
       pattern = cross(c_dswe_types, d_mission_identifiers),
-      packages = c("arrow", "data.table", "tidyverse", "ggrepel", "viridis", "stringi"),
+      packages = c("arrow", "data.table", "tidyverse", "viridis", "stringi"),
       deployment = "main" # these are huge, so make sure this runs solo
     )
 
@@ -412,7 +412,6 @@ if (config::get(config = general_config)$run_QA) {
         retrieve_data(id_df = d_save_metadata_drive_info,
                       local_folder = file.path("d_qa_filter_sort/sort", d_qa_version_identifier),
                       google_email = lakeSR_config$google_email,
-                      file_type = ".csv",
                       version_date = d_qa_version_identifier)
       },
       pattern = map(d_save_metadata_drive_info),
@@ -426,7 +425,6 @@ if (config::get(config = general_config)$run_QA) {
         retrieve_data(id_df = d_save_lakeSR_drive_info,
                       local_folder = file.path("d_qa_filter_sort/out/", d_qa_version_identifier),
                       google_email = lakeSR_config$google_email,
-                      file_type = ".feather",
                       version_date = d_qa_version_identifier)
       },
       pattern = map(d_save_lakeSR_drive_info),

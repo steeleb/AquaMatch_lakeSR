@@ -41,20 +41,84 @@ if (config::get(config = general_config)$run_GEE) {
     # Get Google Drive Folder Contents ----------------------------------------
     
     tar_target(
-      name = c_Drive_folder_contents,
+      name = c_Drive_folder_contents_initial,
       command = {
         # make sure b group is done
         b_check_for_failed_tasks
         # authorize Google
         drive_auth(email = b_yml_poi$google_email)
         # create the folder path as proj_folder and run_date
-        drive_folder = paste0(b_yml_poi$proj_folder, 
-                              "_v", 
-                              b_yml_poi$run_date)
+        drive_folder <- paste0(b_yml_poi$proj_folder, 
+                               "_v", 
+                               b_yml_poi$run_date)
         # get a list of files in the project file
         drive_ls(path = drive_folder)
       },
       packages = "googledrive",
+      deployment = "main"
+    ),
+    
+    # Check that the GEE export is complete -----------------------------------
+    
+    # a failed GEE task leaves no file on Drive and no error in {targets}, and
+    # the task history only covers ~10 days, so compare the files on Drive with
+    # the path-rows and chunks of locations that were sent to GEE
+    tar_target(
+      name = c_pathrow_completeness,
+      command = {
+        c_check_dir_structure
+        check_pathrow_completeness(drive_contents = c_Drive_folder_contents_initial,
+                                   locations = b_poi_locs_filtered,
+                                   yml = b_yml_poi,
+                                   out_file = paste0("c_collate_Landsat_data/out/missing_pathrows_v",
+                                                     b_yml_poi$run_date, ".csv"))
+      },
+      packages = c("tidyverse", "googledrive"),
+      deployment = "main"
+    ),
+    
+    # re-send the tasks for any path-rows that are missing files, and wait for
+    # them to finish (does nothing if the export is complete)
+    tar_target(
+      name = c_rerun_missing_pathrows,
+      command = {
+        b_eeRun_script
+        # the python script reads the locations files written by this target
+        b_poi_locs_filtered
+        rerun_missing_pathrows(missing = c_pathrow_completeness,
+                               yml = b_yml_poi,
+                               wait_script = b_ee_complete_script)
+      },
+      packages = c("tidyverse", "reticulate"),
+      deployment = "main"
+    ),
+    
+    # list the files again after the re-run, and stop if any are still missing,
+    # so that incomplete data are not collated
+    tar_target(
+      name = c_Drive_folder_contents,
+      command = {
+        c_rerun_missing_pathrows
+        drive_auth(email = b_yml_poi$google_email)
+        drive_folder <- paste0(b_yml_poi$proj_folder, 
+                               "_v", 
+                               b_yml_poi$run_date)
+        contents <- drive_ls(path = drive_folder)
+        missing_file <- paste0("c_collate_Landsat_data/out/missing_pathrows_v",
+                               b_yml_poi$run_date, ".csv")
+        still_missing <- check_pathrow_completeness(drive_contents = contents,
+                                                    locations = b_poi_locs_filtered,
+                                                    yml = b_yml_poi,
+                                                    out_file = missing_file)
+        if (nrow(still_missing) > 0) {
+          stop("Path-rows are still missing files on Drive after the re-run (see ",
+               missing_file, "). Check the failed GEE tasks ",
+               "(b_pull_Landsat_SRST_poi/out/GEE_task_errors_v", 
+               b_yml_poi$run_date, ".csv) and re-run this target.")
+        }
+        contents
+      },
+      packages = c("tidyverse", "googledrive"),
       deployment = "main"
     ),
 
@@ -246,9 +310,8 @@ if (config::get(config = general_config)$run_GEE) {
                                 local_folder = file.path("c_collate_Landsat_data/mid",
                                                          lakeSR_config$collated_version),
                                 google_email = lakeSR_config$google_email,
-                                file_type = ".parquet",
                                 version_date = lakeSR_config$collated_version),
-        packages = c("tidyverse", "arrow", "googledrive"),
+        packages = c("tidyverse", "googledrive"),
         pattern = map(c_save_collated_drive_info)
       ),
 

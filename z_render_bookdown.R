@@ -26,19 +26,23 @@ if (config::get(config = general_config)$update_bookdown) {
     
     # knitr::include_graphics() is not working in the context of targets and the
     # bookdown, so the next few targets manually move images created in the 
-    # workflow to reference in the bookdown.
+    # workflow to reference in the bookdown. The copies are tracked as files, so
+    # that the bookdown is rendered again when an image changes.
     tar_target(
       name = move_lakeSR_drop_images,
       command = {
+        # the figures are made with the lakeSR files
+        d_lakeSR_files
         # Define source and destination directories
         source_dir <- "d_qa_filter_sort/out/"
         lake_dir <- "bookdown/images/lakeSR/"
         dir.create(lake_dir, recursive = T, showWarnings = FALSE)
         # Get list of files to copy
-        files_to_copy <- list.files(source_dir, full.names = TRUE)
+        files_to_copy <- list.files(source_dir, pattern = "\\.png$", full.names = TRUE)
         # Copy files
-        file.copy(from = files_to_copy, to = lake_dir, overwrite = TRUE)
+        copy_images(files_to_copy, lake_dir)
       },
+      format = "file",
       cue = tar_cue("always")
     ),
     
@@ -60,12 +64,10 @@ if (config::get(config = general_config)$update_bookdown) {
         # counts behind them (.csv: `*_drop_summary.csv`, `*_published_rows.csv`),
         # which the siteSR captions in bookdown/06-post_hoc_qa.Rmd cite
         files_to_copy <- list.files(source_dir, pattern = "\\.(png|csv)$", full.names = TRUE)
-        if (length(files_to_copy) == 0) {
-          stop("There are no siteSR QA summary files in ", source_dir, ".")
-        }
         # Copy files
-        file.copy(from = files_to_copy, to = site_dir, overwrite = TRUE)
+        copy_images(files_to_copy, site_dir)
       },
+      format = "file",
       packages = "tidyverse",
       cue = tar_cue("always")
     ),
@@ -73,6 +75,10 @@ if (config::get(config = general_config)$update_bookdown) {
     tar_target(
       name = move_gardner_DSWE1_images,
       command = {
+        # the figures are made by these targets
+        e_calculate_gardner_LS5_to_LS7
+        e_calculate_gardner_LS8_to_LS7
+        e_calculate_gardner_LS7_to_LS8
         # Define source and destination directories
         source_dir <- "e_calculate_handoffs/gardner/"
         handoff_dir <- "bookdown/images/gardner/handoffs/"
@@ -87,15 +93,20 @@ if (config::get(config = general_config)$update_bookdown) {
           .[grepl("DSWE1_", .)] %>% 
           .[grepl("residual", .)] 
         # Copy files
-        file.copy(from = handoff_to_copy, to = handoff_dir, overwrite = TRUE)
-        file.copy(from = resid_to_copy, to = resid_dir, overwrite = TRUE)
+        c(copy_images(handoff_to_copy, handoff_dir),
+          copy_images(resid_to_copy, resid_dir))
       },
+      format = "file",
       cue = tar_cue("always")
     ),
     
     tar_target(
       name = move_roy_dem_DSWE1_images,
       command = {
+        # the figures are made by these targets
+        e_Roy_LS5_to_LS7_DSWE1_handoff
+        e_Roy_LS8_to_LS7_DSWE1_handoff
+        e_Roy_LS7_to_LS8_DSWE1_handoff
         # Define source and destination directories
         source_dir <- "e_calculate_handoffs/roy/"
         handoff_dir <- "bookdown/images/roy/handoffs/"
@@ -111,9 +122,10 @@ if (config::get(config = general_config)$update_bookdown) {
           .[grepl("residual", .)] %>% 
           .[grepl("deming", .)]
         # Copy files
-        file.copy(from = handoff_to_copy, to = handoff_dir, overwrite = TRUE)
-        file.copy(from = resid_to_copy, to = resid_dir, overwrite = TRUE)      
+        c(copy_images(handoff_to_copy, handoff_dir),
+          copy_images(resid_to_copy, resid_dir))
       },
+      format = "file",
       cue = tar_cue("always")
     ),
     
@@ -127,6 +139,8 @@ if (config::get(config = general_config)$update_bookdown) {
                  d_site_info
                  # needed for site-grouping examples
                  c_crosswalk_examples
+                 # stops if these two siteSR files are from different runs
+                 y_check_siteSR_match
                  # needed for dense-record handoff example
                  d_lakeSR_files
                  d_qa_version_identifier
@@ -140,6 +154,11 @@ if (config::get(config = general_config)$update_bookdown) {
                  e_Roy_LS5_to_LS7_DSWE1a_handoff
                  e_Roy_LS8_to_LS7_DSWE1a_handoff
                  e_Roy_LS7_to_LS8_DSWE1a_handoff 
+                 # needed for the Landsat 8 and 9 comparison
+                 e_Roy_LS9_to_LS8_DSWE1_handoff
+                 e_LS89_DSWE1_matches
+                 # needed for the number of Landsat 4 and 5 matches
+                 e_LS45_DSWE1_matches
                  move_gardner_DSWE1_images
                  move_roy_dem_DSWE1_images
                  # list chapters

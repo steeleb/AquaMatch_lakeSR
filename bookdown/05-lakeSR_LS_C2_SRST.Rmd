@@ -161,8 +161,8 @@ this example, location 1 would be extracted for both path-row 1 and 2, location
     there were path-row acquisitions that failed. Note that GEE only retains
     roughly the previous 10 days of task history, so this check only captures
     failures among tasks that ended in the 10 days before it runs (see Section
-    \@ref(payload-handling)). In siteSR, the files exported to Google Drive
-    are also checked for completeness, which does not depend on the task history
+    \@ref(payload-handling)). The files exported to Google Drive are also
+    checked for completeness, which does not depend on the task history
     (see Section \@ref(payload-handling)).
 
 ## Overview of Acquisition Steps
@@ -193,7 +193,7 @@ and is automated within the lakeSR and siteSR workflows:
 7.  check to see if any tasks failed in GEE extraction which is not visible from
     the RStudio IDE (limited to GEE's roughly 10-day task history)
 
-8.  (siteSR) check that the files exported to Google Drive are complete and
+8.  check that the files exported to Google Drive are complete and
     re-run any path-rows with missing files (see Section
     \@ref(payload-handling))
 
@@ -468,7 +468,7 @@ Working down the diagram:
     `pCount_ir_glint` counts pixels where NIR, SWIR1, and SWIR2 are all greater
     than or equal to 0.1, which indicates possible sun glint in the infrared.
     It is a flag only and is not used to mask pixels. `pCount_ir_glint` is
-    retained in the siteSR files even though it is almost always 0: it is 0 by
+    retained in the lakeSR and siteSR files even though it is almost always 0: it is 0 by
     construction for DSWE1 and DSWE3, because the DSWE tests that classify those
     pixels as water require SWIR1 to be less than 0.09 or SWIR2 to be less than
     0.1, and it is rarely non-zero for DSWE1a, which also counts algal pixels
@@ -558,9 +558,8 @@ roughly the previous 10 days. Because a full lakeSR run takes about a month,
 the check runs once all tasks are complete and will only capture failures among
 tasks that ended in the final ~10 days of the run; earlier failures will not be
 recorded and the absence of the error file does not guarantee that every task
-succeeded. To catch failures across the full run, check the task list at
-<https://code.earthengine.google.com/tasks> periodically while the run is in
-progress. Generally speaking, failed tasks would indicate an error within the GEE
+succeeded. To see failures while the run is in progress, check the task list at
+<https://code.earthengine.google.com/tasks> periodically. Generally speaking, failed tasks would indicate an error within the GEE
 acquisition script, usually due to changes in the
 `b_pull_Landsat_SRST_poi/py/run_GEE_per_pathrow.py` script. We recommend
 checking the task status of the GEE run at
@@ -568,16 +567,18 @@ checking the task status of the GEE run at
 functions file, which will indicate if tasks are failing due to code error
 without waiting for the total completion of the GEE target.
 
-For siteSR, the files exported to Google Drive are also checked for
-completeness, since the task history above is short and a failed task leaves no
-file on Drive and no error in {targets}. Each path-row sent to GEE must have a
+The files exported to Google Drive are also checked for completeness, since the
+task history above is short and a failed task leaves no file on Drive and no
+error in {targets}. Each path-row sent to GEE must have a
 metadata file and a site file for every chunk of 5,000 sites, for both mission
 groups (LS457 and LS89). Missing files are saved to
-`c_siteSR_stack/out/missing_pathrows_vRUN_DATE.csv`, the path-rows with missing
-files are re-sent to GEE (all chunks and both mission groups), and the new files
+`c_collate_Landsat_data/out/missing_pathrows_vRUN_DATE.csv` (lakeSR) or
+`c_siteSR_stack/out/missing_pathrows_vRUN_DATE.csv` (siteSR), the path-rows with
+missing files are re-sent to GEE (all chunks and both mission groups), and the new files
 are added to the export folder on Drive. If the same name is on Drive more than
 once, the most recently created file is used. The collation steps stop if any
 files are still missing after the re-run. In the previous version of siteSR
 (v2026-10-29), this check found three missing site-file chunks (in three
 path-rows) in an otherwise complete export, which were not recorded in the task
-error file. No files were missing from the v2026-12-22 run.
+error file. No files were missing from the v2026-12-22 siteSR run or
+the v2026-10-29 lakeSR run.

@@ -95,6 +95,16 @@ if (config::get(config = general_config)$update_bookdown) {
       },
       packages = c("tidyverse", "googledrive"),
       cue = tar_cue("always")
+    ),
+    
+    # the site-grouping examples (siteSR -c- group) and the site information file
+    # (siteSR -d- group) have separate Drive id files, so stop if they do not
+    # describe the same set of sites
+    tar_target(
+      name = y_check_siteSR_match,
+      command = check_siteSR_match(crosswalk_examples = c_crosswalk_examples,
+                                   site_info = d_site_info),
+      packages = "tidyverse"
     )
     
   )

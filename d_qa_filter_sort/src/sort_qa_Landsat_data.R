@@ -97,10 +97,10 @@ filter_huc2_chunk <- function(tbl, HUC2 = NULL) {
 #' @title Format a chunk of QA'd data for export
 #'
 #' @description
-#' Drops pCount columns that did not count correctly in GEE, adds the
-#' lakeSR_id, dswe_filter, mission, date and huc2 columns, moves them to the
-#' front, and drops `system:index`. These are the columns of the lakeSR files
-#' and the sorted .csv files.
+#' Adds the lakeSR_id, dswe_filter, mission, date and huc2 columns, moves them
+#' to the front, and drops `system:index`. All other columns, including every
+#' `pCount_*` diagnostic column, are kept. These are the columns of the lakeSR
+#' files and the sorted .csv files.
 #'
 #' @param dt data.table chunk of QA'd data (from `qa_and_document_LS()`)
 #' @param fp file path the chunk came from (used for the DSWE setting)
@@ -111,24 +111,6 @@ format_qa_chunk <- function(dt, fp) {
 
   # convert to DT by reference
   setDT(dt)
-  # TODO (port from siteSR, decided 2026-12-18): siteSR now retains ALL pCount_*
-  # diagnostic columns, including pCount_ir_glint (0 for DSWE1/DSWE3 by
-  # construction, nearly always 0 for DSWE1a), because the tallies were fixed
-  # (issues #57, #58) and the bookdown says the lakeSR and siteSR files both
-  # have them. Remove this drop so the lakeSR outputs match siteSR's; it needs
-  # the -d- QA step re-run and a new upload, but not a new Earth Engine pull.
-  # See `format_qa_chunk()` in AquaMatch_siteSR d_qa_stack/src/qa_and_document_LS.R
-  # drop some of the pCount columns that didn't count correctly in GEE
-  # see issues #57, #58
-  cols_to_drop <- c(
-    names(dt)[endsWith(names(dt), "val")],
-    names(dt)[endsWith(names(dt), "glint")],
-    names(dt)[endsWith(names(dt), "thresh")],
-    names(dt)[endsWith(names(dt), "zero")],
-    names(dt)[endsWith(names(dt), "opac")],
-    names(dt)[endsWith(names(dt), "aero")]
-  )
-  dt[, (cols_to_drop) := NULL]
   dt[, `:=`(
     lakeSR_id = stri_extract_last_regex(`system:index`, "\\d{4}_\\d+$"),
     dswe_filter = stri_extract_first_regex(basename(fp), "DSWE\\d+a?"),

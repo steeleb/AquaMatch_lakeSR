@@ -42,8 +42,8 @@ about what task(s) each group completes. This particular workflow incorporates
 both R and Python programming languages to complete these tasks.
 
 Significant changes have been made since the original release (v2026-01-28) of
-this codebase. Please see the CHANGELOG.md for a detailed list of updates and
-changes.
+this codebase. Please see the CHANGELOG.md for a list of the changes that affect
+the data.
 
 ### lakeSR {targets} groups
 
@@ -110,7 +110,9 @@ publicly-available files for downstream use, storing a dataframe of Drive
 identifiers in a .csv in the `c_collate_Landsat_data/out/` folder. The raw GEE
 files are downloaded one at a time, their rows are added to the collated files
 (zstd-compressed .parquet files), and each raw file is deleted once read, so the
-raw files are never all on disk at once.
+raw files are never all on disk at once. Before the files are downloaded, the
+GEE export is checked for missing files, and path-rows with missing files are
+re-run (see Section \@ref(payload-handling)).
 
 This group is either run completely or pulled from existing files based on
 lakeSR general configuration file using the boolean `run_GEE` setting. If set to
@@ -144,7 +146,9 @@ This {targets} group creates "matched" data for two different "intermission
 handoff" methods that standardize the SR values relative to Landsat 7 and to
 Landsat 8. Handoffs are visualized and are saved as tables for use downstream in
 this group. Corrections are calculated for all neighboring missions, even if not
-explicitly used downstream (e.g. Landsat 4/5 and Landsat 8/9).
+explicitly used downstream (e.g. Landsat 4/5 and Landsat 8/9). The handoff file
+only includes the corrections to Landsat 7 (from Landsat 5 and 8) and to Landsat
+8 (from Landsat 7).
 
 See Section \@ref(define-handoff) for detailed methodology of this portion of
 the workflow.
@@ -287,6 +291,7 @@ The lakeSR folder structure is as follows:
     |-- c_collate_Landsat_data.R
     |-- c_collate_Landsat_data
         |-- src
+            |-- check_pathrow_completeness.R
             |-- collate_csvs_from_drive.R
     |-- d_qa_filter_sort.R
     |-- d_qa_filter_sort
@@ -310,7 +315,10 @@ The lakeSR folder structure is as follows:
     |-- src
         |-- check_download_only.R
         |-- check_lakeSR_config.R
+        |-- check_siteSR_match.R
         |-- check_version_reuse.R
+        |-- copy_images.R
+        |-- download_drive_file.R
         |-- export_single_file.R
         |-- export_single_target.R
         |-- map_crosswalk_example.R

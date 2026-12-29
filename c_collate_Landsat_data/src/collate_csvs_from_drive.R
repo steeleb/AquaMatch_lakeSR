@@ -18,11 +18,13 @@
 #' `c_collate_Landsat_data/down/{run_date}/`, which is emptied when each
 #' function is done.
 #'
-#' - `drive_csvs()` lists the .csv files in the GEE export folder on Drive,
-#'   with their size, keeping the most recently created file when names are
-#'   duplicated (e.g. when a path-row was re-exported).
-#' - `download_drive_csv()` downloads one file (up to 3 attempts), and stops if
-#'   the download does not match the size of the file on Drive.
+#' Downloads are checked against the size of the file on Drive (see
+#' `download_drive_file()` in src/download_drive_file.R), and the most recent
+#' file is used when names are duplicated on Drive (e.g. when a path-row was
+#' re-exported). Metadata files with only line breaks (exported by EE when no
+#' scenes match the path-row and mission group) are skipped with a warning, and
+#' collation stops if any other metadata file can not be read.
+#'
 #' - `collate_metadata_from_drive()` collates the metadata files for a mission
 #'   group (these are small, so are read in memory).
 #' - `collate_sites_from_drive()` collates the site files for a mission group
@@ -42,8 +44,6 @@
 #'
 #' @param drive_contents dribble of the GEE export folder on Drive
 #' (`c_Drive_folder_contents`)
-#' @param id,name,size Drive id, name, and size (bytes) of the file
-#' @param directory local folder to download the file to
 #' @param mission_group mission group, "LS457" or "LS89"
 #' @param WRS_prefix first two digits of the WRS path (e.g. "02")
 #' @param dswe character vector of DSWE variants to collate (e.g.
@@ -56,52 +56,9 @@
 #' @param depends target object; any target that must be run prior to this
 #' function. Defaults to NULL.
 #'
-#' @returns `drive_csvs()`: the filtered dribble, with `drive_size`.
-#' `download_drive_csv()`: the local file path. `collate_metadata_from_drive()`
-#' and `collate_sites_from_drive()`: the file paths of the collated files.
+#' @returns The file paths of the collated files.
 #'
 #'
-drive_csvs <- function(drive_contents) {
-  drive_contents %>%
-    filter(grepl("\\.csv$", name)) %>%
-    mutate(drive_size = as.numeric(map_chr(drive_resource, \(r) as.character(r$size %||% NA))),
-           created = map_chr(drive_resource, \(r) r$createdTime %||% NA_character_)) %>%
-    arrange(name, desc(created)) %>%
-    distinct(name, .keep_all = TRUE) %>%
-    # same order as the files were listed locally in previous versions
-    slice(order(name))
-}
-
-
-download_drive_csv <- function(id, name, size, directory) {
-
-  fp <- file.path(directory, name)
-  # download to a temporary name, and rename when complete
-  tmp <- paste0(fp, ".part")
-  ok <- FALSE
-  for (attempt in 1:3) {
-    ok <- tryCatch({
-      drive_download(file = as_id(id), path = tmp, overwrite = TRUE)
-      isTRUE(file.size(tmp) == size)
-    }, error = function(e) {
-      message("Download attempt ", attempt, " failed for ", name, ": ",
-              conditionMessage(e))
-      FALSE
-    })
-    if (ok) break
-  }
-  if (!ok) {
-    unlink(tmp)
-    stop("Could not download ", name, " from Drive (or it did not match its ",
-         "size on Drive) after 3 attempts. Re-run the pipeline to try again.",
-         call. = FALSE)
-  }
-  file.rename(tmp, fp)
-  fp
-
-}
-
-
 # temporary download folder for a collation target, emptied on exit of the
 # calling function
 make_download_dir <- function(yml, label, envir = parent.frame()) {
@@ -110,17 +67,6 @@ make_download_dir <- function(yml, label, envir = parent.frame()) {
   dir.create(directory, recursive = TRUE)
   withr::defer(unlink(directory, recursive = TRUE), envir = envir)
   directory
-}
-
-
-warn_empty <- function(files) {
-  empty <- files$name[files$drive_size == 0]
-  if (length(empty) > 0) {
-    warning(sprintf("Skipping %d empty file(s) on Drive:\n%s", length(empty),
-                    paste(empty, collapse = "\n")),
-            call. = FALSE)
-  }
-  files[files$drive_size > 0, ]
 }
 
 
@@ -151,9 +97,24 @@ collate_metadata_from_drive <- function(drive_contents,
   # data.table, deleting each file once read
   data_mg <- rbindlist(
     map(seq_len(nrow(files)), \(i) {
-      fp <- download_drive_csv(files$id[i], files$name[i], files$drive_size[i],
-                               download_dir)
-      data <- tryCatch(fread(fp), error = function(e) NULL)
+      fp <- download_drive_file(files$id[i], files$name[i], files$drive_size[i],
+                                download_dir)
+      # when no scenes match a path-row and mission group (e.g. all are above
+      # the cloud threshold), EE exports a metadata file with only line breaks
+      # (2 bytes, without a header), so there is nothing to collate
+      if (file.size(fp) < 100 && !any(grepl("\\S", readLines(fp, warn = FALSE)))) {
+        warning("No scenes in metadata file '", files$name[i], "', skipping.",
+                call. = FALSE)
+        unlink(fp)
+        return(NULL)
+      }
+      # an unreadable metadata file must not be skipped: QA drops all data from
+      # scenes without metadata, so stop and name the file
+      data <- tryCatch(fread(fp),
+                       error = function(e) {
+                         stop("Could not read metadata file '", files$name[i],
+                              "': ", conditionMessage(e), call. = FALSE)
+                       })
       unlink(fp)
       data
     }),
@@ -248,7 +209,7 @@ collate_sites_from_drive <- function(drive_contents,
   for (i in seq_len(nrow(files))) {
 
     name <- files$name[i]
-    fp <- download_drive_csv(files$id[i], name, files$drive_size[i], download_dir)
+    fp <- download_drive_file(files$id[i], name, files$drive_size[i], download_dir)
 
     # read with the column types used in previous versions: index is a string,
     # everything else is numeric. The file is read a block of rows at a time

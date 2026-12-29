@@ -806,6 +806,10 @@ cwx_sum <- cwx$summary
 basis_red <- function(b) {
   cwx_sum$by_basis %>% filter(cluster_basis == b) %>% pull(reduction_pct)
 }
+# added to the captions of the flowline maps
+wide_river_note <- paste(" The flowline follows the center of the river. The NHD",
+                         "draws wide rivers as area polygons, which are not",
+                         "shown, so sites on the river can appear to be on land.")
 # caption for a map: the feature and location are in the figure title
 map_cap <- function(ex, what) {
   basis <- c(waterbody = "waterbody", flowline = "flowline",
@@ -909,11 +913,11 @@ the flowline along the river's center, and does not receive a waterbody or area
 attribution. The maps in this section show only waterbodies and flowlines, so a
 flowline can appear to run through open space where the river is wide.
 
-```{r flowline-sparse-example, fig.cap = map_cap(cwx$flowline_sparse, "A single flowline (dark blue):"), fig.alt = "A map of a river segment, highlighted in dark blue, with three orange diamonds, each labeled with the number of sites it represents and inside a dashed 200 meter circle. One diamond is at the far end of the segment, away from the other two, which are close together with overlapping circles.", fig.height = crosswalk_fig_height(cwx$flowline_sparse, 6.5), fig.width = 6.5}
+```{r flowline-sparse-example, fig.cap = paste0(map_cap(cwx$flowline_sparse, "A single flowline (dark blue):"), wide_river_note), fig.alt = "A map of a river segment, highlighted in dark blue, with three orange diamonds, each labeled with the number of sites it represents and inside a dashed 200 meter circle. One diamond is at the far end of the segment, away from the other two, which are close together with overlapping circles.", fig.height = crosswalk_fig_height(cwx$flowline_sparse, 6.5), fig.width = 6.5}
 map_crosswalk_example(cwx$flowline_sparse)
 ```
 
-```{r flowline-example, fig.cap = map_cap(cwx$flowline, "A single flowline (dark blue) in a corridor with many sites. Other sites are colored by the flowline they are attributed to, for the most common flowlines:"), fig.alt = "A map of a short river segment, highlighted in dark blue, with several orange diamonds each inside a dashed 200 meter circle and labeled with the number of sites it represents. Many other dots are colored by the other flowlines they are attributed to; the dots and flowlines in the same color are the same flowline.", fig.height = crosswalk_fig_height(cwx$flowline, 6.5), fig.width = 6.5}
+```{r flowline-example, fig.cap = paste0(map_cap(cwx$flowline, "A single flowline (dark blue) in a corridor with many sites. Other sites are colored by the flowline they are attributed to, for the most common flowlines:"), wide_river_note), fig.alt = "A map of a short river segment, highlighted in dark blue, with several orange diamonds each inside a dashed 200 meter circle and labeled with the number of sites it represents. Many other dots are colored by the other flowlines they are attributed to; the dots and flowlines in the same color are the same flowline.", fig.height = crosswalk_fig_height(cwx$flowline, 6.5), fig.width = 6.5}
 map_crosswalk_example(cwx$flowline, color_context = TRUE)
 ```
 
@@ -1056,7 +1060,7 @@ elevation value are summarized. These sites are not flagged.
 In our updated workflow, we acquire and provide full historical Landsat stacks
 (data for all available image dates) for every site from the WQP and NWIS that
 is deemed visible by remote sensing (Section
-\@ref(assessing-for-remote-sensing-visibility)), regardless of whether the site
+\@ref(rs-vis)), regardless of whether the site
 is associated with a specific *in situ* observation present in our harmonization
 pipeline. Sites that are not deemed visible by remote sensing are included in
 the siteSR site information file (flagged with `flag_RS_visible`), but no

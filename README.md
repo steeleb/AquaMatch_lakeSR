@@ -1,6 +1,6 @@
 # AquaMatch_lakeSR
 
-**📖 [Read the lakeSR and siteSR documentation](https://aquasat.github.io/AquaMatch_lakeSR/index.html)**: a plain-language guide to how these data are made, what the files contain, and how to use them.
+**[Read the lakeSR and siteSR documentation](https://aquasat.github.io/AquaMatch_lakeSR/index.html)**: a plain-language guide to how these data are made, what the files contain, and how to use them.
 
 Repository to acquire, collate, and baseline QAQC Landsat Collection 2 Surface 
 Reflectance Product for all lakes/reservoirs/impoundments \>1ha in the United States
@@ -10,7 +10,8 @@ with more robust QAQC measures, added documentation, and modularity.
 
 If you do not need to re-run any portion of this workflow, please refer to the 
 [AquaMatchr](https://github.com/AquaSat/AquaMatchr) package for streamlined data 
-access and functionality across the suite of AquaMatch data products.
+access from the Environmental Data Initiative archive and additional functionality 
+across the suite of AquaMatch data products.
 
 The code in this repository is covered by the MIT use license. We request that 
 all downstream uses of this work be available to the public when possible.
@@ -107,7 +108,7 @@ group writes the QA'd data straight into the final lakeSR files.
 | Files | Size | Local folder | On Google Drive |
 |---|---|---|---|
 | Raw GEE exports | 303 GB (3,532 .csv files) | `c_collate_Landsat_data/down/{run_date}/`, one file per collation worker at a time (up to 1.4 GB each), deleted once collated | always, when GEE is run (GEE exports to Drive) |
-| Collated files | ~68 GB (102 .parquet files; estimated from test collations, was 106 GB as .feather files) | `c_collate_Landsat_data/mid/{run_date}/` | `share_to_Drive`; ids in `c_collate_Landsat_data/out/` |
+| Collated files | 67 GB (102 .parquet files; was 106 GB as .feather files) | `c_collate_Landsat_data/mid/{run_date}/` | `share_to_Drive`; ids in `c_collate_Landsat_data/out/` |
 | lakeSR files | 29 GB (10 .feather files) | `d_qa_filter_sort/out/{qa_version}/` | `share_to_Drive`; ids in `d_qa_filter_sort/out/` |
 | Metadata exports | 110 MB (2 .csv files) | `d_qa_filter_sort/sort/{qa_version}/` | `share_to_Drive`; ids in `d_qa_filter_sort/out/` |
 | Sorted .csv files (EDI release) | 78 GB (136 files) | `d_qa_filter_sort/sort/{qa_version}/` | no (made only if `share_to_Drive`) |
@@ -118,9 +119,9 @@ Storage needed for common uses of the pipeline:
 | Use | Settings | Google Drive | Local disk | Approximate time |
 |---|---|---|---|---|
 | Use the published data, change the handoffs (-e-) | all FALSE (`default`) | none | ~30 GB (lakeSR files and metadata exports) | download time + ~45 min |
-| Change the QA steps (-d-) | `run_QA` | none | ~100 GB (collated files ~68 GB, lakeSR files 29 GB) | download time + ~1 h (-d-) + ~45 min (-e-) |
-| Re-run GEE (with new centers, add `calculate_centers`) | `run_GEE`, `run_QA` | ~303 GB for the GEE exports | ~110 GB (collated files ~68 GB, lakeSR files 29 GB, and up to ~15 GB of raw files being collated) | ~1 month (GEE; see "Earth Engine compute" above) + download time (collation happens as the raw files download) + ~1 h (-d-) + ~45 min (-e-) |
-| Admin update | all TRUE (`admin_update`) | ~400 GB per version (raw 303 GB, collated ~68 GB, lakeSR files 29 GB) | ~190 GB (adds the 78 GB of sorted .csv files) | as above + upload time (~1 h for the collated files, ~30 min for the lakeSR files) |
+| Change the QA steps (-d-) | `run_QA` | none | ~100 GB (collated files 67 GB, lakeSR files 29 GB) | download time + ~1 h (-d-) + ~45 min (-e-) |
+| Re-run GEE (with new centers, add `calculate_centers`) | `run_GEE`, `run_QA` | ~303 GB for the GEE exports | ~110 GB (collated files 67 GB, lakeSR files 29 GB, and up to ~15 GB of raw files being collated) | ~1 month (GEE; see "Earth Engine compute" above) + download time (collation happens as the raw files download) + ~1 h (-d-) + ~45 min (-e-) |
+| Admin update | all TRUE (`admin_update`) | ~400 GB per version (raw 303 GB, collated 67 GB, lakeSR files 29 GB) | ~190 GB (adds the 78 GB of sorted .csv files) | as above + upload time (~1 h for the collated files, ~30 min for the lakeSR files) |
 
 Download and upload times depend on your internet connection: for example, 
 the 303 GB of raw GEE exports take ~1.5 h at 500 Mbps and ~7 h at 100 Mbps.
@@ -205,12 +206,20 @@ available files for downstream use, storing a list of Drive ids in a .csv in the
 added to the collated files, and each raw file is deleted once read, so the raw
 files are never all on disk at once (`c_collate_Landsat_data/src/collate_csvs_from_drive.R`).
 
+Before the files are downloaded, the files on Drive are checked for completeness
+(target `c_pathrow_completeness`): every path-row that was sent to Earth Engine 
+should have a metadata file and a site file for every chunk of 5,000 locations for 
+each mission group (LS457 and LS89). Missing files are saved to
+`c_collate_Landsat_data/out/missing_pathrows_v{run_date}.csv` and the path-rows are
+re-sent to Earth Engine (`c_rerun_missing_pathrows`); the pipeline stops if any 
+files are still missing after the re-run.
+
 *Timing Note*
 This group of targets takes about as long as downloading the raw GEE files 
 (303 GB, ~1.5 h at 500 Mbps), since collation happens as they download; the 
 largest collation branch (Landsat 4/5/7, WRS paths 010-029, 89 GB of raw files)
 sets the run time. In admin updates (`share_to_Drive`), uploading the collated
-files (~68 GB) takes another ~1 h. Re-running the collation targets downloads 
+files (67 GB) takes another ~1 h. Re-running the collation targets downloads 
 the raw files again. See "Storage" above for storage requirements.
 
 *Configuration Note*
