@@ -90,6 +90,7 @@ if (config::get(config = general_config)$run_QA) {
                                             out_path = file.path("d_qa_filter_sort/sort",
                                                                  d_qa_version_identifier)),
       pattern = map(d_metadata_files), 
+      format = "file",
       packages = c("data.table", "tidyverse", "arrow", "stringi")
     ),
 
@@ -109,6 +110,9 @@ if (config::get(config = general_config)$run_QA) {
                                                d_qa_version_identifier))
       },
       pattern = cross(c_dswe_types, d_mission_identifiers),
+      # `format = "file"` tracks the contents of the file, so that the targets that
+      # use it are re-run when it is remade with the same name (same `qa_version`)
+      format = "file",
       packages = c("arrow", "data.table", "tidyverse", "viridis", "stringi"),
       deployment = "main" # these are huge, so make sure this runs solo
     )
@@ -148,6 +152,7 @@ if (config::get(config = general_config)$run_QA) {
                                        out_dir = file.path("d_qa_filter_sort/sort", 
                                                            d_qa_version_identifier)),
         pattern = map(c_dswe_types),
+        format = "file",
         packages = c("data.table", "tidyverse", "arrow", "stringi")
       ),
     
@@ -163,6 +168,7 @@ if (config::get(config = general_config)$run_QA) {
                                        out_dir = file.path("d_qa_filter_sort/sort", 
                                                            d_qa_version_identifier)),
         pattern = cross(c_dswe_types, d_unique_huc2), 
+        format = "file",
         packages = c("data.table", "tidyverse", "arrow", "stringi")
       ),
     
@@ -177,6 +183,7 @@ if (config::get(config = general_config)$run_QA) {
                                        out_dir = file.path("d_qa_filter_sort/sort", 
                                                            d_qa_version_identifier)),
         pattern = cross(c_dswe_types, d_unique_huc2), 
+        format = "file",
         packages = c("data.table", "tidyverse", "arrow", "stringi")
       ),
     
@@ -191,6 +198,7 @@ if (config::get(config = general_config)$run_QA) {
                                        out_dir = file.path("d_qa_filter_sort/sort", 
                                                            d_qa_version_identifier)),
         pattern = cross(c_dswe_types, d_unique_huc2), 
+        format = "file",
         packages = c("data.table", "tidyverse", "arrow", "stringi")
       ),
     
@@ -205,6 +213,7 @@ if (config::get(config = general_config)$run_QA) {
                                        out_dir = file.path("d_qa_filter_sort/sort", 
                                                            d_qa_version_identifier)),
         pattern = map(c_dswe_types),
+        format = "file",
         packages = c("data.table", "tidyverse", "arrow", "stringi")
       ),
       
